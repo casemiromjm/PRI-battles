@@ -1,0 +1,17 @@
+[project]
+name = "pri-battles"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Maria Sousa", email = "up202303834@up.pt" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+pri-battles = "pri_battles:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"

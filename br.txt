@@ -1,0 +1,124 @@
+[!] Table 5 skipped, no battle column found. Headers: ['Reconquista Portuguesa']
+[!] Table 15 skipped, no battle column found. Headers: []
+Presúria de Braga -> https://pt.wikipedia.org/wiki/Pres%C3%BAria
+Cerco do Porto -> https://pt.wikipedia.org/wiki/Cerco_do_Porto_(868)
+Cerco de Chaves -> https://pt.wikipedia.org/wiki/Cerco_de_Chaves_(872)
+Cerco de Coimbra -> https://pt.wikipedia.org/wiki/Cerco_de_Coimbra_(878)
+Campanha viquingue no norte de Portugal -> https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
+Batalha de Pedroso -> https://pt.wikipedia.org/wiki/Batalha_de_Pedroso
+Batalha das Águas de Maias -> https://pt.wikipedia.org/wiki/Batalha_de_%C3%81gua_de_Maias
+Batalha de Arouca -> https://pt.wikipedia.org/wiki/Batalha_de_Arouca
+Batalha de Vatalandi -> https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi
+Cerco de Coimbra -> https://pt.wikipedia.org/wiki/Cerco_de_Coimbra
+Cerco de Guimarães -> https://pt.wikipedia.org/wiki/Cerco_de_Guimar%C3%A3es
+Batalha de São Mamede -> https://pt.wikipedia.org/wiki/Batalha_de_S%C3%A3o_Mamede
+Batalha de Cerneja -> https://pt.wikipedia.org/wiki/Batalha_de_Cerneja
+Batalha de Ourique -> https://pt.wikipedia.org/wiki/Batalha_de_Ourique
+Cerco de Santarém -> https://pt.wikipedia.org/wiki/Conquista_de_Santar%C3%A9m
+Cerco de Lisboa -> https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
+Batalha de Sacavém -> https://pt.wikipedia.org/wiki/Batalha_de_Sacav%C3%A9m
+Cerco de Badajoz -> https://pt.wikipedia.org/wiki/Cerco_de_Badajoz
+Batalha do Cabo Espichel -> https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel
+Cerco de Santarém -> https://pt.wikipedia.org/wiki/Cerco_de_Santar%C3%A9m_(1184)
+Cerco de Silves -> https://pt.wikipedia.org/wiki/Cerco_de_Silves_(1189)
+Batalha de Navas de Tolosa -> https://pt.wikipedia.org/wiki/Batalha_de_Navas_de_Tolosa
+Conquista de Faro -> https://pt.wikipedia.org/wiki/Conquista_de_Faro_(1249)
+Batalha de Alvalade -> https://pt.wikipedia.org/wiki/Batalha_de_Alvalade
+Batalha do Salado -> https://pt.wikipedia.org/wiki/Batalha_do_Salado
+Batalha Naval de Saltes -> https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes
+Batalha dos Atoleiros -> https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
+Batalha Naval do Rio Tejo -> https://pt.wikipedia.org/wiki/Batalha_Naval_do_Rio_Tejo_(1384)
+Cerco de Lisboa -> https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)
+Batalha de Trancoso -> https://pt.wikipedia.org/wiki/Batalha_de_Trancoso
+Batalha de Aljubarrota -> https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+Batalha de Valverde -> https://pt.wikipedia.org/wiki/Batalha_de_Valverde
+Batalha de Aljubarrota -> https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+Batalha de Valverde -> https://pt.wikipedia.org/wiki/Batalha_de_Valverde
+Conquista de Ceuta -> https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
+Batalha de Alfarrobeira -> https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira
+Batalha de Toro -> https://pt.wikipedia.org/wiki/Batalha_de_Toro
+Batalha do Cabo de São Vicente -> https://pt.wikipedia.org/wiki/Batalha_do_Cabo_de_S%C3%A3o_Vicente
+Batalha Naval da Guiné -> https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guin%C3%A9
+Batalha de Cananor -> https://pt.wikipedia.org/wiki/Batalha_de_Cananor
+Conquista portuguesa de Goa -> https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+Batalha de Cananor -> https://pt.wikipedia.org/wiki/Batalha_de_Cananor
+Batalha de Chaul -> https://pt.wikipedia.org/wiki/Batalha_de_Chaul
+Batalha de Diu -> https://pt.wikipedia.org/wiki/Batalha_de_Diu
+Conquista de Malaca -> https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
+Batalha de Azamor -> https://pt.wikipedia.org/wiki/Batalha_de_Azamor
+Batalha de Tamão -> https://pt.wikipedia.org/wiki/Batalha_de_Tam%C3%A3o
+Batalha da Ilha da Veniaga -> https://pt.wikipedia.org/wiki/Batalha_da_Ilha_da_Veniaga
+Batalha de Alcácer Quibir -> https://pt.wikipedia.org/wiki/Batalha_de_Alc%C3%A1cer_Quibir
+Batalha de Alcântara -> https://pt.wikipedia.org/wiki/Batalha_de_Alc%C3%A2ntara
+Batalha da Salga -> https://pt.wikipedia.org/wiki/Batalha_da_Salga
+Batalha Naval de Vila Franca -> https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
+Batalha da ilha Terceira -> https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
+Batalha de Gravelines -> https://pt.wikipedia.org/wiki/Batalha_de_Gravelines
+Saque do Recife -> https://pt.wikipedia.org/wiki/Saque_do_Recife
+Batalha do Cabo Rachado -> https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Rachado
+Batalha de Swally -> https://pt.wikipedia.org/wiki/Batalha_de_Swally
+Batalha Naval do Golfo Pérsico -> https://pt.wikipedia.org/wiki/Batalha_naval_do_Golfo_P%C3%A9rsico
+Reconquista de Salvador -> https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
+Batalha Naval dos Abrolhos -> https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos
+Cerco de Elvas -> https://pt.wikipedia.org/wiki/Cerco_de_Elvas_(1644)
+Batalha do Montijo -> https://pt.wikipedia.org/wiki/Batalha_do_Montijo
+Batalha de Combi -> https://pt.wikipedia.org/wiki/Batalha_de_Combi
+Batalha das Linhas de Elvas -> https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas
+Batalha do Ameixial -> https://pt.wikipedia.org/wiki/Batalha_do_Ameixial
+Batalha de Castelo Rodrigo -> https://pt.wikipedia.org/wiki/Batalha_de_Castelo_Rodrigo
+Batalha de Ambuíla -> https://pt.wikipedia.org/wiki/Batalha_de_Ambu%C3%ADla
+Batalha de Montes Claros -> https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros
+Batalha de Almansa -> https://pt.wikipedia.org/wiki/Batalha_de_Almansa
+Combate de Évora -> https://pt.wikipedia.org/wiki/Combate_de_%C3%89vora
+Batalha da Roliça -> https://pt.wikipedia.org/wiki/Combate_da_Roli%C3%A7a
+Batalha do Vimeiro -> https://pt.wikipedia.org/wiki/Batalha_do_Vimeiro
+Batalha do Porto -> https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)
+Batalha de Grijó -> https://pt.wikipedia.org/wiki/Batalha_de_Grij%C3%B3
+Combate do Côa -> https://pt.wikipedia.org/wiki/Combate_do_C%C3%B4a
+Batalha do Sabugal -> https://pt.wikipedia.org/wiki/Batalha_do_Sabugal
+Batalha de Fontes de Onor -> https://pt.wikipedia.org/wiki/Batalha_de_Fontes_de_Onor
+Batalha de Roliça -> https://pt.wikipedia.org/wiki/Batalha_de_Roli%C3%A7a
+Batalha do Vimeiro -> https://pt.wikipedia.org/wiki/Batalha_do_Vimeiro
+Batalha do Porto -> https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)
+Batalha do Buçaco -> https://pt.wikipedia.org/wiki/Batalha_do_Bu%C3%A7aco
+Combate de Campo Maior -> https://pt.wikipedia.org/wiki/Combate_de_Campo_Maior
+Batalha de Badajoz -> https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
+Batalha do Sabugal -> https://pt.wikipedia.org/wiki/Batalha_do_Sabugal
+Batalha de Fuentes de Oñoro -> https://pt.wikipedia.org/wiki/Batalha_de_Fuentes_de_O%C3%B1oro
+Batalha de Albuera -> https://pt.wikipedia.org/wiki/Batalha_de_Albuera
+Batalha de Salamanca -> https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
+Batalha de Vitória -> https://pt.wikipedia.org/wiki/Batalha_de_Vit%C3%B3ria
+Batalha dos Pirenéus -> https://pt.wikipedia.org/wiki/Batalha_dos_Piren%C3%A9us
+Batalha de Nivelle -> https://pt.wikipedia.org/wiki/Batalha_de_Nivelle
+Batalha do Nive -> https://pt.wikipedia.org/wiki/Batalha_do_Nive
+Batalha de Orthez -> https://pt.wikipedia.org/wiki/Batalha_de_Orthez
+Batalha de Toulouse -> https://pt.wikipedia.org/wiki/Batalha_de_Toulouse
+Invasão do Convento da Lapa -> https://pt.wikipedia.orghttps://en.wikipedia.org/wiki/Invasion_of_the_Convent_of_Lapa
+Batalha do Jenipapo -> https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+Rebelião de Belém -> https://pt.wikipedia.orghttps://en.wikipedia.org/wiki/Bel%C3%A9m_rebellion_(1823)
+Revolta de Muaná -> https://pt.wikipedia.orghttps://en.wikipedia.org/wiki/Muan%C3%A1_Revolt_(1823)
+Cerco do Porto -> https://pt.wikipedia.org/wiki/Cerco_do_Porto
+Batalha do Cabo de São Vicente -> https://pt.wikipedia.org/wiki/Batalha_do_Cabo_de_S%C3%A3o_Vicente
+Batalha da Praia da Vitória -> https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vit%C3%B3ria
+Batalha de Pernes -> https://pt.wikipedia.org/wiki/Batalha_de_Pernes
+Batalha de Almoster -> https://pt.wikipedia.org/wiki/Batalha_de_Almoster
+Batalha de Asseiceira -> https://pt.wikipedia.org/wiki/Batalha_de_Asseiceira
+Combate de Mufilo -> https://pt.wikipedia.org/wiki/Combate_de_Mufilo
+Combate de Naulila -> https://pt.wikipedia.org/wiki/Combate_de_Naulila
+Batalha de Negomano -> https://pt.wikipedia.org/wiki/Batalha_de_Negomano
+Batalha do Lys -> https://pt.wikipedia.org/wiki/Batalha_do_Lys
+Raide de Macau -> https://pt.wikipedia.orghttps://en.wikipedia.org/wiki/South_China_Sea_raid#Attack_on_Hong_Kong_and_southern_China
+Operação Viriato -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Viriato
+Operação Tridente -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Tridente
+Operação Águia -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_%C3%81guia
+Operação Grifo -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Grifo
+Operação Zeta -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Zeta
+Operação Marte -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Marte
+Operação Abanadela -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Abanadela
+Operação Jove -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Jove
+Operação Mar Verde -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Mar_Verde
+Operação Penada -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Penada
+Operação Ametista Real -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Ametista_Real
+Operação Nickel Grass -> https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Nickel_Grass
+
+120 battles with an article, 84 without
