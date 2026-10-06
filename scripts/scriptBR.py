@@ -1,27 +1,19 @@
+import re
+import copy
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
 
 API = "https://pt.wikipedia.org/w/api.php"
+BASE = "https://pt.wikipedia.org"
 HEADERS = {
     'User-Agent': 'MediaWiki REST API docs examples/0.1 (https://www.mediawiki.org/wiki/API_talk:REST_API)'
 }
-PAGE = "Lista de batalhas de Portugal"
+PAGE = "Lista de batalhas do Brasil"
 
-# A header counts as the "battle" column if it contains one of these words...
-NAME_KEYWORDS = ("conflito", "batalha", "nome", "combate", "cerco", "evento")
-# ...unless it also contains one of these (e.g. "Resultado da batalha", "Data da batalha")
-EXCLUDE_KEYWORDS = ("data", "local", "resultado", "observ", "v/d", "vencedor", "notas")
-
-
-def find_name_column(headers):
-    for i, h in enumerate(headers):
-        h = h.lower()
-        if any(k in h for k in EXCLUDE_KEYWORDS):
-            continue
-        if any(k in h for k in NAME_KEYWORDS):
-            return i
-    return None
-
+# Everything from one of these sections onwards is not a battle list
+STOP_SECTIONS = ("referência", "bibliografia", "ver também", "ligações externas", "notas")
 
 params = {
     "action": "parse",
@@ -35,27 +27,46 @@ html = requests.get(API, headers=HEADERS, params=params).json()["parse"]["text"]
 soup = BeautifulSoup(html, "html.parser")
 
 battles = []
-for n, table in enumerate(soup.select("table.wikitable"), start=1):
-    headers = [th.get_text(" ", strip=True) for th in table.find("tr").find_all("th")]
-    col = find_name_column(headers)
+section = "Introdução"
 
-    if col is None:
-        print(f"[!] Table {n} skipped, no battle column found. Headers: {headers}")
+for el in soup.find_all(["h2", "h3", "li"]):
+    # Track the current section (period) and stop at references/bibliography
+    if el.name in ("h2", "h3"):
+        title = el.get_text(" ", strip=True).replace("[editar]", "").strip()
+        if el.name == "h2" and any(k in title.lower() for k in STOP_SECTIONS):
+            break
+        section = title
         continue
 
-    for row in table.find_all("tr")[1:]:
-        cells = row.find_all(["td", "th"])
-        if len(cells) <= col:
+    # Skip footnotes / navigation lists
+    if el.find_parent(["ol", "nav"]) or el.find_parent(class_=("references", "reflist", "navbox")):
+        continue
+
+    # Work on a copy without nested lists and footnote markers, so a parent item
+    # ("Guerra contra Artigas: - Batalha de ...") only contributes its own text/link
+    li = copy.copy(el)
+    for tag in li.find_all(["ul", "ol", "sup"]):
+        tag.decompose()
+
+    text = li.get_text(" ", strip=True)
+    name = re.split(r"\s*\(", text, maxsplit=1)[0].strip(" :;*-")
+    if not name:
+        continue
+
+    url = None
+    for link in li.find_all("a", href=True):
+        href = link["href"]
+        if (
+            "redlink=1" in href
+            or "new" in link.get("class", [])
+            or not href.startswith(("/wiki/", BASE))
+            or ":" in href.split("/wiki/")[-1]  # File:, Especial:, etc.
+        ):
             continue
-        cell = cells[col]
-        name = cell.get_text(" ", strip=True)
+        url = urljoin(BASE, href)
+        break
 
-        link = cell.find("a", href=True)
-        url = None
-        if link and "redlink=1" not in link["href"] and "new" not in link.get("class", []):
-            url = "https://pt.wikipedia.org" + link["href"]
-
-        battles.append({"name": name, "url": url, "table": n, "column": headers[col]})
+    battles.append({"name": name, "url": url, "section": section})
 
 with_page = [b for b in battles if b["url"]]
 

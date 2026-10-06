@@ -7,7 +7,9 @@ authors = [
     { name = "Maria Sousa", email = "up202303834@up.pt" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+]
 
 [project.scripts]
 pri-battles = "pri_battles:main"
