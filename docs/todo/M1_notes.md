@@ -12,7 +12,7 @@
 The technical execution is mostly done. What is missing is translating your work into the final documented deliverable (your slides/presentationIn our slides,). Here is a step-by-step guide on what you should do next to fulfill all requirements:
 
 ### Get more data
-We still need to get data about the locations and about the people of interest (commanders)
+We still need to get data about the locations and about the people of interest (commanders). Have some biographical/geographical information, but we need to have information that links with the battles itself (most likely the initial paragraph of the battle  document).
 
 ### **Step 1: Document the Authority and Quality (In your slides)**
 *   **Authority:** Explicitly mention that you are using Wikipedia (for unstructured text) and Wikidata (for structured metadata). Briefly explain why they are authoritative sources for historical data.
