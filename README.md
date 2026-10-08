@@ -10,3 +10,5 @@ sh
 ```
   uv run main.py
 ```
+
+## File structure
