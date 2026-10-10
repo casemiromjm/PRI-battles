@@ -1,23 +1,29 @@
-"""Build the battles collection from the pt.txt / br.txt URL lists.
+"""Build the battles collection from the data/input/pt.txt / br.txt URL lists.
 
 Usage:   uv run scripts/collect.py
 Output:  data/battles.jsonl   one JSON document per battle:
-             {battle_id, name, date, location{name, coordinates}, commanders, country, unstructured_text}
+             {battle_id, name, date, date_source, date_text, location{name, coordinates}, commanders, country,
+              source{wikipedia_url, wikipedia_revision, wikidata_revision, retrieved}, unstructured_text}
+         data/excluded.jsonl  articles from the lists that are not battles, with the reason
          data/raw/            cached API responses (delete to refetch)
 
 Pipeline:
-  1. read the "name -> url" lines from pt.txt and br.txt
+  1. read the "name -> url" lines from data/input/pt.txt and br.txt
   2. fetch each article from Wikipedia (full text, infobox, Wikidata id)
   3. link each article to its Wikidata item (date, location, participants, ...)
-  4. write the documents + print collection statistics
+  4. drop the articles that are not battles (see EXCLUDE_TYPES)
+  5. write the documents + print collection statistics
 """
 
 """battle_id: The Wikidata Q-id. Articles with no Wikidata item get wp_<hash> instead, and the summary shows how many.
 name: The Wikidata label, falling back to the article title.
-date: The point in time, or an ISO interval such as 1822-01-11/1823-03-08 when Wikidata only has start and end dates. It falls back to the Wikipedia infobox text.
+date: The point in time, or an ISO interval such as 1822-01-11/1823-03-08 when Wikidata only has start and end dates. It falls back to the Wikipedia infobox text, parsed to the same ISO form ("2 de Julho a 6 de Setembro de 1965" -> 1965-07-02/1965-09-06); null if that text cannot be parsed.
+date_source: Where the date came from: "wikidata", "infobox" (parsed text) or null.
+date_text: The infobox "Data" text as written in the article.
 location.name: Wikidata "location", then "country", then the infobox "Local".
 location.coordinates: The battle's own coordinates if it has them, otherwise those of its location. They are [lat, lon], as in your example.
 commanders: The people (instance of human) among the Wikidata participants. If there are none, it uses the names linked in the infobox "Comandantes" block.
+source: The article URL, the Wikipedia revision and Wikidata revision the record was built from, and when they were downloaded.
 unstructured_text: The full cleaned article text."""
 
 import copy
@@ -28,6 +34,7 @@ import statistics
 import sys
 import time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -37,7 +44,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "battles.jsonl"
-INPUTS = {"PT": ROOT / "pt.txt", "BR": ROOT / "br.txt"}
+EXCLUDED = ROOT / "data" / "excluded.jsonl"
+INPUTS = {"PT": ROOT / "data" / "input" / "pt.txt", "BR": ROOT / "data" / "input" / "br.txt"}
 
 WP_API = "https://pt.wikipedia.org/w/api.php"
 WD_API = "https://www.wikidata.org/w/api.php"
@@ -50,6 +58,24 @@ LANGS = ("pt", "en")
 STOP_SECTIONS = ("referência", "bibliografia", "ver também", "ligações externas", "notas", "fontes")
 
 LINE = re.compile(r"^(?P<name>.+?) -> (?P<url>https?://\S+)$")
+
+# Wikidata "instance of" (P31) values of articles in the lists that are not battles.
+# A deny-list, because many real battles have no P31 or only a generic one ("evento").
+EXCLUDE_TYPES = {
+    "Q15707521": "fictional battle",
+    "Q114342413": "cancelled event",
+    "Q14795564": "calendar date (link to a day, not a battle)",
+    "Q676324": "fleet (armada), not a battle",
+    "Q154278": "general article on resettlement (presúria)",
+    "Q198": "war, not a battle",
+    "Q63522940": "defensive line, not an event",
+}
+
+MONTHS = {
+    m: i for i, m in enumerate(
+        ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+         "agosto", "setembro", "outubro", "novembro", "dezembro"), start=1)
+}
 
 session = requests.Session()
 session.headers.update(HEADERS)
@@ -85,6 +111,23 @@ def get_json(url, params, retries=6):
     raise RuntimeError(f"Gave up after {retries} attempts: {url}")
 
 
+def cache_read(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def cache_write(path, data):
+    """Save an API response with the time it was downloaded."""
+    data["_retrieved"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def retrieved(data, path):
+    """Download time of a cached response (file time for caches written before it was stored)."""
+    if data.get("_retrieved"):
+        return data["_retrieved"]
+    return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+
+
 # --------------------------------------------------------------------------
 # 1. Input lists
 # --------------------------------------------------------------------------
@@ -106,23 +149,28 @@ def read_titles():
 # --------------------------------------------------------------------------
 # 2. Wikipedia articles
 # --------------------------------------------------------------------------
+def page_cache(title):
+    return RAW_DIR / (hashlib.md5(title.encode("utf-8")).hexdigest() + ".json")
+
+
 def fetch_page(title):
-    cache = RAW_DIR / (hashlib.md5(title.encode("utf-8")).hexdigest() + ".json")
-    if cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8"))
+    cache = page_cache(title)
+    data = cache_read(cache)
+    if data and "revid" in data.get("parse", {}):  # older caches lack the revision: refetch
+        return data
     data = get_json(
         WP_API,
         {
             "action": "parse",
             "page": title,
-            "prop": "text|properties",
+            "prop": "text|properties|revid",
             "format": "json",
             "formatversion": 2,
             "redirects": 1,
         },
     )
     if "parse" in data:  # don't cache errors
-        cache.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        cache_write(cache, data)
     time.sleep(0.1)
     return data
 
@@ -160,6 +208,9 @@ def parse_infobox(soup):
         if tr.find_parent("table") is not box:
             continue  # row of a nested table
         cells = tr.find_all(["th", "td"], recursive=False)
+        if any(c.select_one("table.navbox-inner, table.navbox, div.navbox") for c in cells):
+            current = None  # campaign/navigation box embedded in the infobox, not data
+            continue
         if len(cells) == 1:
             text = clean(cells[0])
             if cells[0].name == "th":
@@ -235,6 +286,8 @@ def parse_page(data):
     info, links = parse_infobox(soup)  # before extract_text, which removes tables
     return {
         "title": p["title"],
+        "revision_id": p.get("revid"),
+        "retrieved": data.get("_retrieved"),
         "wikidata_id": props.get("wikibase_item"),
         "text": extract_text(soup),
         "infobox_date": infobox_value(info, "data"),
@@ -253,9 +306,8 @@ def wd_get(ids, props):
         batch = ids[i : i + 50]
         key = hashlib.md5(("|".join(batch) + props).encode()).hexdigest()
         cache = RAW_DIR / f"wd_{key}.json"
-        if cache.exists():
-            data = json.loads(cache.read_text(encoding="utf-8"))
-        else:
+        data = cache_read(cache)
+        if data is None:
             data = get_json(
                 WD_API,
                 {
@@ -267,9 +319,11 @@ def wd_get(ids, props):
                 },
             )
             if "entities" in data:
-                cache.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                cache_write(cache, data)
             time.sleep(1)
-        out.update(data.get("entities", {}))
+        when = retrieved(data, cache) if cache.exists() else None
+        for qid, e in data.get("entities", {}).items():
+            out[qid] = {**e, "_retrieved": when}
     return out
 
 
@@ -315,6 +369,40 @@ def wd_date(entity):
     return (start or end or [None])[0]
 
 
+def _date_part(text):
+    """'2 de julho' -> [None, 7, 2]; '1965' -> [1965, None, None]  ([year, month, day])."""
+    year = re.search(r"\b(\d{3,4})\b", text)
+    month = next((n for m, n in MONTHS.items() if re.search(rf"\b{m}\b", text)), None)
+    day = re.match(r"^(\d{1,2})\b(?!\d)", text.strip())
+    return [int(year[1]) if year else None, month, int(day[1]) if day and (month or not year) else None]
+
+
+def _iso(y, m, d):
+    return f"{y:04d}" + (f"-{m:02d}" if m else "") + (f"-{d:02d}" if m and d else "")
+
+
+def parse_pt_date(text):
+    """Infobox date text -> ISO date or interval, like wd_date; None if it has no year.
+    '19 — 20 de fevereiro de 1822' -> '1822-02-19/1822-02-20',
+    'Julho–Agosto de 1588' -> '1588-07/1588-08'. The left side of a range takes the
+    month/year it omits from the right side."""
+    if not text:
+        return None
+    t = re.sub(r"[–—]", "-", text.lower())
+    t = re.sub(r"\bc\.\s*|\bcerca de\s*", "", t)
+    sides = re.split(r"\s*-\s*|\s+(?:a|e|até|ou)\s+", t, maxsplit=1)
+    end = _date_part(sides[-1])
+    if end[0] is None:
+        return None
+    start = _date_part(sides[0]) if len(sides) == 2 else end
+    if start[0] is None:  # '2 de julho' -> take the year (and month, if missing) from the end
+        start[0] = end[0]
+        if start[1] is None:
+            start[1] = end[1]
+    a, b = _iso(*start), _iso(*end)
+    return a if a == b else f"{a}/{b}"
+
+
 def coordinates(entity):
     for v in claim_values(entity, "P625"):
         if isinstance(v, dict) and "latitude" in v:
@@ -327,9 +415,10 @@ def is_human(entity):
 
 
 def build_records(docs):
+    """Return (battle records, excluded articles)."""
     qids = {d["wikidata_id"] for d in docs if d["wikidata_id"]}
     log(f"Fetching {len(qids)} Wikidata items")
-    entities = wd_get(qids, "claims|labels")
+    entities = wd_get(qids, "info|claims|labels")  # info: the revision (lastrevid)
 
     ref_ids = {
         i
@@ -340,11 +429,18 @@ def build_records(docs):
     log(f"Fetching {len(ref_ids)} linked items (locations, participants)")
     ref = wd_get(ref_ids, "claims|labels")
 
-    records = []
+    records, excluded = [], []
     for d in docs:
         e = entities.get(d["wikidata_id"]) or {}
         if "missing" in e:
             e = {}
+        battle_id = d["wikidata_id"] or "wp_" + hashlib.md5(d["title"].encode()).hexdigest()[:12]
+
+        reasons = [EXCLUDE_TYPES[t] for t in entity_ids(e, "P31") if t in EXCLUDE_TYPES]
+        if reasons:
+            excluded.append({"battle_id": battle_id, "title": d["title"], "country": d["countries"],
+                             "reason": "; ".join(reasons)})
+            continue
 
         # location: place of the battle, else its country; coordinates of the battle itself,
         # else of that place
@@ -363,16 +459,24 @@ def build_records(docs):
 
         records.append(
             {
-                "battle_id": d["wikidata_id"] or "wp_" + hashlib.md5(d["title"].encode()).hexdigest()[:12],
+                "battle_id": battle_id,
                 "name": label(e) or d["title"],
-                "date": wd_date(e) or d["infobox_date"],
+                "date": wd_date(e) or parse_pt_date(d["infobox_date"]),
+                "date_source": "wikidata" if wd_date(e) else "infobox" if parse_pt_date(d["infobox_date"]) else None,
+                "date_text": d["infobox_date"],
                 "location": {"name": loc_name, "coordinates": loc_coords},
                 "commanders": commanders,
                 "country": d["countries"],
+                "source": {
+                    "wikipedia_url": "https://pt.wikipedia.org/wiki/" + d["title"].replace(" ", "_"),
+                    "wikipedia_revision": d["revision_id"],
+                    "wikidata_revision": e.get("lastrevid"),
+                    "retrieved": d["retrieved"],
+                },
                 "unstructured_text": d["text"],
             }
         )
-    return records
+    return records, excluded
 
 
 # --------------------------------------------------------------------------
@@ -419,17 +523,22 @@ def main():
         by_title[doc["title"]] = doc
         docs.append(doc)
 
-    records = build_records(docs)
+    records, excluded = build_records(docs)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUT.open("w", encoding="utf-8") as f:
-        for r in records:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    for path, rows in ((OUT, records), (EXCLUDED, excluded)):
+        with path.open("w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     if skipped:
         log(f"\nSkipped {len(skipped)}:")
         for title, reason in skipped:
             log(f"  {title}: {reason}")
+    if excluded:
+        log(f"\nExcluded {len(excluded)} articles that are not battles (see {EXCLUDED.name}):")
+        for x in excluded:
+            log(f"  {x['title']}: {x['reason']}")
     report(records)
     print(f"\nWrote {OUT}")
 

@@ -15,6 +15,7 @@ def run(script, out=None, skip_if_exists=None):
         raise SystemExit(f"Not found: {script_path}")
     print(f"Running {script}" + (f" -> {out}" if out else ""))
     if out:
+        (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
         with open(ROOT / out, "w") as f:
             subprocess.run(["uv", "run", str(script_path)], stdout=f, check=True, cwd=ROOT)
     else:
@@ -22,9 +23,11 @@ def run(script, out=None, skip_if_exists=None):
 
 
 def main():
-    run("scripts/scriptPT.py", "pt.txt", skip_if_exists="pt.txt")
-    run("scripts/scriptBR.py", "br.txt", skip_if_exists="br.txt")
+    run("scripts/scrapers/scriptPT.py", "data/input/pt.txt", skip_if_exists="data/input/pt.txt")
+    run("scripts/scrapers/scriptBR.py", "data/input/br.txt", skip_if_exists="data/input/br.txt")
     run("scripts/collect.py", skip_if_exists="data/battles.jsonl")
+    run("scripts/scrapers/scriptLocations.py", skip_if_exists="data/locations.jsonl")
+    run("scripts/scrapers/scriptCommanders.py", skip_if_exists="data/commanders.jsonl")
     run("scripts/eda.py")
 
 
