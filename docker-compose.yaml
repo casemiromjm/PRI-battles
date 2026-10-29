@@ -1,0 +1,14 @@
+services:
+    solr:
+        image: solr:10
+        container_name: solr
+        ports:
+            - "8983:8983"
+        volumes:
+            - ./data:/data
+            - solr_data:/var/solr
+        command: solr-precreate pri
+        restart: unless-stopped
+
+volumes:
+  solr_data:
