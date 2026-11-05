@@ -10,3 +10,8 @@ solr:
     @docker desktop start
     @wait
     @docker compose start
+
+[group: 'solr']
+index:
+    @uv run scripts/prepare_solr.py
+    @uv run scripts/index_solr.py

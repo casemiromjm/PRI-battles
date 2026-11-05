@@ -1,0 +1,270 @@
+{
+  "add-field-type": [
+    {
+      "name": "text_basic",
+      "class": "solr.TextField",
+      "positionIncrementGap": "100",
+      "analyzer": {
+        "tokenizer": {
+          "name": "standard"
+        },
+        "filters": [
+          {
+            "name": "lowercase"
+          }
+        ]
+      }
+    },
+    {
+      "name": "text_pt_folded",
+      "class": "solr.TextField",
+      "positionIncrementGap": "100",
+      "analyzer": {
+        "tokenizer": {
+          "name": "standard"
+        },
+        "filters": [
+          {
+            "name": "lowercase"
+          },
+          {
+            "name": "stop",
+            "ignoreCase": "true",
+            "words": "lang/stopwords_pt.txt",
+            "format": "snowball"
+          },
+          {
+            "name": "portugueseLightStem"
+          },
+          {
+            "name": "asciiFolding",
+            "preserveOriginal": "false"
+          }
+        ]
+      }
+    }
+  ],
+  "add-field": [
+    {
+      "name": "doc_type",
+      "type": "string",
+      "stored": true
+    },
+    {
+      "name": "name",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "text",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "location_name",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "location_description",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "location_region",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "location_country",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "commanders",
+      "type": "text_pt_folded",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "commander_descriptions",
+      "type": "text_pt_folded",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "name_basic",
+      "type": "text_basic",
+      "stored": false
+    },
+    {
+      "name": "text_basic",
+      "type": "text_basic",
+      "stored": false
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "location_region_s",
+      "type": "string",
+      "stored": false
+    },
+    {
+      "name": "location_country_s",
+      "type": "string",
+      "stored": false
+    },
+    {
+      "name": "commanders_s",
+      "type": "string",
+      "stored": false,
+      "multiValued": true
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "stored": true,
+      "indexed": false,
+      "docValues": false
+    },
+    {
+      "name": "date_text",
+      "type": "string",
+      "stored": true,
+      "indexed": false,
+      "docValues": false
+    },
+    {
+      "name": "year_start",
+      "type": "pint",
+      "stored": true
+    },
+    {
+      "name": "year_end",
+      "type": "pint",
+      "stored": true
+    },
+    {
+      "name": "location_coords",
+      "type": "location",
+      "stored": true
+    },
+    {
+      "name": "wikipedia_url",
+      "type": "string",
+      "stored": true,
+      "indexed": false,
+      "docValues": false
+    },
+    {
+      "name": "description",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "location_id",
+      "type": "string",
+      "stored": true
+    },
+    {
+      "name": "commander_ids",
+      "type": "string",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "battle_ids",
+      "type": "string",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "battles",
+      "type": "text_pt_folded",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "location_level",
+      "type": "string",
+      "stored": true
+    },
+    {
+      "name": "location_type",
+      "type": "text_pt_folded",
+      "stored": true,
+      "multiValued": true
+    },
+    {
+      "name": "historical_country",
+      "type": "text_pt_folded",
+      "stored": true
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "stored": true
+    },
+    {
+      "name": "population",
+      "type": "plong",
+      "stored": true
+    },
+    {
+      "name": "birth_date",
+      "type": "string",
+      "stored": true,
+      "indexed": false,
+      "docValues": false
+    },
+    {
+      "name": "death_date",
+      "type": "string",
+      "stored": true,
+      "indexed": false,
+      "docValues": false
+    },
+    {
+      "name": "birth_year",
+      "type": "pint",
+      "stored": true
+    },
+    {
+      "name": "death_year",
+      "type": "pint",
+      "stored": true
+    },
+    {
+      "name": "citizenship",
+      "type": "text_pt_folded",
+      "stored": true,
+      "multiValued": true
+    }
+  ],
+  "add-copy-field": [
+    {
+      "source": "name",
+      "dest": "name_basic"
+    },
+    {
+      "source": "text",
+      "dest": "text_basic"
+    },
+    {
+      "source": "location_region",
+      "dest": "location_region_s"
+    },
+    {
+      "source": "location_country",
+      "dest": "location_country_s"
+    },
+    {
+      "source": "commanders",
+      "dest": "commanders_s"
+    }
+  ]
+}

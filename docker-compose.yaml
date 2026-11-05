@@ -7,7 +7,13 @@ services:
         volumes:
             - ./data:/data
             - solr_data:/var/solr
-        command: solr-precreate pri
+        # One core per document type (battles, locations, commanders), so that each one has
+        # its own term statistics. precreate-core skips cores that already exist.
+        # --user-managed: standalone mode (Solr 10 defaults to SolrCloud), same as solr-precreate.
+        command:
+            - bash
+            - -c
+            - precreate-core battles && precreate-core locations && precreate-core commanders && exec solr-foreground --user-managed
         restart: unless-stopped
 
 volumes:

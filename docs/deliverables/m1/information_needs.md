@@ -25,6 +25,9 @@ ligeiramente quando os dados são recolhidos de novo).
 | 8 | Mulheres em combate | PT + BR | texto |
 | 9 | Batalhas da Revolução Farroupilha | BR | data, local (região), texto |
 | 10 | Comandantes da Revolução Farroupilha | BR | comandantes, data, local (região) |
+| 11 | Condições naturais que decidiram o combate | PT + BR | texto |
+| 12 | Fome e doença em cercos e campanhas | PT + BR | texto |
+| 13 | Escravizados em combate | PT + BR | texto |
 
 ## 1. Batalhas de D. Afonso Henriques
 
@@ -134,3 +137,19 @@ ligeiramente quando os dados são recolhidos de novo).
   Antônio de Sousa Neto, João da Silva Tavares, João Nunes da Silva Tavares,
   Francisco Pedro Buarque de Abreu, Teixeira Nunes, José Egídio Gordilho de Barbuda Filho,
   Manuel Antunes de Porciúncula.
+
+## 11. Condições naturais que decidiram o combate
+
+- **Descrição:** Em que batalhas o clima, o mar ou o terreno influenciaram de forma decisiva o resultado?
+- **Narrativa:** São relevantes os documentos em que tempestades, ventos, chuva, nevoeiro ou o terreno alteram o curso da batalha ou o seu desfecho. Não são relevantes as descrições do tempo ou da paisagem sem efeito no combate.
+
+## 12. Fome e doença em cercos e campanhas
+
+- **Descrição:** Que cercos ou campanhas foram marcados pela fome ou por epidemias?
+- **Narrativa:** São relevantes os documentos em que a fome, a falta de mantimentos ou a doença
+  enfraquecem um dos lados ou levam à rendição. Não são relevantes as menções de passagem a mantimentos ou a doenças sem consequência no conflito.
+
+## 13. Escravizados em combate
+
+- **Descrição:** Em que batalhas combateram pessoas escravizadas, libertos ou quilombolas?
+- **Narrativa:** São relevantes os documentos em que escravizados ou libertos combatem, incluindo os Lanceiros Negros. Não são relevantes as menções à escravatura apenas como contexto económico ou social.
