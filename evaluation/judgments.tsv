@@ -253,13 +253,13 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 10	Q2888296	Conquista de Ceuta	9	7				https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
 10	Q714196	Ofensiva da primavera de 1945 na Itália	8					https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
 10	Q5452540	Batalha de Tamão	10					https://pt.wikipedia.org/wiki/Batalha_de_Tamão
-10	Q2733432	Batalha de São Mamede	11					https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
-10	Q1121532	Batalha de Alcácer-Quibir	12					https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
-10	Q16253733	Batalha do Rio de Janeiro	13					https://pt.wikipedia.org/wiki/Batalha_do_Rio_de_Janeiro_(1567)
-10	Q157627	Batalha do Atlântico	14					https://pt.wikipedia.org/wiki/Batalha_do_Atlântico
-10	Q962311	Batalha de Passo Fundo	15					https://pt.wikipedia.org/wiki/Batalha_de_Passo_Fundo
-10	Q138199745	Batalha de Itararé	16					https://pt.wikipedia.org/wiki/Batalha_de_Itararé
-10	Q3651694	Campanha das Cordilheiras	17					https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira
-10	Q135804930	Campanha viquingue no norte de Portugal	18					https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
-10	Q120851322	Batalha de Três Lagoas	19					https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
-10	Q2887948	Batalha das Linhas de Elvas	20					https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas
+10	Q2733432	Batalha de São Mamede	11		1		lenda medieval associa sobrenaturalmente ao desastre e fratura das pernas do rei no Torneio/Batalha de Badajoz	https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
+10	Q1121532	Batalha de Alcácer-Quibir	12		1		ligada ao surgimento do Sebastianismo	https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
+10	Q16253733	Batalha do Rio de Janeiro	13		0		no documento em si não há menção, mas existe a menção em outros documentos	https://pt.wikipedia.org/wiki/Batalha_do_Rio_de_Janeiro_(1567)
+10	Q157627	Batalha do Atlântico	14		0			https://pt.wikipedia.org/wiki/Batalha_do_Atlântico
+10	Q962311	Batalha de Passo Fundo	15		0			https://pt.wikipedia.org/wiki/Batalha_de_Passo_Fundo
+10	Q138199745	Batalha de Itararé	16		0			https://pt.wikipedia.org/wiki/Batalha_de_Itararé
+10	Q3651694	Campanha das Cordilheiras	17		0			https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira
+10	Q135804930	Campanha viquingue no norte de Portugal	18		1			https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
+10	Q120851322	Batalha de Três Lagoas	19		0			https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
+10	Q2887948	Batalha das Linhas de Elvas	20		0	https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas
