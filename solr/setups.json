@@ -1,0 +1,21 @@
+{
+  "_comment": "The two retrieval setups compared in M2, for the battles core. scripts/index_solr.py stores each one as a Solr ParamSet, so a query only needs useParams=setup_a or useParams=setup_b (also works in the admin UI, in 'Raw Query Parameters').",
+  "setup_a": {
+    "_description": "Baseline. Lowercase-only analysis (text_basic: no stopwords, no stemming, no accent folding, no synonyms), name and text only, all fields with the same weight, any term matches (OR).",
+    "defType": "edismax",
+    "qf": "name_basic text_basic",
+    "q.op": "OR",
+    "fl": "id,name,score"
+  },
+  "setup_b": {
+    "_description": "Tuned. Portuguese analysis (text_pt_folded: stopwords, light stemming, accent folding, query-time synonyms from solr/synonyms_pt.txt), structured fields of the battle's location and commanders searched too, field boosts, phrase boost and minimum match.",
+    "defType": "edismax",
+    "qf": "name^3 commanders^2 location_name^2 location_region^2 location_country location_description text",
+    "pf": "name^5 text^2",
+    "ps": "3",
+    "mm": "2<-1 5<60%",
+    "tie": "0.1",
+    "sow": "false",
+    "fl": "id,name,score"
+  }
+}

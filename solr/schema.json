@@ -19,7 +19,7 @@
       "name": "text_pt_folded",
       "class": "solr.TextField",
       "positionIncrementGap": "100",
-      "analyzer": {
+      "indexAnalyzer": {
         "tokenizer": {
           "name": "standard"
         },
@@ -34,6 +34,43 @@
             "format": "snowball"
           },
           {
+            "name": "keywordMarker",
+            "pattern": "[íi]ndi[oa]s?|[íi]ndian[oa]s?",
+            "ignoreCase": "true"
+          },
+          {
+            "name": "portugueseLightStem"
+          },
+          {
+            "name": "asciiFolding",
+            "preserveOriginal": "false"
+          }
+        ]
+      },
+      "queryAnalyzer": {
+        "tokenizer": {
+          "name": "standard"
+        },
+        "filters": [
+          {
+            "name": "lowercase"
+          },
+          {
+            "name": "managedSynonymGraph",
+            "managed": "pt"
+          },
+          {
+            "name": "stop",
+            "ignoreCase": "true",
+            "words": "lang/stopwords_pt.txt",
+            "format": "snowball"
+          },
+          {
+            "name": "keywordMarker",
+            "pattern": "[íi]ndi[oa]s?|[íi]ndian[oa]s?",
+            "ignoreCase": "true"
+          },
+          {
             "name": "portugueseLightStem"
           },
           {
@@ -45,11 +82,6 @@
     }
   ],
   "add-field": [
-    {
-      "name": "doc_type",
-      "type": "string",
-      "stored": true
-    },
     {
       "name": "name",
       "type": "text_pt_folded",
@@ -161,11 +193,6 @@
       "docValues": false
     },
     {
-      "name": "description",
-      "type": "text_pt_folded",
-      "stored": true
-    },
-    {
       "name": "location_id",
       "type": "string",
       "stored": true
@@ -173,74 +200,6 @@
     {
       "name": "commander_ids",
       "type": "string",
-      "stored": true,
-      "multiValued": true
-    },
-    {
-      "name": "battle_ids",
-      "type": "string",
-      "stored": true,
-      "multiValued": true
-    },
-    {
-      "name": "battles",
-      "type": "text_pt_folded",
-      "stored": true,
-      "multiValued": true
-    },
-    {
-      "name": "location_level",
-      "type": "string",
-      "stored": true
-    },
-    {
-      "name": "location_type",
-      "type": "text_pt_folded",
-      "stored": true,
-      "multiValued": true
-    },
-    {
-      "name": "historical_country",
-      "type": "text_pt_folded",
-      "stored": true
-    },
-    {
-      "name": "country_code",
-      "type": "string",
-      "stored": true
-    },
-    {
-      "name": "population",
-      "type": "plong",
-      "stored": true
-    },
-    {
-      "name": "birth_date",
-      "type": "string",
-      "stored": true,
-      "indexed": false,
-      "docValues": false
-    },
-    {
-      "name": "death_date",
-      "type": "string",
-      "stored": true,
-      "indexed": false,
-      "docValues": false
-    },
-    {
-      "name": "birth_year",
-      "type": "pint",
-      "stored": true
-    },
-    {
-      "name": "death_year",
-      "type": "pint",
-      "stored": true
-    },
-    {
-      "name": "citizenship",
-      "type": "text_pt_folded",
       "stored": true,
       "multiValued": true
     }

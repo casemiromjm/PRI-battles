@@ -1,0 +1,24 @@
+# Query-time synonyms for setup B (field type text_pt_folded).
+# One group of equivalent terms per line, in lowercase. Every term in a group expands to all the others.
+# Synonyms are applied before stemming and accent folding, so list the accented and unaccented spellings.
+# índio/índia/indiano are not stemmed (keywordMarker in schema.json: otherwise índios and Índia both
+# become "indi"), so list their singular and plural forms too.
+# Loaded into Solr's managed synonyms (resource "pt") by scripts/index_solr.py.
+
+# people and groups
+wellington, wellesley
+farroupilha, farroupilhas, farrapos, farrapo
+holandeses, holandês, holandes, neerlandeses, flamengos
+índios, indios, índio, indio, indígenas, indigenas, indígena, indigena, gentio, nativos
+escravos, escravizados, cativos, escravas
+mouros, muçulmanos, muculmanos, sarracenos
+castelhanos, espanhóis, espanhois
+absolutistas, miguelistas
+
+# open information needs (docs/deliverables/m2/information_needs.md)
+tempestade, temporal, tormenta, tempestades
+fome, inanição, inanicao
+peste, epidemia, epidemias, pestilência, pestilencia
+ingleses, inglês, ingles, britânicos, britanicos, britânico, britanico
+emboscada, emboscadas, cilada, ciladas, tocaia
+milagre, milagres, prodígio, prodigio

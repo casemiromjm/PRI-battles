@@ -1,19 +1,12 @@
 """Build the Solr documents (M2) from the M1 collection.
 
-The three M1 files keep being three kinds of documents, told apart by `doc_type`:
+The retrieval unit is the battle: one Solr document per battle. Locations and commanders are
+not separate documents, they enrich the battle they belong to:
+  - locations.jsonl  -> location description, region (GeoNames admin1), present-day country
+  - commanders.jsonl -> commander names (resolved via Wikidata) and their descriptions
 
-  battles.jsonl    -> data/solr/battles.json     (doc_type = battle)
-  locations.jsonl  -> data/solr/locations.json   (doc_type = location)
-  commanders.jsonl -> data/solr/commanders.json  (doc_type = commander)
-
-Every document has the same core fields (id, doc_type, name, text, wikipedia_url), so the
-same query can run over any of them. The links between them are kept as ids
-(battle.location_id, battle.commander_ids, location/commander.battle_ids).
-
-Battles are also enriched with the location and commander data they need for searching
-(region, present-day country, commander names), because Solr has no joins at ranking time.
-
-Each output file is a JSON array, ready to POST to /solr/<core>/update.
+Input:  data/battles.jsonl, data/locations.jsonl, data/commanders.jsonl
+Output: data/solr/battles.json (a JSON array, ready to POST to /solr/battles/update)
 """
 
 import json
@@ -22,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = DATA / "solr"
+OUT = DATA / "solr" / "battles.json"
 
 
 def read_jsonl(path):
@@ -54,21 +47,12 @@ def unique(values):
     return out
 
 
-def coords_str(coords):
-    return f"{coords[0]},{coords[1]}" if coords else None
-
-
-def clean(doc):
-    """Solr rejects nulls/empty lists in typed fields: drop them."""
-    return {k: v for k, v in doc.items() if v not in (None, [], "")}
-
-
 def battle_doc(b, loc, cmds):
     year_start, year_end = parse_years(b["date"])
     geonames = (loc or {}).get("geonames") or {}
-    return clean({
+    coords = b["location"]["coordinates"] or (loc and loc.get("coordinates"))
+    doc = {
         "id": b["battle_id"],
-        "doc_type": "battle",
         "name": b["name"],
         "text": b["unstructured_text"],
         "wikipedia_url": b["source"]["wikipedia_url"],
@@ -80,7 +64,7 @@ def battle_doc(b, loc, cmds):
         # location (from battles.jsonl + locations.jsonl)
         "location_id": loc and loc["location_id"],
         "location_name": b["location"]["name"],
-        "location_coords": coords_str(b["location"]["coordinates"] or (loc and loc.get("coordinates"))),
+        "location_coords": f"{coords[0]},{coords[1]}" if coords else None,
         "location_description": loc and loc.get("description"),
         "location_region": geonames.get("admin1"),
         "location_country": loc and loc.get("present_country"),
@@ -88,61 +72,9 @@ def battle_doc(b, loc, cmds):
         "commander_ids": [c["commander_id"] for c in cmds],
         "commanders": unique(b["commanders"] + [c["name"] for c in cmds]),
         "commander_descriptions": unique(c.get("description") for c in cmds),
-    })
-
-
-def location_doc(loc):
-    geonames = loc.get("geonames") or {}
-    return clean({
-        "id": loc["location_id"],
-        "doc_type": "location",
-        "name": loc["name"],
-        "text": loc["summary"],
-        "wikipedia_url": loc["wikipedia_url"],
-        "description": loc["description"],
-        "location_level": loc["level"],
-        "location_type": loc["type"],
-        "historical_country": loc["country"],
-        "location_country": loc["present_country"],
-        "country_code": loc["country_code"],
-        "location_region": geonames.get("admin1"),
-        "population": geonames.get("population"),
-        "location_coords": coords_str(loc["coordinates"]),
-        "battle_ids": [b["battle_id"] for b in loc["battles"]],
-        "battles": [b["name"] for b in loc["battles"]],
-    })
-
-
-def commander_doc(c):
-    birth_year, _ = parse_years(c["birth_date"])
-    death_year, _ = parse_years(c["death_date"])
-    return clean({
-        "id": c["commander_id"],
-        "doc_type": "commander",
-        "name": c["name"],
-        "text": c["summary"],
-        "wikipedia_url": c["wikipedia_url"],
-        "description": c["description"],
-        "birth_date": c["birth_date"],
-        "death_date": c["death_date"],
-        "birth_year": birth_year,
-        "death_year": death_year,
-        "citizenship": c["citizenship"],
-        "battle_ids": [b["battle_id"] for b in c["battles"]],
-        "battles": [b["name"] for b in c["battles"]],
-    })
-
-
-def write(name, docs):
-    path = OUT / f"{name}.json"
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(docs, f, ensure_ascii=False, indent=1)
-    print(f"Wrote {len(docs):4} documents to {path.relative_to(ROOT)}")
-
-
-def coverage(docs, fields):
-    for field in fields:
-        print(f"    {field:18} {sum(1 for d in docs if field in d):4}/{len(docs)}")
+    }
+    # Solr rejects nulls/empty lists in typed fields: drop them
+    return {k: v for k, v in doc.items() if v not in (None, [], "")}
 
 
 def main():
@@ -157,18 +89,16 @@ def main():
         for b in c["battles"]:
             commanders_of.setdefault(b["battle_id"], []).append(c)
 
-    battle_docs = [battle_doc(b, location_of.get(b["battle_id"]), commanders_of.get(b["battle_id"], []))
-                   for b in battles]
-    location_docs = [location_doc(loc) for loc in locations]
-    commander_docs = [commander_doc(c) for c in commanders]
+    docs = [battle_doc(b, location_of.get(b["battle_id"]), commanders_of.get(b["battle_id"], []))
+            for b in battles]
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    write("battles", battle_docs)
-    coverage(battle_docs, ("text", "year_start", "location_region", "location_country", "commanders"))
-    write("locations", location_docs)
-    coverage(location_docs, ("text", "location_region", "location_country", "location_coords"))
-    write("commanders", commander_docs)
-    coverage(commander_docs, ("text", "description", "birth_year", "citizenship"))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(docs, f, ensure_ascii=False, indent=1)
+
+    print(f"Wrote {len(docs)} documents to {OUT.relative_to(ROOT)}")
+    for field in ("year_start", "location_coords", "location_region", "location_country", "commanders"):
+        print(f"  {field:18} {sum(1 for d in docs if field in d):4}/{len(docs)}")
 
 
 if __name__ == "__main__":

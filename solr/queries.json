@@ -1,0 +1,15 @@
+{
+  "_comment": "One query per information need (docs/deliverables/m2/information_needs.md), all on the battles core. q is what a user would type; it is the same for both setups (A: useParams=setup_a, B: useParams=setup_b), so the comparison is only about analysis and ranking. No filters: relevance depends on the text, not on exact metadata.",
+  "queries": [
+    { "id": 1,  "title": "Mulheres em combate",                         "q": "mulheres combateram na batalha" },
+    { "id": 2,  "title": "Escravizados em combate",                     "q": "escravos e libertos a combater" },
+    { "id": 3,  "title": "Participação indígena",                       "q": "participação dos índios na batalha" },
+    { "id": 4,  "title": "Aliados ingleses nas batalhas portuguesas",   "q": "ajuda dos ingleses aos portugueses na batalha" },
+    { "id": 5,  "title": "Vitórias em inferioridade numérica",          "q": "vitória em inferioridade numérica" },
+    { "id": 6,  "title": "Traição ou deserção",                         "q": "traição ou deserção na batalha" },
+    { "id": 7,  "title": "Emboscadas e ataques de surpresa",            "q": "emboscada ou ataque de surpresa" },
+    { "id": 8,  "title": "Condições naturais que decidiram o combate",  "q": "tempestade chuva nevoeiro terreno decidiram a batalha" },
+    { "id": 9,  "title": "Fome e doença em cercos e campanhas",         "q": "fome e epidemias no cerco" },
+    { "id": 10, "title": "Lendas e milagres",                           "q": "lenda ou milagre na batalha" }
+  ]
+}

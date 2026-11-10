@@ -1,21 +1,17 @@
-"""Apply the schema and (re)index battles, locations and commanders in Solr (M2).
+"""Apply the schema and (re)index the battles in Solr (M2).
 
 Safe to run several times: field types and fields are added the first time and replaced
-afterwards, and each core is emptied before indexing.
+afterwards, and the core is emptied before indexing.
 
-Each document type has its own core, so that term statistics (IDF) of one type don't affect
-the ranking of another:
-  data/solr/battles.json    -> core `battles`
-  data/solr/locations.json  -> core `locations`
-  data/solr/commanders.json -> core `commanders`
-The cores are created by docker-compose.yaml. All use the same schema (solr/schema.json);
-fields a type doesn't have simply stay empty. Cross-core links (battle_ids, location_id,
-commander_ids) can be followed with {!join fromIndex=<core> from=... to=...}.
+Steps, all on the `battles` core (created by docker-compose.yaml):
+  1. schema (solr/schema.json), with schemaless mode turned off;
+  2. query-time synonyms (solr/synonyms_pt.txt) loaded into Solr's managed synonyms, then a
+     core reload so they take effect;
+  3. the two retrieval setups (solr/setups.json) stored as ParamSets, so a query only needs
+     useParams=setup_a or useParams=setup_b;
+  4. the documents (data/solr/battles.json, built by scripts/prepare_solr.py).
 
-Requires Solr running (docker compose up -d) and data/solr/{battles,locations,commanders}.json
-(built by scripts/prepare_solr.py).
-
-Usage: uv run scripts/index_solr.py [--url http://localhost:8983/solr]
+Usage: uv run scripts/index_solr.py [--url http://localhost:8983/solr] [--core battles]
 """
 
 import argparse
@@ -26,8 +22,10 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "solr" / "schema.json"
-DOCS_DIR = ROOT / "data" / "solr"
-CORES = ("battles", "locations", "commanders")  # also the names of the files in DOCS_DIR
+SYNONYMS = ROOT / "solr" / "synonyms_pt.txt"
+SETUPS = ROOT / "solr" / "setups.json"
+DOCS = ROOT / "data" / "solr" / "battles.json"
+SYNONYMS_RESOURCE = "pt"  # the `managed` name used by the managedSynonymGraph filter in schema.json
 
 
 def post(url, payload):
@@ -38,7 +36,6 @@ def post(url, payload):
 
 
 def apply_schema(core):
-    """Apply solr/schema.json to one core."""
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     current = requests.get(f"{core}/schema", timeout=30).json()["schema"]
     types = {t["name"] for t in current["fieldTypes"]}
@@ -60,35 +57,78 @@ def apply_schema(core):
         commands["add-copy-field"] = new_copies
 
     post(f"{core}/schema", commands)
-    return len(schema["add-field-type"]), len(schema["add-field"]), len(schema["add-copy-field"])
+    print(f"Schema: {len(schema['add-field-type'])} field types, {len(schema['add-field'])} fields, "
+          f"{len(schema['add-copy-field'])} copy fields")
 
 
-def index(core, path):
-    """Empty one core and index the JSON array in `path` into it. Returns the number of docs."""
-    docs = json.loads(path.read_text(encoding="utf-8"))
+def read_synonyms():
+    """synonyms_pt.txt -> list of groups of equivalent terms."""
+    groups = []
+    for line in SYNONYMS.read_text(encoding="utf-8").splitlines():
+        line = line.split("#")[0].strip()
+        if line:
+            groups.append([t.strip().lower() for t in line.split(",") if t.strip()])
+    return groups
+
+
+def load_synonyms(core):
+    """Replace the managed synonyms of the core with synonyms_pt.txt."""
+    url = f"{core}/schema/analysis/synonyms/{SYNONYMS_RESOURCE}"
+    current = requests.get(url, timeout=30).json()["synonymMappings"]["managedMap"]
+    for term in current:  # start from an empty list, so removed lines don't stay behind
+        requests.delete(f"{url}/{requests.utils.quote(term, safe='')}", timeout=30).raise_for_status()
+    groups = read_synonyms()
+    for group in groups:
+        r = requests.put(url, json=group, timeout=30)  # a JSON list = all terms are equivalent
+        if not r.ok:
+            raise SystemExit(f"PUT {url} failed ({r.status_code}):\n{r.text}")
+    print(f"Synonyms: {len(groups)} groups")
+
+
+def reload_core(solr, name):
+    """Managed synonyms only take effect after the core is reloaded."""
+    r = requests.get(f"{solr}/admin/cores", params={"action": "RELOAD", "core": name}, timeout=120)
+    if not r.ok:
+        raise SystemExit(f"Reloading core {name} failed ({r.status_code}):\n{r.text}")
+
+
+def store_setups(core):
+    """Store setup_a / setup_b as ParamSets (keys starting with _ are comments)."""
+    setups = json.loads(SETUPS.read_text(encoding="utf-8"))
+    params = {name: {k: v for k, v in values.items() if not k.startswith("_")}
+              for name, values in setups.items() if not name.startswith("_")}
+    post(f"{core}/config/params", {"set": params})
+    print(f"Setups: {', '.join(params)}")
+
+
+def index(core):
+    docs = json.loads(DOCS.read_text(encoding="utf-8"))
     post(f"{core}/update?commit=true", {"delete": {"query": "*:*"}})
     post(f"{core}/update?commit=true", docs)
-    return requests.get(f"{core}/select", params={"q": "*:*", "rows": 0}, timeout=30).json()["response"]["numFound"]
+    n = requests.get(f"{core}/select", params={"q": "*:*", "rows": 0}, timeout=30).json()["response"]["numFound"]
+    print(f"Documents: {n} indexed (from {len(docs)} in {DOCS.relative_to(ROOT)})")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://localhost:8983/solr", help="Solr base URL")
-    solr = parser.parse_args().url.rstrip("/")
+    parser.add_argument("--core", default="battles")
+    args = parser.parse_args()
+    solr, name = args.url.rstrip("/"), args.core
+    core = f"{solr}/{name}"
     try:
         status = requests.get(f"{solr}/admin/cores", params={"action": "STATUS"}, timeout=5).json()["status"]
     except requests.ConnectionError:
         raise SystemExit(f"Solr is not reachable at {solr}. Start it with: docker compose up -d")
-    missing = [c for c in CORES if c not in status]
-    if missing:
-        raise SystemExit(f"Missing cores {missing}. They are created by docker-compose.yaml: "
+    if name not in status:
+        raise SystemExit(f"Core {name!r} does not exist. It is created by docker-compose.yaml: "
                          "docker compose up -d --force-recreate")
 
-    for name in CORES:
-        core = f"{solr}/{name}"
-        n_types, n_fields, n_copies = apply_schema(core)
-        n = index(core, DOCS_DIR / f"{name}.json")
-        print(f"{name:10} schema ({n_types} types, {n_fields} fields, {n_copies} copy fields), {n:4} documents indexed")
+    apply_schema(core)
+    load_synonyms(core)
+    reload_core(solr, name)
+    store_setups(core)
+    index(core)
 
 
 if __name__ == "__main__":
