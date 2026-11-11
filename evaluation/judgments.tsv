@@ -185,74 +185,74 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 8	Q3772937	Batalha Naval da Guiné	3	2				https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
 8	Q2890321	Batalha da Praia da Vitória	2	3				https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória
 8	Q616931	Batalha de Monte Caseros	5	4				https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
-8	Q2889383	Batalha de Montes Claros	4	6				https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros
-8	Q389349	Batalha do Buçaco	6	5				https://pt.wikipedia.org/wiki/Batalha_do_Buçaco
-8	Q5722272	Batalha de Camacuã	7					https://pt.wikipedia.org/wiki/Batalha_de_Camacuã
-8	Q138199745	Batalha de Itararé	9	7				https://pt.wikipedia.org/wiki/Batalha_de_Itararé
-8	Q2887826	Batalha de Almoster	8	8				https://pt.wikipedia.org/wiki/Batalha_de_Almoster
-8	Q2305019	Batalha de Curupaiti	16	9				https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti
-8	Q1341972	Batalha de Aljubarrota	10	14				https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
-8	Q1818854	Batalha de Monte Castello	12	10				https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello
-8	Q5742709	Campanha na costa de Castillos	11					https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
-8	Q2357384	Conquista portuguesa de Goa		11				https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
-8	Q276059	Batalha de Vitória		12				https://pt.wikipedia.org/wiki/Batalha_de_Vitória
-8	Q815121	Batalha de Badajoz		13				https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
-8	Q1632116	Batalha do Porto	13	15				https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)
-8	Q135804930	Campanha viquingue no norte de Portugal	14					https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
-8	Q1792643	Batalha do Salado	15					https://pt.wikipedia.org/wiki/Batalha_do_Salado
-8	Q4871138	Batalha de Grijó		16				https://pt.wikipedia.org/wiki/Batalha_de_Grijó
-8	Q1121532	Batalha de Alcácer-Quibir		17				https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
-8	Q116189458	Tomada de Laguna	17					https://pt.wikipedia.org/wiki/Tomada_de_Laguna
-8	Q4871321	Batalha do Jenipapo		18				https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-8	Q55627701	Operação Jove	18					https://pt.wikipedia.org/wiki/Operação_Jove
-8	Q4871476	Batalha de Combi	19					https://pt.wikipedia.org/wiki/Batalha_de_Combi
-8	Q120851322	Batalha de Três Lagoas		19				https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
-8	Q4872481	Batalha do Monte das Tabocas	20					https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
-8	Q4110453	Conquista de Malaca		20				https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
-9	Q1341972	Batalha de Aljubarrota	1	6				https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
-9	Q815177	Cerco de Lisboa (1147)	3	1				https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
-9	Q18485256	Cerco de Piratininga	14	2				https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
-9	Q3037792	Cerco do Porto	2	4				https://pt.wikipedia.org/wiki/Cerco_do_Porto
-9	Q7510200	Cerco de Lisboa (1384)		3				https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)
-9	Q2005365	Campanha do Mato Grosso	4	5				https://pt.wikipedia.org/wiki/Campanha_de_Mato_Grosso
-9	Q3651694	Campanha das Cordilheiras	5					https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira
-9	Q19019163	Invasões holandesas no Brasil	6					https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
-9	Q6981766	Batalha Naval do Rio Tejo		7				https://pt.wikipedia.org/wiki/Batalha_Naval_do_Rio_Tejo_(1384)
-9	Q5452540	Batalha de Tamão	7	10				https://pt.wikipedia.org/wiki/Batalha_de_Tamão
-9	Q2887948	Batalha das Linhas de Elvas		8				https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas
-9	Q2890728	Batalha de 4 de Maio	8					https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio
-9	Q3504617	Batalha de Cerro Corá	9	15				https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá
-9	Q2530225	Batalha dos Atoleiros		9				https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
-9	Q135804930	Campanha viquingue no norte de Portugal	10					https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
-9	Q3307845	Batalha de Tuiuti		11				https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti
-9	Q18485245	Cerco da Lapa	11					https://pt.wikipedia.org/wiki/Cerco_da_Lapa
-9	Q219697	Batalha de Navas de Tolosa		12				https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
-9	Q18485249	Cerco de Bagé	12					https://pt.wikipedia.org/wiki/Cerco_de_Bagé
-9	Q123019057	Cerco de Guimarães	13					https://pt.wikipedia.org/wiki/Cerco_de_Guimarães
-9	Q2888296	Conquista de Ceuta		13				https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
-9	Q2357384	Conquista portuguesa de Goa		14				https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
-9	Q7509913	Cerco de Caxias	15					https://pt.wikipedia.org/wiki/Cerco_de_Caxias
-9	Q4871321	Batalha do Jenipapo		16				https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-9	Q65166689	Cerco de Silves	16					https://pt.wikipedia.org/wiki/Cerco_de_Silves_(1189)
-9	Q3820712	Cerco de Paysandú	17					https://pt.wikipedia.org/wiki/Cerco_de_Paysandú
-9	Q2745716	Revolta Paulista de 1924		17				https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924
-9	Q120851322	Batalha de Três Lagoas		18				https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
-9	Q18485252	Cerco de Elvas	18					https://pt.wikipedia.org/wiki/Cerco_de_Elvas_(1644)
-9	Q1121532	Batalha de Alcácer-Quibir		19				https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
-9	Q7510366	Cerco de Salto	19					https://pt.wikipedia.org/wiki/Cerco_de_Salto
-9	Q48854974	Cerco de Badajoz	20					https://pt.wikipedia.org/wiki/Cerco_de_Badajoz
-9	Q7510095	Passagem de Humaitá		20				https://pt.wikipedia.org/wiki/Passagem_de_Humaitá
-10	Q4087472	Batalha de Trancoso	1	1				https://pt.wikipedia.org/wiki/Batalha_de_Trancoso
-10	Q1328537	Batalha de Ourique	2	2				https://pt.wikipedia.org/wiki/Batalha_de_Ourique
-10	Q1818854	Batalha de Monte Castello		3				https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello
-10	Q5742709	Campanha na costa de Castillos	3					https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
-10	Q219697	Batalha de Navas de Tolosa	4	4				https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
-10	Q1341972	Batalha de Aljubarrota	6	5				https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
-10	Q5817288	Batalha de Guaxenduba	5	6				https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
-10	Q119806726	Combate urbano na Revolta Paulista de 1924	7					https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
-10	Q2888296	Conquista de Ceuta	9	7				https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
-10	Q714196	Ofensiva da primavera de 1945 na Itália	8					https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
-10	Q5452540	Batalha de Tamão	10					https://pt.wikipedia.org/wiki/Batalha_de_Tamão
+8	Q2889383	Batalha de Montes Claros	4	6	0			https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros
+8	Q389349	Batalha do Buçaco	6	5	1			https://pt.wikipedia.org/wiki/Batalha_do_Buçaco
+8	Q5722272	Batalha de Camacuã	7		1			https://pt.wikipedia.org/wiki/Batalha_de_Camacuã
+8	Q138199745	Batalha de Itararé	9	7	0			https://pt.wikipedia.org/wiki/Batalha_de_Itararé
+8	Q2887826	Batalha de Almoster	8	8	1			https://pt.wikipedia.org/wiki/Batalha_de_Almoster
+8	Q2305019	Batalha de Curupaiti	16	9	1			https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti
+8	Q1341972	Batalha de Aljubarrota	10	14	1			https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+8	Q1818854	Batalha de Monte Castello	12	10	1			https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello
+8	Q5742709	Campanha na costa de Castillos	11	1	1			https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
+8	Q2357384	Conquista portuguesa de Goa		11	1			https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+8	Q276059	Batalha de Vitória		12	1			https://pt.wikipedia.org/wiki/Batalha_de_Vitória
+8	Q815121	Batalha de Badajoz		13	1			https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
+8	Q1632116	Batalha do Porto	13	15	1			https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)
+8	Q135804930	Campanha viquingue no norte de Portugal	14		1			https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
+8	Q1792643	Batalha do Salado	15		0			https://pt.wikipedia.org/wiki/Batalha_do_Salado
+8	Q4871138	Batalha de Grijó		16	1			https://pt.wikipedia.org/wiki/Batalha_de_Grijó
+8	Q1121532	Batalha de Alcácer-Quibir		17	1			https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
+8	Q116189458	Tomada de Laguna	17		0			https://pt.wikipedia.org/wiki/Tomada_de_Laguna
+8	Q4871321	Batalha do Jenipapo		18	0			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+8	Q55627701	Operação Jove	18		0			https://pt.wikipedia.org/wiki/Operação_Jove
+8	Q4871476	Batalha de Combi	19		0			https://pt.wikipedia.org/wiki/Batalha_de_Combi
+8	Q120851322	Batalha de Três Lagoas		19	1			https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
+8	Q4872481	Batalha do Monte das Tabocas	20		1			https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
+8	Q4110453	Conquista de Malaca		20	0			https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
+9	Q1341972	Batalha de Aljubarrota	1	6	0			https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+9	Q815177	Cerco de Lisboa (1147)	3	1	1			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
+9	Q18485256	Cerco de Piratininga	14	2	0			https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
+9	Q3037792	Cerco do Porto	2	4	1			https://pt.wikipedia.org/wiki/Cerco_do_Porto
+9	Q7510200	Cerco de Lisboa (1384)		3	0			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)
+9	Q2005365	Campanha do Mato Grosso	4	5	1			https://pt.wikipedia.org/wiki/Campanha_de_Mato_Grosso
+9	Q3651694	Campanha das Cordilheiras	5		1			https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira
+9	Q19019163	Invasões holandesas no Brasil	6		0			https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
+9	Q6981766	Batalha Naval do Rio Tejo		7	1			https://pt.wikipedia.org/wiki/Batalha_Naval_do_Rio_Tejo_(1384)
+9	Q5452540	Batalha de Tamão	7	10	0			https://pt.wikipedia.org/wiki/Batalha_de_Tamão
+9	Q2887948	Batalha das Linhas de Elvas		8	1			https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas
+9	Q2890728	Batalha de 4 de Maio	8		0			https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio
+9	Q3504617	Batalha de Cerro Corá	9	15	1			https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá
+9	Q2530225	Batalha dos Atoleiros		9	0			https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
+9	Q135804930	Campanha viquingue no norte de Portugal	10		0			https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
+9	Q3307845	Batalha de Tuiuti		11	1			https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti
+9	Q18485245	Cerco da Lapa	11		1			https://pt.wikipedia.org/wiki/Cerco_da_Lapa
+9	Q219697	Batalha de Navas de Tolosa		12	0			https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
+9	Q18485249	Cerco de Bagé	12		0			https://pt.wikipedia.org/wiki/Cerco_de_Bagé
+9	Q123019057	Cerco de Guimarães	13		0			https://pt.wikipedia.org/wiki/Cerco_de_Guimarães
+9	Q2888296	Conquista de Ceuta		13	1			https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
+9	Q2357384	Conquista portuguesa de Goa		14	1			https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+9	Q7509913	Cerco de Caxias	15		0			https://pt.wikipedia.org/wiki/Cerco_de_Caxias
+9	Q4871321	Batalha do Jenipapo		16	0			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+9	Q65166689	Cerco de Silves	16		0			https://pt.wikipedia.org/wiki/Cerco_de_Silves_(1189)
+9	Q3820712	Cerco de Paysandú	17		0			https://pt.wikipedia.org/wiki/Cerco_de_Paysandú
+9	Q2745716	Revolta Paulista de 1924		17	0			https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924
+9	Q120851322	Batalha de Três Lagoas		18	1			https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
+9	Q18485252	Cerco de Elvas	18		0			https://pt.wikipedia.org/wiki/Cerco_de_Elvas_(1644)
+9	Q1121532	Batalha de Alcácer-Quibir		19	1			https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
+9	Q7510366	Cerco de Salto	19		0			https://pt.wikipedia.org/wiki/Cerco_de_Salto
+9	Q48854974	Cerco de Badajoz	20		0			https://pt.wikipedia.org/wiki/Cerco_de_Badajoz
+9	Q7510095	Passagem de Humaitá		20	1			https://pt.wikipedia.org/wiki/Passagem_de_Humaitá
+10	Q4087472	Batalha de Trancoso	1	1	1			https://pt.wikipedia.org/wiki/Batalha_de_Trancoso
+10	Q1328537	Batalha de Ourique	2	2	1			https://pt.wikipedia.org/wiki/Batalha_de_Ourique
+10	Q1818854	Batalha de Monte Castello		3	0			https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello
+10	Q5742709	Campanha na costa de Castillos	3	0				https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
+10	Q219697	Batalha de Navas de Tolosa	4	4	0			https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
+10	Q1341972	Batalha de Aljubarrota	6	5	1			https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+10	Q5817288	Batalha de Guaxenduba	5	6	1			https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
+10	Q119806726	Combate urbano na Revolta Paulista de 1924	7		0			https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
+10	Q2888296	Conquista de Ceuta	9	7	0			https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
+10	Q714196	Ofensiva da primavera de 1945 na Itália	8		0			https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
+10	Q5452540	Batalha de Tamão	10		0			https://pt.wikipedia.org/wiki/Batalha_de_Tamão
 10	Q2733432	Batalha de São Mamede	11		1		lenda medieval associa sobrenaturalmente ao desastre e fratura das pernas do rei no Torneio/Batalha de Badajoz	https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
 10	Q1121532	Batalha de Alcácer-Quibir	12		1		ligada ao surgimento do Sebastianismo	https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
 10	Q16253733	Batalha do Rio de Janeiro	13		0		no documento em si não há menção, mas existe a menção em outros documentos	https://pt.wikipedia.org/wiki/Batalha_do_Rio_de_Janeiro_(1567)
