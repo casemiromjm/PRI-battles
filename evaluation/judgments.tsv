@@ -70,10 +70,10 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 3	Q5162454	Batalha da ilha Terceira	20	17	0		clamores de muitas mulheres	https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
 3	Q1628477	Batalha de Diu		18	0			https://pt.wikipedia.org/wiki/Batalha_de_Diu
 3	Q1341972	Batalha de Aljubarrota		20	1		matou pelas próprias mãos alguns castelhanos em fuga	https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
-4	Q2889839	Batalha do Sabugal	1	1				https://pt.wikipedia.org/wiki/Batalha_do_Sabugal
-4	Q3772937	Batalha Naval da Guiné	3	2				https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
-4	Q2890321	Batalha da Praia da Vitória	2	3				https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória
-4	Q616931	Batalha de Monte Caseros	5	4				https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
+4	Q2889839	Batalha do Sabugal	1	1	1			https://pt.wikipedia.org/wiki/Batalha_do_Sabugal
+4	Q3772937	Batalha Naval da Guiné	3	2	1			https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
+4	Q2890321	Batalha da Praia da Vitória	2	3	0		no documento é apenas contexto do ambiente. com o contexto de fora do documento seria relevante	https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória
+4	Q616931	Batalha de Monte Caseros	5	4	0		cita características, mas que não influenciaram o desfecho final	https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
 4	Q2889383	Batalha de Montes Claros	4	6	0			https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros
 4	Q389349	Batalha do Buçaco	6	5	1			https://pt.wikipedia.org/wiki/Batalha_do_Buçaco
 4	Q5722272	Batalha de Camacuã	7		1			https://pt.wikipedia.org/wiki/Batalha_de_Camacuã
