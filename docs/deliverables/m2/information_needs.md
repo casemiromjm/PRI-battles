@@ -1,15 +1,16 @@
 # Necessidades de informação (M2)
 
-Revisão das necessidades de informação do M1, seguindo o feedback do M1: as necessidades anteriores
-eram sobretudo de *data retrieval* (por exemplo, "batalhas da Guerra da Restauração em Portugal"
-resolve-se com um filtro por data e país). As novas necessidades são de *information retrieval*:
-a relevância depende do que o texto do artigo descreve, e não de um critério exato sobre os
-metadados. Nenhuma tem um conjunto fechado de respostas conhecido à partida.
+Para o M2 são usadas cinco das necessidades de informação do M1, numeradas de 1 a 5 (a tabela
+indica o número de cada uma no M1).
+Seguindo o feedback do M1, foram retiradas as necessidades que se resolvem apenas com um critério
+exato sobre os metadados (por exemplo, um filtro por data e país) e privilegiadas as que dependem
+do que o texto do artigo descreve: três delas (3, 4 e 5) não têm um conjunto fechado de
+respostas.
 
 A unidade de recuperação é a **batalha**: cada documento é um artigo de batalha, enriquecido com o
 seu local e os seus comandantes. Todas as necessidades pedem batalhas.
 
-Cada necessidade segue o formato TREC:
+Cada necessidade segue o formato habitual em Recuperação de Informação (TREC):
 
 - **Título:** o que o utilizador escreveria na caixa de pesquisa;
 - **Descrição:** a pergunta completa;
@@ -17,100 +18,63 @@ Cada necessidade segue o formato TREC:
 
 ## Avaliação
 
-Os documentos relevantes não são definidos à partida. Para cada necessidade, os 20 primeiros
-resultados de cada sistema são juntos (*pooling*) e avaliados manualmente, segundo a narrativa:
+Para cada necessidade, os 20 primeiros resultados de cada sistema são juntos (*pooling*) e
+avaliados manualmente, segundo a narrativa:
 
-- **2 — muito relevante:** o tema é central no artigo ou decisivo para o resultado da batalha;
 - **1 — relevante:** o tema está presente e é descrito, mas é secundário;
 - **0 — não relevante:** o tema não aparece, ou aparece apenas de passagem.
 
-Para as métricas binárias (P@k, AP, MAP), são relevantes os documentos com 1 ou 2.
+Para as métricas binárias (P@k, AP, MAP), são relevantes os documentos com 1. Nas necessidades
+1, 2 e 3, os documentos relevantes verificados no M1 servem de ponto de partida para a avaliação.
 
-| # | Título | Origem |
-|---|---|---|
-| 1 | Mulheres em combate | M1 (8) |
-| 2 | Escravizados em combate | M1 (13) |
-| 3 | Participação indígena | nova |
-| 4 | Aliados ingleses nas batalhas portuguesas | nova |
-| 5 | Vitórias em inferioridade numérica | nova |
-| 6 | Traição ou deserção | nova |
-| 7 | Emboscadas e ataques de surpresa | nova |
-| 8 | Condições naturais que decidiram o combate | M1 (11) |
-| 9 | Fome e doença em cercos e campanhas | M1 (12) |
-| 10 | Lendas e milagres | nova |
+| # | M1 | Título | Lista | Responde-se com |
+|---|---|---|---|---|
+| 1 | 1 | Batalhas de D. Afonso Henriques | PT | comandantes |
+| 2 | 6 | Batalhas contra os holandeses na Bahia e em Pernambuco | BR | data, local (região), texto |
+| 3 | 8 | Mulheres em combate | PT + BR | texto |
+| 4 | 11 | Condições naturais que decidiram o combate | PT + BR | texto |
+| 5 | 13 | Escravizados em combate | PT + BR | texto |
 
-## 1. Mulheres em combate
+## 1. Batalhas de D. Afonso Henriques
 
-- **Descrição:** Em que batalhas participaram mulheres nos combates ou na defesa?
+- **Descrição:** Em que batalhas e cercos participou D. Afonso Henriques?
+- **Narrativa:** São relevantes os documentos sobre batalhas ou cercos em que D. Afonso Henriques
+  comandou ou combateu. Não são relevantes batalhas do século XII em que é apenas mencionado (por
+  exemplo, travadas por outros comandantes durante o seu reinado).
+- **Relevantes (6):** Cerco de Guimarães (1127), Batalha de São Mamede (1128),
+  Batalha de Ourique (1139), Conquista de Santarém (1147), Cerco de Lisboa (1147),
+  Cerco de Santarém (1184).
+
+## 2. Batalhas contra os holandeses na Bahia e em Pernambuco
+
+- **Descrição:** Que batalhas se travaram contra os holandeses na Bahia e em Pernambuco no século
+  XVII?
+- **Narrativa:** São relevantes as batalhas e cercos das invasões holandesas no Nordeste do Brasil,
+  em terra ou no mar, incluindo os artigos sobre as invasões no seu conjunto. Não são relevantes
+  confrontos com os holandeses fora do Brasil.
+- **Relevantes (9):** Captura da Bahia (1624), Restauração da Bahia (1625),
+  Batalha de Porto Calvo (1637), Primeira e Segunda Batalha de Salvador (1638),
+  Batalha do Monte das Tabocas (1645), Batalha de Tejucupapo (1646),
+  Batalha dos Guararapes (1649), Invasões holandesas no Brasil.
+
+## 3. Mulheres em combate
+
+- **Descrição:** Em que batalhas travadas em Portugal ou no Brasil participaram mulheres nos
+  combates ou na defesa?
 - **Narrativa:** São relevantes os documentos que descrevem mulheres a combater ou a defender uma
   posição, incluindo figuras lendárias como a Padeira de Aljubarrota. Não são relevantes os
-  documentos em que as mulheres aparecem apenas como vítimas, reféns ou população em fuga, nem
-  aqueles em que apenas incentivam os homens a combater.
+  documentos em que as mulheres aparecem apenas como vítimas, reféns ou população em fuga (por
+  exemplo, Batalha de Casa Forte ou Batalha Naval de Vila Franca), nem aqueles em que apenas
+  incentivam os homens a combater (Batalha do Jenipapo).
+- **Relevantes (4):** Batalha de Aljubarrota (1385), Batalha da Salga (1581),
+  Batalha de Tejucupapo (1646), Batalha de Itaparica (1823).
 
-## 2. Escravizados em combate
+## 4. Condições naturais que decidiram o combate
+
+- **Descrição:** Em que batalhas o clima, o mar ou o terreno influenciaram de forma decisiva o resultado?
+- **Narrativa:** São relevantes os documentos em que tempestades, ventos, chuva, nevoeiro ou o terreno alteram o curso da batalha ou o seu desfecho. Não são relevantes as descrições do tempo ou da paisagem sem efeito no combate.
+
+## 5. Escravizados em combate
 
 - **Descrição:** Em que batalhas combateram pessoas escravizadas, libertos ou quilombolas?
-- **Narrativa:** São relevantes os documentos em que escravizados ou libertos combatem, incluindo
-  os Lanceiros Negros. Não são relevantes as menções à escravatura apenas como contexto económico
-  ou social.
-
-## 3. Participação indígena
-
-- **Descrição:** Em que batalhas os povos indígenas tiveram um papel ativo, como aliados ou como
-  adversários?
-- **Narrativa:** São relevantes os documentos em que grupos indígenas combatem, são aliados de um
-  dos lados ou influenciam o desfecho. Não são relevantes as menções apenas à população local ou ao
-  contexto colonial, sem participação no combate.
-
-## 4. Aliados ingleses nas batalhas portuguesas
-
-- **Descrição:** Em que batalhas a ajuda de tropas inglesas ou britânicas foi importante para as
-  forças portuguesas?
-- **Narrativa:** São relevantes os documentos em que tropas, arqueiros, navios ou comandantes
-  ingleses/britânicos combatem ao lado dos portugueses e contribuem para o resultado. Não são
-  relevantes as menções à aliança apenas no contexto diplomático, nem batalhas em que os ingleses
-  são adversários.
-
-## 5. Vitórias em inferioridade numérica
-
-- **Descrição:** Que batalhas foram vencidas pelo lado com menos soldados?
-- **Narrativa:** São relevantes os documentos em que o vencedor estava em clara inferioridade
-  numérica e o texto o refere. Não são relevantes as batalhas em que só são indicados os efetivos,
-  sem que a diferença seja relevante para o resultado, nem as derrotas do lado mais fraco.
-
-## 6. Traição ou deserção
-
-- **Descrição:** Em que batalhas uma traição, uma deserção ou uma mudança de lado influenciou o
-  resultado?
-- **Narrativa:** São relevantes os documentos em que a traição de um aliado, a deserção de tropas
-  ou a passagem para o lado inimigo afeta o curso da batalha. Não são relevantes as acusações de
-  traição feitas apenas depois da batalha, sem efeito no combate.
-
-## 7. Emboscadas e ataques de surpresa
-
-- **Descrição:** Que batalhas foram decididas por uma emboscada ou por um ataque de surpresa?
-- **Narrativa:** São relevantes os documentos em que uma emboscada, um ataque noturno ou um ataque
-  inesperado é a tática principal ou decide o resultado. Não são relevantes as menções a pequenas
-  escaramuças de surpresa sem efeito no desfecho.
-
-## 8. Condições naturais que decidiram o combate
-
-- **Descrição:** Em que batalhas o clima, o mar ou o terreno influenciaram de forma decisiva o
-  resultado?
-- **Narrativa:** São relevantes os documentos em que tempestades, ventos, chuva, nevoeiro ou o
-  terreno alteram o curso da batalha ou o seu desfecho. Não são relevantes as descrições do tempo
-  ou da paisagem sem efeito no combate.
-
-## 9. Fome e doença em cercos e campanhas
-
-- **Descrição:** Que cercos ou campanhas foram marcados pela fome ou por epidemias?
-- **Narrativa:** São relevantes os documentos em que a fome, a falta de mantimentos ou a doença
-  enfraquecem um dos lados ou levam à rendição. Não são relevantes as menções de passagem a
-  mantimentos ou a doenças sem consequência no conflito.
-
-## 10. Lendas e milagres
-
-- **Descrição:** Que batalhas estão associadas a lendas, milagres ou intervenções sobrenaturais?
-- **Narrativa:** São relevantes os documentos que relatam uma lenda, um milagre ou uma aparição
-  ligada à batalha (por exemplo, o milagre de Ourique). Não são relevantes as batalhas que apenas
-  são mencionadas em obras literárias, nem os nomes de santos usados só como nome de um local.
+- **Narrativa:** São relevantes os documentos em que escravizados ou libertos combatem, incluindo os Lanceiros Negros. Não são relevantes as menções à escravatura apenas como contexto económico ou social.

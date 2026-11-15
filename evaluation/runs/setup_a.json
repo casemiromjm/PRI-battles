@@ -1,5 +1,297 @@
 {
  "1": {
+  "q": "batalhas e cercos de D. Afonso Henriques",
+  "num_found": 238,
+  "results": [
+   {
+    "rank": 1,
+    "id": "Q123019057",
+    "name": "Cerco de Guimarães",
+    "score": 8.384316,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Guimarães"
+   },
+   {
+    "rank": 2,
+    "id": "Q2733432",
+    "name": "Batalha de São Mamede",
+    "score": 6.577091,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede"
+   },
+   {
+    "rank": 3,
+    "id": "Q1328537",
+    "name": "Batalha de Ourique",
+    "score": 5.738672,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
+   },
+   {
+    "rank": 4,
+    "id": "Q5162445",
+    "name": "Conquista de Santarém",
+    "score": 5.691138,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Santarém"
+   },
+   {
+    "rank": 5,
+    "id": "Q815177",
+    "name": "Cerco de Lisboa (1147)",
+    "score": 5.552196,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)"
+   },
+   {
+    "rank": 6,
+    "id": "Q48854974",
+    "name": "Cerco de Badajoz",
+    "score": 5.2517548,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Badajoz"
+   },
+   {
+    "rank": 7,
+    "id": "Q9651035",
+    "name": "Batalha de Cerneja",
+    "score": 5.2048373,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerneja"
+   },
+   {
+    "rank": 8,
+    "id": "Q121065824",
+    "name": "Cerco de Coimbra",
+    "score": 4.538758,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Coimbra"
+   },
+   {
+    "rank": 9,
+    "id": "Q124485717",
+    "name": "Batalha do Cabo Espichel",
+    "score": 4.0924225,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel"
+   },
+   {
+    "rank": 10,
+    "id": "Q2887822",
+    "name": "Batalha de Alfarrobeira",
+    "score": 3.066701,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira"
+   },
+   {
+    "rank": 11,
+    "id": "Q9651130",
+    "name": "Batalha de Vatalandi",
+    "score": 3.0265174,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi"
+   },
+   {
+    "rank": 12,
+    "id": "Q106542709",
+    "name": "Batalha de Água de Maias",
+    "score": 2.9459805,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Água_de_Maias"
+   },
+   {
+    "rank": 13,
+    "id": "Q1628477",
+    "name": "Batalha de Diu",
+    "score": 2.9322712,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
+   },
+   {
+    "rank": 14,
+    "id": "Q1792643",
+    "name": "Batalha do Salado",
+    "score": 2.91511,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Salado"
+   },
+   {
+    "rank": 15,
+    "id": "Q4871476",
+    "name": "Batalha de Combi",
+    "score": 2.9023247,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Combi"
+   },
+   {
+    "rank": 16,
+    "id": "Q25446956",
+    "name": "Conquista de Faro",
+    "score": 2.8453758,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Faro"
+   },
+   {
+    "rank": 17,
+    "id": "Q2888296",
+    "name": "Conquista de Ceuta",
+    "score": 2.6561701,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Ceuta"
+   },
+   {
+    "rank": 18,
+    "id": "Q3099190",
+    "name": "Batalha Naval de Vila Franca",
+    "score": 2.365425,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca"
+   },
+   {
+    "rank": 19,
+    "id": "Q4087480",
+    "name": "Batalha de Chaul",
+    "score": 2.321356,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Chaul"
+   },
+   {
+    "rank": 20,
+    "id": "Q4110453",
+    "name": "Conquista de Malaca",
+    "score": 2.315778,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)"
+   }
+  ]
+ },
+ "2": {
+  "q": "batalhas contra os holandeses na Bahia e em Pernambuco",
+  "num_found": 238,
+  "results": [
+   {
+    "rank": 1,
+    "id": "Q19019163",
+    "name": "Invasões holandesas no Brasil",
+    "score": 6.8125877,
+    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
+   },
+   {
+    "rank": 2,
+    "id": "Q3504102",
+    "name": "Batalha dos Guararapes",
+    "score": 6.680927,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes"
+   },
+   {
+    "rank": 3,
+    "id": "Q3286392",
+    "name": "Restauração da Bahia",
+    "score": 6.6336517,
+    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
+   },
+   {
+    "rank": 4,
+    "id": "Q15845036",
+    "name": "Captura do Recife",
+    "score": 6.4429693,
+    "url": "https://pt.wikipedia.org/wiki/Saque_do_Recife"
+   },
+   {
+    "rank": 5,
+    "id": "Q18500027",
+    "name": "Batalha de Casa Forte",
+    "score": 6.3654222,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte"
+   },
+   {
+    "rank": 6,
+    "id": "Q3704801",
+    "name": "Captura da Bahia",
+    "score": 6.0080824,
+    "url": "https://pt.wikipedia.org/wiki/Captura_da_Bahia"
+   },
+   {
+    "rank": 7,
+    "id": "Q2890640",
+    "name": "Batalha Naval de Abrolhos",
+    "score": 5.004187,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos"
+   },
+   {
+    "rank": 8,
+    "id": "Q9651111",
+    "name": "Batalha de Tejucupapo",
+    "score": 4.9540625,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo"
+   },
+   {
+    "rank": 9,
+    "id": "Q29607",
+    "name": "Batalha de Pirajá",
+    "score": 4.5360594,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Pirajá"
+   },
+   {
+    "rank": 10,
+    "id": "Q118213937",
+    "name": "Batalha do rio Cotejipe",
+    "score": 3.609161,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_rio_Cotegipe"
+   },
+   {
+    "rank": 11,
+    "id": "Q125510949",
+    "name": "Batalha de Porto Calvo",
+    "score": 3.1928618,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Porto_Calvo"
+   },
+   {
+    "rank": 12,
+    "id": "Q2480544",
+    "name": "Batalha do Passo do Rosário",
+    "score": 3.069495,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário"
+   },
+   {
+    "rank": 13,
+    "id": "Q4872481",
+    "name": "Batalha do Monte das Tabocas",
+    "score": 2.9427044,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas"
+   },
+   {
+    "rank": 14,
+    "id": "Q111918023",
+    "name": "Batalha de Cachoeira",
+    "score": 2.8584766,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cachoeira"
+   },
+   {
+    "rank": 15,
+    "id": "Q1752752",
+    "name": "Batalha de Ambuíla",
+    "score": 2.7761905,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla"
+   },
+   {
+    "rank": 16,
+    "id": "Q127692117",
+    "name": "Batalha do Forte São Pedro",
+    "score": 2.7737494,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Forte_São_Pedro"
+   },
+   {
+    "rank": 17,
+    "id": "Q5817288",
+    "name": "Batalha de Guaxenduba",
+    "score": 2.7226415,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
+   },
+   {
+    "rank": 18,
+    "id": "Q4871321",
+    "name": "Batalha do Jenipapo",
+    "score": 2.650078,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
+   },
+   {
+    "rank": 19,
+    "id": "Q4871476",
+    "name": "Batalha de Combi",
+    "score": 2.5955107,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Combi"
+   },
+   {
+    "rank": 20,
+    "id": "Q2597500",
+    "name": "Revolta dos 18 do Forte de Copacabana",
+    "score": 2.5897732,
+    "url": "https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana"
+   }
+  ]
+ },
+ "3": {
   "q": "mulheres combateram na batalha",
   "num_found": 229,
   "results": [
@@ -145,883 +437,7 @@
    }
   ]
  },
- "2": {
-  "q": "escravos e libertos a combater",
-  "num_found": 238,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q1628477",
-    "name": "Batalha de Diu",
-    "score": 2.0441809,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
-   },
-   {
-    "rank": 2,
-    "id": "Q9651083",
-    "name": "Batalha de Porongos",
-    "score": 2.0098696,
-    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
-   },
-   {
-    "rank": 3,
-    "id": "Q19019163",
-    "name": "Invasões holandesas no Brasil",
-    "score": 1.9645612,
-    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
-   },
-   {
-    "rank": 4,
-    "id": "Q3307845",
-    "name": "Batalha de Tuiuti",
-    "score": 1.8527528,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti"
-   },
-   {
-    "rank": 5,
-    "id": "Q4087480",
-    "name": "Batalha de Chaul",
-    "score": 1.7265464,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Chaul"
-   },
-   {
-    "rank": 6,
-    "id": "Q1328537",
-    "name": "Batalha de Ourique",
-    "score": 1.6239951,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
-   },
-   {
-    "rank": 7,
-    "id": "Q4872481",
-    "name": "Batalha do Monte das Tabocas",
-    "score": 1.6207764,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas"
-   },
-   {
-    "rank": 8,
-    "id": "Q5162454",
-    "name": "Batalha da ilha Terceira",
-    "score": 1.5778803,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
-   },
-   {
-    "rank": 9,
-    "id": "Q4400908",
-    "name": "Batalha de Caiboaté",
-    "score": 1.50738,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté"
-   },
-   {
-    "rank": 10,
-    "id": "Q2717440",
-    "name": "Batalha de Campo Grande",
-    "score": 1.3508488,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande"
-   },
-   {
-    "rank": 11,
-    "id": "Q1752752",
-    "name": "Batalha de Ambuíla",
-    "score": 1.3060205,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla"
-   },
-   {
-    "rank": 12,
-    "id": "Q932519",
-    "name": "Batalha de M'Bororé",
-    "score": 1.2750148,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé"
-   },
-   {
-    "rank": 13,
-    "id": "Q3772937",
-    "name": "Batalha Naval da Guiné",
-    "score": 1.2749522,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné"
-   },
-   {
-    "rank": 14,
-    "id": "Q3286965",
-    "name": "Invasão da Guiana Francesa",
-    "score": 1.2455269,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_da_Guiana_Francesa"
-   },
-   {
-    "rank": 15,
-    "id": "Q770372",
-    "name": "Operação Mar Verde",
-    "score": 1.2427974,
-    "url": "https://pt.wikipedia.org/wiki/Operação_Mar_Verde"
-   },
-   {
-    "rank": 16,
-    "id": "Q2745716",
-    "name": "Revolta Paulista de 1924",
-    "score": 1.1973933,
-    "url": "https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924"
-   },
-   {
-    "rank": 17,
-    "id": "Q4871774",
-    "name": "Batalha de Monte Santiago",
-    "score": 1.1890066,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago"
-   },
-   {
-    "rank": 18,
-    "id": "Q3286392",
-    "name": "Restauração da Bahia",
-    "score": 1.164747,
-    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
-   },
-   {
-    "rank": 19,
-    "id": "Q616931",
-    "name": "Batalha de Monte Caseros",
-    "score": 1.1397518,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros"
-   },
-   {
-    "rank": 20,
-    "id": "Q245874",
-    "name": "Combate de Évora",
-    "score": 1.0139276,
-    "url": "https://pt.wikipedia.org/wiki/Combate_de_Évora"
-   }
-  ]
- },
- "3": {
-  "q": "participação dos índios na batalha",
-  "num_found": 236,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q3504102",
-    "name": "Batalha dos Guararapes",
-    "score": 3.7672207,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes"
-   },
-   {
-    "rank": 2,
-    "id": "Q9651083",
-    "name": "Batalha de Porongos",
-    "score": 3.3311546,
-    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
-   },
-   {
-    "rank": 3,
-    "id": "Q16497147",
-    "name": "Batalha do Cricaré",
-    "score": 3.2391605,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cricaré"
-   },
-   {
-    "rank": 4,
-    "id": "Q4400908",
-    "name": "Batalha de Caiboaté",
-    "score": 3.2120214,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté"
-   },
-   {
-    "rank": 5,
-    "id": "Q18485256",
-    "name": "Cerco de Piratininga",
-    "score": 3.0578542,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Piratininga"
-   },
-   {
-    "rank": 6,
-    "id": "Q5817288",
-    "name": "Batalha de Guaxenduba",
-    "score": 3.0488796,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
-   },
-   {
-    "rank": 7,
-    "id": "Q714196",
-    "name": "Ofensiva da primavera de 1945 na Itália",
-    "score": 2.6669273,
-    "url": "https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália"
-   },
-   {
-    "rank": 8,
-    "id": "Q2597500",
-    "name": "Revolta dos 18 do Forte de Copacabana",
-    "score": 2.3142252,
-    "url": "https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana"
-   },
-   {
-    "rank": 9,
-    "id": "Q2890693",
-    "name": "Batalha dos Pirenéus",
-    "score": 2.1558778,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Pirenéus"
-   },
-   {
-    "rank": 10,
-    "id": "Q2530225",
-    "name": "Batalha dos Atoleiros",
-    "score": 2.1451612,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros"
-   },
-   {
-    "rank": 11,
-    "id": "Q2717440",
-    "name": "Batalha de Campo Grande",
-    "score": 2.1083426,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande"
-   },
-   {
-    "rank": 12,
-    "id": "Q9172454",
-    "name": "Batalha do Fanfa",
-    "score": 2.1068122,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Ilha_do_Fanfa"
-   },
-   {
-    "rank": 13,
-    "id": "Q10293069",
-    "name": "Operação Tridente",
-    "score": 1.9927859,
-    "url": "https://pt.wikipedia.org/wiki/Operação_Tridente"
-   },
-   {
-    "rank": 14,
-    "id": "Q5742709",
-    "name": "Campanha na costa de Castillos",
-    "score": 1.9592086,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos"
-   },
-   {
-    "rank": 15,
-    "id": "Q1088364",
-    "name": "Batalha de La Lys",
-    "score": 1.9461824,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)"
-   },
-   {
-    "rank": 16,
-    "id": "Q1130507",
-    "name": "Ofensiva dos Cem Dias",
-    "score": 1.9415885,
-    "url": "https://pt.wikipedia.org/wiki/Ofensiva_dos_Cem_Dias"
-   },
-   {
-    "rank": 17,
-    "id": "Q3286392",
-    "name": "Restauração da Bahia",
-    "score": 1.7485951,
-    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
-   },
-   {
-    "rank": 18,
-    "id": "Q3647744",
-    "name": "Batalha de Avaí",
-    "score": 1.7294085,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Avaí"
-   },
-   {
-    "rank": 19,
-    "id": "Q9651111",
-    "name": "Batalha de Tejucupapo",
-    "score": 1.7139201,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo"
-   },
-   {
-    "rank": 20,
-    "id": "Q119806726",
-    "name": "Combate urbano na Revolta Paulista de 1924",
-    "score": 1.6075737,
-    "url": "https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924"
-   }
-  ]
- },
  "4": {
-  "q": "ajuda dos ingleses aos portugueses na batalha",
-  "num_found": 236,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q2530225",
-    "name": "Batalha dos Atoleiros",
-    "score": 5.8725367,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros"
-   },
-   {
-    "rank": 2,
-    "id": "Q1341972",
-    "name": "Batalha de Aljubarrota",
-    "score": 4.712742,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
-   },
-   {
-    "rank": 3,
-    "id": "Q815177",
-    "name": "Cerco de Lisboa (1147)",
-    "score": 4.688795,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)"
-   },
-   {
-    "rank": 4,
-    "id": "Q3504102",
-    "name": "Batalha dos Guararapes",
-    "score": 4.2940726,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes"
-   },
-   {
-    "rank": 5,
-    "id": "Q2092338",
-    "name": "Batalha de Suvali",
-    "score": 4.157297,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Suvali"
-   },
-   {
-    "rank": 6,
-    "id": "Q15845036",
-    "name": "Captura do Recife",
-    "score": 3.6899576,
-    "url": "https://pt.wikipedia.org/wiki/Saque_do_Recife"
-   },
-   {
-    "rank": 7,
-    "id": "Q2889892",
-    "name": "Batalha da ilha de Saltes",
-    "score": 3.565629,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes"
-   },
-   {
-    "rank": 8,
-    "id": "Q2888296",
-    "name": "Conquista de Ceuta",
-    "score": 3.4755766,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Ceuta"
-   },
-   {
-    "rank": 9,
-    "id": "Q1628477",
-    "name": "Batalha de Diu",
-    "score": 3.3995347,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
-   },
-   {
-    "rank": 10,
-    "id": "Q5162445",
-    "name": "Conquista de Santarém",
-    "score": 3.166118,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Santarém"
-   },
-   {
-    "rank": 11,
-    "id": "Q5452540",
-    "name": "Batalha de Tamão",
-    "score": 3.0772042,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tamão"
-   },
-   {
-    "rank": 12,
-    "id": "Q19019163",
-    "name": "Invasões holandesas no Brasil",
-    "score": 3.0366428,
-    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
-   },
-   {
-    "rank": 13,
-    "id": "Q2357384",
-    "name": "Conquista portuguesa de Goa",
-    "score": 3.0308676,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa"
-   },
-   {
-    "rank": 14,
-    "id": "Q5162454",
-    "name": "Batalha da ilha Terceira",
-    "score": 3.0100317,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
-   },
-   {
-    "rank": 15,
-    "id": "Q7510200",
-    "name": "Cerco de Lisboa (1384)",
-    "score": 2.817347,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)"
-   },
-   {
-    "rank": 16,
-    "id": "Q4871476",
-    "name": "Batalha de Combi",
-    "score": 2.7997377,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Combi"
-   },
-   {
-    "rank": 17,
-    "id": "Q3286392",
-    "name": "Restauração da Bahia",
-    "score": 2.7726386,
-    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
-   },
-   {
-    "rank": 18,
-    "id": "Q3099190",
-    "name": "Batalha Naval de Vila Franca",
-    "score": 2.6868234,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca"
-   },
-   {
-    "rank": 19,
-    "id": "Q16497147",
-    "name": "Batalha do Cricaré",
-    "score": 2.6646283,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cricaré"
-   },
-   {
-    "rank": 20,
-    "id": "Q16497166",
-    "name": "Batalha Naval de Montevidéu",
-    "score": 2.649192,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu"
-   }
-  ]
- },
- "5": {
-  "q": "vitória em inferioridade numérica",
-  "num_found": 231,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q2890728",
-    "name": "Batalha de 4 de Maio",
-    "score": 4.6819315,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio"
-   },
-   {
-    "rank": 2,
-    "id": "Q2530225",
-    "name": "Batalha dos Atoleiros",
-    "score": 3.8987768,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros"
-   },
-   {
-    "rank": 3,
-    "id": "Q135112115",
-    "name": "Cerco da Volta da Empresa",
-    "score": 3.8106263,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_da_Volta_da_Empresa"
-   },
-   {
-    "rank": 4,
-    "id": "Q276059",
-    "name": "Batalha de Vitória",
-    "score": 2.2400982,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vitória"
-   },
-   {
-    "rank": 5,
-    "id": "Q3651704",
-    "name": "Invasão de Corrientes",
-    "score": 2.1976354,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_de_Corrientes"
-   },
-   {
-    "rank": 6,
-    "id": "Q2890693",
-    "name": "Batalha dos Pirenéus",
-    "score": 2.0421567,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Pirenéus"
-   },
-   {
-    "rank": 7,
-    "id": "Q2734129",
-    "name": "Batalha de Toro",
-    "score": 1.9799076,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Toro"
-   },
-   {
-    "rank": 8,
-    "id": "Q2890321",
-    "name": "Batalha da Praia da Vitória",
-    "score": 1.801464,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória"
-   },
-   {
-    "rank": 9,
-    "id": "Q9651130",
-    "name": "Batalha de Vatalandi",
-    "score": 1.6638949,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi"
-   },
-   {
-    "rank": 10,
-    "id": "Q4870666",
-    "name": "Batalha de Carumbé",
-    "score": 1.6529698,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Carumbé"
-   },
-   {
-    "rank": 11,
-    "id": "Q3504617",
-    "name": "Batalha de Cerro Corá",
-    "score": 1.5257481,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá"
-   },
-   {
-    "rank": 12,
-    "id": "Q119806726",
-    "name": "Combate urbano na Revolta Paulista de 1924",
-    "score": 1.4403837,
-    "url": "https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924"
-   },
-   {
-    "rank": 13,
-    "id": "Q3775020",
-    "name": "Batalha de Jataí",
-    "score": 1.4210653,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Jataí"
-   },
-   {
-    "rank": 14,
-    "id": "Q106542709",
-    "name": "Batalha de Água de Maias",
-    "score": 1.405333,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Água_de_Maias"
-   },
-   {
-    "rank": 15,
-    "id": "Q708580",
-    "name": "Batalha de Salamanca",
-    "score": 1.3716692,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Salamanca"
-   },
-   {
-    "rank": 16,
-    "id": "Q324344",
-    "name": "Combate da Roliça",
-    "score": 1.3469217,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Roliça"
-   },
-   {
-    "rank": 17,
-    "id": "Q2745716",
-    "name": "Revolta Paulista de 1924",
-    "score": 1.3420359,
-    "url": "https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924"
-   },
-   {
-    "rank": 18,
-    "id": "Q5722798",
-    "name": "Batalha de Piribebuí",
-    "score": 1.3340775,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Piribebuy"
-   },
-   {
-    "rank": 19,
-    "id": "Q1088364",
-    "name": "Batalha de La Lys",
-    "score": 1.243037,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)"
-   },
-   {
-    "rank": 20,
-    "id": "Q569290",
-    "name": "Batalha de Fontes de Onor",
-    "score": 1.1994925,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Fontes_de_Onor"
-   }
-  ]
- },
- "6": {
-  "q": "traição ou deserção na batalha",
-  "num_found": 230,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q9651083",
-    "name": "Batalha de Porongos",
-    "score": 2.7443743,
-    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
-   },
-   {
-    "rank": 2,
-    "id": "Q9172454",
-    "name": "Batalha do Fanfa",
-    "score": 2.7271688,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Ilha_do_Fanfa"
-   },
-   {
-    "rank": 3,
-    "id": "Q5742709",
-    "name": "Campanha na costa de Castillos",
-    "score": 2.3156111,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos"
-   },
-   {
-    "rank": 4,
-    "id": "Q689471",
-    "name": "Batalha de Albuera",
-    "score": 2.2333353,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Albuera"
-   },
-   {
-    "rank": 5,
-    "id": "Q19019163",
-    "name": "Invasões holandesas no Brasil",
-    "score": 2.2290456,
-    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
-   },
-   {
-    "rank": 6,
-    "id": "Q1088364",
-    "name": "Batalha de La Lys",
-    "score": 2.2288065,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)"
-   },
-   {
-    "rank": 7,
-    "id": "Q2305019",
-    "name": "Batalha de Curupaiti",
-    "score": 2.0448332,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti"
-   },
-   {
-    "rank": 8,
-    "id": "Q119806726",
-    "name": "Combate urbano na Revolta Paulista de 1924",
-    "score": 1.9121039,
-    "url": "https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924"
-   },
-   {
-    "rank": 9,
-    "id": "Q5162454",
-    "name": "Batalha da ilha Terceira",
-    "score": 1.842668,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
-   },
-   {
-    "rank": 10,
-    "id": "Q714196",
-    "name": "Ofensiva da primavera de 1945 na Itália",
-    "score": 1.7356746,
-    "url": "https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália"
-   },
-   {
-    "rank": 11,
-    "id": "Q3704801",
-    "name": "Captura da Bahia",
-    "score": 1.661091,
-    "url": "https://pt.wikipedia.org/wiki/Captura_da_Bahia"
-   },
-   {
-    "rank": 12,
-    "id": "Q3099190",
-    "name": "Batalha Naval de Vila Franca",
-    "score": 1.4651583,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca"
-   },
-   {
-    "rank": 13,
-    "id": "Q2984839",
-    "name": "Desastre de Naulila",
-    "score": 1.4647465,
-    "url": "https://pt.wikipedia.org/wiki/Combate_de_Naulila"
-   },
-   {
-    "rank": 14,
-    "id": "Q138199745",
-    "name": "Batalha de Itararé",
-    "score": 1.4414916,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itararé"
-   },
-   {
-    "rank": 15,
-    "id": "Q3504617",
-    "name": "Batalha de Cerro Corá",
-    "score": 1.312699,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá"
-   },
-   {
-    "rank": 16,
-    "id": "Q4871321",
-    "name": "Batalha do Jenipapo",
-    "score": 1.1988468,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
-   },
-   {
-    "rank": 17,
-    "id": "Q2745716",
-    "name": "Revolta Paulista de 1924",
-    "score": 1.0322322,
-    "url": "https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924"
-   },
-   {
-    "rank": 18,
-    "id": "Q2597500",
-    "name": "Revolta dos 18 do Forte de Copacabana",
-    "score": 1.0228064,
-    "url": "https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana"
-   },
-   {
-    "rank": 19,
-    "id": "Q1328537",
-    "name": "Batalha de Ourique",
-    "score": 0.9446642,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
-   },
-   {
-    "rank": 20,
-    "id": "Q5452540",
-    "name": "Batalha de Tamão",
-    "score": 0.941107,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tamão"
-   }
-  ]
- },
- "7": {
-  "q": "emboscada ou ataque de surpresa",
-  "num_found": 238,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q18417118",
-    "name": "Batalha de Tuyú Cué",
-    "score": 3.0915549,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tuyú_Cué"
-   },
-   {
-    "rank": 2,
-    "id": "Q9651130",
-    "name": "Batalha de Vatalandi",
-    "score": 3.0484443,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi"
-   },
-   {
-    "rank": 3,
-    "id": "Q135112115",
-    "name": "Cerco da Volta da Empresa",
-    "score": 2.864617,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_da_Volta_da_Empresa"
-   },
-   {
-    "rank": 4,
-    "id": "Q3651704",
-    "name": "Invasão de Corrientes",
-    "score": 2.6274137,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_de_Corrientes"
-   },
-   {
-    "rank": 5,
-    "id": "Q5722782",
-    "name": "Batalha de Corrales",
-    "score": 2.5549822,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Pehuajó"
-   },
-   {
-    "rank": 6,
-    "id": "Q3037792",
-    "name": "Cerco do Porto",
-    "score": 2.3981419,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_do_Porto"
-   },
-   {
-    "rank": 7,
-    "id": "Q135440773",
-    "name": "Batalha de Ybytymí",
-    "score": 2.3724172,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ybytymí"
-   },
-   {
-    "rank": 8,
-    "id": "Q65117330",
-    "name": "Operação Grifo",
-    "score": 2.3694093,
-    "url": "https://pt.wikipedia.org/wiki/Operação_Grifo"
-   },
-   {
-    "rank": 9,
-    "id": "Q120851322",
-    "name": "Batalha de Três Lagoas",
-    "score": 2.3577578,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas"
-   },
-   {
-    "rank": 10,
-    "id": "Q3646790",
-    "name": "Batalha de Estero Bellaco",
-    "score": 2.2978187,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Estero_Bellaco"
-   },
-   {
-    "rank": 11,
-    "id": "Q9651111",
-    "name": "Batalha de Tejucupapo",
-    "score": 2.2258403,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo"
-   },
-   {
-    "rank": 12,
-    "id": "Q55627701",
-    "name": "Operação Jove",
-    "score": 2.2173471,
-    "url": "https://pt.wikipedia.org/wiki/Operação_Jove"
-   },
-   {
-    "rank": 13,
-    "id": "Q3307845",
-    "name": "Batalha de Tuiuti",
-    "score": 2.1413782,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti"
-   },
-   {
-    "rank": 14,
-    "id": "Q16497147",
-    "name": "Batalha do Cricaré",
-    "score": 2.079279,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cricaré"
-   },
-   {
-    "rank": 15,
-    "id": "Q5722272",
-    "name": "Batalha de Camacuã",
-    "score": 1.963229,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Camacuã"
-   },
-   {
-    "rank": 16,
-    "id": "Q86728336",
-    "name": "Combate de Tupium",
-    "score": 1.9091711,
-    "url": "https://pt.wikipedia.org/wiki/Combate_de_Tupium"
-   },
-   {
-    "rank": 17,
-    "id": "Q2305019",
-    "name": "Batalha de Curupaiti",
-    "score": 1.8952205,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti"
-   },
-   {
-    "rank": 18,
-    "id": "Q9651083",
-    "name": "Batalha de Porongos",
-    "score": 1.8810049,
-    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
-   },
-   {
-    "rank": 19,
-    "id": "Q616931",
-    "name": "Batalha de Monte Caseros",
-    "score": 1.8698623,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros"
-   },
-   {
-    "rank": 20,
-    "id": "Q4871774",
-    "name": "Batalha de Monte Santiago",
-    "score": 1.8282976,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago"
-   }
-  ]
- },
- "8": {
   "q": "tempestade chuva nevoeiro terreno decidiram a batalha",
   "num_found": 238,
   "results": [
@@ -1167,295 +583,149 @@
    }
   ]
  },
- "9": {
-  "q": "fome e epidemias no cerco",
+ "5": {
+  "q": "escravos e libertos a combater",
   "num_found": 238,
   "results": [
    {
     "rank": 1,
-    "id": "Q1341972",
-    "name": "Batalha de Aljubarrota",
-    "score": 2.552119,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
+    "id": "Q1628477",
+    "name": "Batalha de Diu",
+    "score": 2.0441809,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
    },
    {
     "rank": 2,
-    "id": "Q3037792",
-    "name": "Cerco do Porto",
-    "score": 2.5121374,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_do_Porto"
+    "id": "Q9651083",
+    "name": "Batalha de Porongos",
+    "score": 2.0098696,
+    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
    },
    {
     "rank": 3,
-    "id": "Q815177",
-    "name": "Cerco de Lisboa (1147)",
-    "score": 2.44174,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)"
-   },
-   {
-    "rank": 4,
-    "id": "Q2005365",
-    "name": "Campanha do Mato Grosso",
-    "score": 2.4194133,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_de_Mato_Grosso"
-   },
-   {
-    "rank": 5,
-    "id": "Q3651694",
-    "name": "Campanha das Cordilheiras",
-    "score": 2.05342,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira"
-   },
-   {
-    "rank": 6,
     "id": "Q19019163",
     "name": "Invasões holandesas no Brasil",
-    "score": 1.9665713,
+    "score": 1.9645612,
     "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
    },
    {
-    "rank": 7,
-    "id": "Q5452540",
-    "name": "Batalha de Tamão",
-    "score": 1.7715224,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tamão"
-   },
-   {
-    "rank": 8,
-    "id": "Q2890728",
-    "name": "Batalha de 4 de Maio",
-    "score": 1.7200159,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio"
-   },
-   {
-    "rank": 9,
-    "id": "Q3504617",
-    "name": "Batalha de Cerro Corá",
-    "score": 1.6224086,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá"
-   },
-   {
-    "rank": 10,
-    "id": "Q135804930",
-    "name": "Campanha viquingue no norte de Portugal",
-    "score": 1.6122386,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal"
-   },
-   {
-    "rank": 11,
-    "id": "Q18485245",
-    "name": "Cerco da Lapa",
-    "score": 1.3639668,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_da_Lapa"
-   },
-   {
-    "rank": 12,
-    "id": "Q18485249",
-    "name": "Cerco de Bagé",
-    "score": 1.357972,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Bagé"
-   },
-   {
-    "rank": 13,
-    "id": "Q123019057",
-    "name": "Cerco de Guimarães",
-    "score": 1.3546197,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Guimarães"
-   },
-   {
-    "rank": 14,
-    "id": "Q18485256",
-    "name": "Cerco de Piratininga",
-    "score": 1.3545882,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Piratininga"
-   },
-   {
-    "rank": 15,
-    "id": "Q7509913",
-    "name": "Cerco de Caxias",
-    "score": 1.3527826,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Caxias"
-   },
-   {
-    "rank": 16,
-    "id": "Q65166689",
-    "name": "Cerco de Silves",
-    "score": 1.3519355,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Silves_(1189)"
-   },
-   {
-    "rank": 17,
-    "id": "Q3820712",
-    "name": "Cerco de Paysandú",
-    "score": 1.3446721,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Paysandú"
-   },
-   {
-    "rank": 18,
-    "id": "Q18485252",
-    "name": "Cerco de Elvas",
-    "score": 1.3381811,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Elvas_(1644)"
-   },
-   {
-    "rank": 19,
-    "id": "Q7510366",
-    "name": "Cerco de Salto",
-    "score": 1.3366513,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Salto"
-   },
-   {
-    "rank": 20,
-    "id": "Q48854974",
-    "name": "Cerco de Badajoz",
-    "score": 1.3332107,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Badajoz"
-   }
-  ]
- },
- "10": {
-  "q": "lenda ou milagre na batalha",
-  "num_found": 230,
-  "results": [
-   {
-    "rank": 1,
-    "id": "Q4087472",
-    "name": "Batalha de Trancoso",
-    "score": 5.8651423,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Trancoso"
-   },
-   {
-    "rank": 2,
-    "id": "Q1328537",
-    "name": "Batalha de Ourique",
-    "score": 3.0492814,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
-   },
-   {
-    "rank": 3,
-    "id": "Q5742709",
-    "name": "Campanha na costa de Castillos",
-    "score": 2.3156111,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos"
-   },
-   {
     "rank": 4,
-    "id": "Q219697",
-    "name": "Batalha de Navas de Tolosa",
-    "score": 2.1341648,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa"
+    "id": "Q3307845",
+    "name": "Batalha de Tuiuti",
+    "score": 1.8527528,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti"
    },
    {
     "rank": 5,
-    "id": "Q5817288",
-    "name": "Batalha de Guaxenduba",
-    "score": 1.9442377,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
+    "id": "Q4087480",
+    "name": "Batalha de Chaul",
+    "score": 1.7265464,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Chaul"
    },
    {
     "rank": 6,
-    "id": "Q1341972",
-    "name": "Batalha de Aljubarrota",
-    "score": 1.9373417,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
+    "id": "Q1328537",
+    "name": "Batalha de Ourique",
+    "score": 1.6239951,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
    },
    {
     "rank": 7,
-    "id": "Q119806726",
-    "name": "Combate urbano na Revolta Paulista de 1924",
-    "score": 1.9121039,
-    "url": "https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924"
+    "id": "Q4872481",
+    "name": "Batalha do Monte das Tabocas",
+    "score": 1.6207764,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas"
    },
    {
     "rank": 8,
-    "id": "Q714196",
-    "name": "Ofensiva da primavera de 1945 na Itália",
-    "score": 1.7356746,
-    "url": "https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália"
+    "id": "Q5162454",
+    "name": "Batalha da ilha Terceira",
+    "score": 1.5778803,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
    },
    {
     "rank": 9,
-    "id": "Q2888296",
-    "name": "Conquista de Ceuta",
-    "score": 1.548227,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Ceuta"
+    "id": "Q4400908",
+    "name": "Batalha de Caiboaté",
+    "score": 1.50738,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté"
    },
    {
     "rank": 10,
-    "id": "Q5452540",
-    "name": "Batalha de Tamão",
-    "score": 0.941107,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tamão"
+    "id": "Q2717440",
+    "name": "Batalha de Campo Grande",
+    "score": 1.3508488,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande"
    },
    {
     "rank": 11,
-    "id": "Q2733432",
-    "name": "Batalha de São Mamede",
-    "score": 0.9267678,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede"
+    "id": "Q1752752",
+    "name": "Batalha de Ambuíla",
+    "score": 1.3060205,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla"
    },
    {
     "rank": 12,
-    "id": "Q1121532",
-    "name": "Batalha de Alcácer-Quibir",
-    "score": 0.9176643,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir"
+    "id": "Q932519",
+    "name": "Batalha de M'Bororé",
+    "score": 1.2750148,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé"
    },
    {
     "rank": 13,
-    "id": "Q16253733",
-    "name": "Batalha do Rio de Janeiro",
-    "score": 0.9159583,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Rio_de_Janeiro_(1567)"
+    "id": "Q3772937",
+    "name": "Batalha Naval da Guiné",
+    "score": 1.2749522,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné"
    },
    {
     "rank": 14,
-    "id": "Q157627",
-    "name": "Batalha do Atlântico",
-    "score": 0.91294885,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Atlântico"
+    "id": "Q3286965",
+    "name": "Invasão da Guiana Francesa",
+    "score": 1.2455269,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_da_Guiana_Francesa"
    },
    {
     "rank": 15,
-    "id": "Q962311",
-    "name": "Batalha de Passo Fundo",
-    "score": 0.9079409,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Passo_Fundo"
+    "id": "Q770372",
+    "name": "Operação Mar Verde",
+    "score": 1.2427974,
+    "url": "https://pt.wikipedia.org/wiki/Operação_Mar_Verde"
    },
    {
     "rank": 16,
-    "id": "Q138199745",
-    "name": "Batalha de Itararé",
-    "score": 0.9069228,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itararé"
+    "id": "Q2745716",
+    "name": "Revolta Paulista de 1924",
+    "score": 1.1973933,
+    "url": "https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924"
    },
    {
     "rank": 17,
-    "id": "Q3651694",
-    "name": "Campanha das Cordilheiras",
-    "score": 0.90646994,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira"
+    "id": "Q4871774",
+    "name": "Batalha de Monte Santiago",
+    "score": 1.1890066,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago"
    },
    {
     "rank": 18,
-    "id": "Q135804930",
-    "name": "Campanha viquingue no norte de Portugal",
-    "score": 0.89562833,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal"
+    "id": "Q3286392",
+    "name": "Restauração da Bahia",
+    "score": 1.164747,
+    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
    },
    {
     "rank": 19,
-    "id": "Q120851322",
-    "name": "Batalha de Três Lagoas",
-    "score": 0.8910342,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas"
+    "id": "Q616931",
+    "name": "Batalha de Monte Caseros",
+    "score": 1.1397518,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros"
    },
    {
     "rank": 20,
-    "id": "Q2887948",
-    "name": "Batalha das Linhas de Elvas",
-    "score": 0.8891519,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_das_Linhas_de_Elvas"
+    "id": "Q245874",
+    "name": "Combate de Évora",
+    "score": 1.0139276,
+    "url": "https://pt.wikipedia.org/wiki/Combate_de_Évora"
    }
   ]
  }

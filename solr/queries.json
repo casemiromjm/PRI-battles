@@ -1,15 +1,30 @@
 {
-  "_comment": "One query per information need (docs/deliverables/m2/information_needs.md), all on the battles core. q is what a user would type; it is the same for both setups (A: useParams=setup_a, B: useParams=setup_b), so the comparison is only about analysis and ranking. No filters: relevance depends on the text, not on exact metadata.",
+  "_comment": "One query per information need (docs/deliverables/m2/information_needs.md), numbered 1-5 as in the needs file, all on the battles core. q is what a user would type; it is the same for both setups (A: useParams=setup_a, B: useParams=setup_b), so the comparison is only about analysis and ranking. No filters. The queries of the first M2 version (10 needs) are in evaluation/archive/v1_queries.json.",
   "queries": [
-    { "id": 1,  "title": "Mulheres em combate",                         "q": "mulheres combateram na batalha" },
-    { "id": 2,  "title": "Escravizados em combate",                     "q": "escravos e libertos a combater" },
-    { "id": 3,  "title": "Participação indígena",                       "q": "participação dos índios na batalha" },
-    { "id": 4,  "title": "Aliados ingleses nas batalhas portuguesas",   "q": "ajuda dos ingleses aos portugueses na batalha" },
-    { "id": 5,  "title": "Vitórias em inferioridade numérica",          "q": "vitória em inferioridade numérica" },
-    { "id": 6,  "title": "Traição ou deserção",                         "q": "traição ou deserção na batalha" },
-    { "id": 7,  "title": "Emboscadas e ataques de surpresa",            "q": "emboscada ou ataque de surpresa" },
-    { "id": 8,  "title": "Condições naturais que decidiram o combate",  "q": "tempestade chuva nevoeiro terreno decidiram a batalha" },
-    { "id": 9,  "title": "Fome e doença em cercos e campanhas",         "q": "fome e epidemias no cerco" },
-    { "id": 10, "title": "Lendas e milagres",                           "q": "lenda ou milagre na batalha" }
+    {
+      "id": 1,
+      "title": "Batalhas de D. Afonso Henriques",
+      "q": "batalhas e cercos de D. Afonso Henriques"
+    },
+    {
+      "id": 2,
+      "title": "Batalhas contra os holandeses na Bahia e em Pernambuco",
+      "q": "batalhas contra os holandeses na Bahia e em Pernambuco"
+    },
+    {
+      "id": 3,
+      "title": "Mulheres em combate",
+      "q": "mulheres combateram na batalha"
+    },
+    {
+      "id": 4,
+      "title": "Condições naturais que decidiram o combate",
+      "q": "tempestade chuva nevoeiro terreno decidiram a batalha"
+    },
+    {
+      "id": 5,
+      "title": "Escravizados em combate",
+      "q": "escravos e libertos a combater"
+    }
   ]
 }

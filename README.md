@@ -76,8 +76,8 @@ uv run scripts/evaluate.py run       # (Solr running) top 20 of both setups -> e
 uv run scripts/evaluate.py metrics   # judgments -> evaluation/results.md + evaluation/figures/*.pdf
 ```
 
-To judge, fill the `relevance` column of `evaluation/judgments.tsv` (2 very relevant, 1 relevant,
-0 not relevant), following each need's narrative. Re-running `run` keeps the judgments already
+To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant),
+following each need's narrative. Re-running `run` keeps the judgments already
 made; `metrics` shows how many are still missing.
 
 For stopping the container:
