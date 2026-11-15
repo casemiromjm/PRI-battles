@@ -13,7 +13,14 @@ Two steps:
       plus the means (MAP, ...). Writes evaluation/results.md and the precision-recall curves
       (evaluation/figures/*.pdf, vector format for the report). Does not need Solr.
 
-  uv run scripts/evaluate.py        (both)
+  uv run scripts/evaluate.py        (run + metrics)
+
+  uv run scripts/evaluate.py trec [--trec-eval PATH]
+      Exports the judgments and runs in TREC format (evaluation/trec/qrels.txt and
+      run_setup_a.txt / run_setup_b.txt) and, if the official trec_eval program is found
+      (--trec-eval, $TREC_EVAL or `trec_eval` on the PATH), runs it on them, saves its output
+      next to them and compares every metric with the ones computed here. Does not need Solr.
+      trec_eval: https://github.com/usnistgov/trec_eval (git clone, then make).
 
 Judging: open evaluation/judgments.tsv (any spreadsheet or the editor), read each article
 (url column) and fill `relevance` following the narrative of the need
@@ -27,6 +34,9 @@ import argparse
 import csv
 import json
 import math
+import os
+import shutil
+import subprocess
 import textwrap
 from pathlib import Path
 
@@ -37,6 +47,9 @@ RUNS = EVAL / "runs"
 JUDGMENTS = EVAL / "judgments.tsv"
 RESULTS = EVAL / "results.md"
 FIGURES = EVAL / "figures"
+TREC = EVAL / "trec"
+# trec_eval measures and how they map to the metrics computed here
+TREC_MEASURES = {"P_5": "P@5", "P_10": "P@10", "map": "AP", "ndcg_cut_10": "nDCG@10"}
 
 SOLR = "http://localhost:8983/solr/battles/select"
 SETUPS = {"A": "setup_a", "B": "setup_b"}
@@ -316,16 +329,120 @@ def plot_curves(curves, levels, queries):
     plt.close(fig)
 
 
+# -------------------------------------------------------------------- trec_eval
+
+def load_runs():
+    runs = {}
+    for label, setup in SETUPS.items():
+        path = RUNS / f"{setup}.json"
+        if not path.exists():
+            raise SystemExit(f"{path.relative_to(ROOT)} not found: run `uv run scripts/evaluate.py run` first")
+        runs[label] = json.loads(path.read_text(encoding="utf-8"))
+    return runs
+
+
+def export_trec(queries, runs, judgments):
+    """Write qrels.txt and one run file per setup, in the formats trec_eval reads."""
+    TREC.mkdir(parents=True, exist_ok=True)
+    needs = [str(q["id"]) for q in queries]
+
+    # qrels: <need> 0 <doc_id> <relevance>, judged documents only
+    qrels = [f"{need} 0 {doc} {rel}" for need in needs
+             for doc, rel in sorted(grades_for(judgments, need).items())]
+    (TREC / "qrels.txt").write_text("\n".join(qrels) + "\n", encoding="utf-8")
+
+    # run: <need> Q0 <doc_id> <rank> <score> <run_name>. trec_eval orders by score (ties broken by
+    # doc id), not by rank, so the score written is DEPTH + 1 - rank: same order as Solr returned.
+    for label, setup in SETUPS.items():
+        lines = [f"{need} Q0 {d['id']} {d['rank']} {DEPTH + 1 - d['rank']} {setup}"
+                 for need in needs if need in runs[label] for d in runs[label][need]["results"]]
+        (TREC / f"run_{setup}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {TREC.relative_to(ROOT)}/qrels.txt ({len(qrels)} judgments) and "
+          f"{', '.join(f'run_{s}.txt' for s in SETUPS.values())}")
+
+
+def find_trec_eval(path):
+    for candidate in (path, os.environ.get("TREC_EVAL"), shutil.which("trec_eval")):
+        if candidate and Path(candidate).is_file():
+            return str(Path(candidate).resolve())
+    return None
+
+
+def run_trec_eval(binary, setup):
+    """Run trec_eval on one setup; returns {need or 'all': {measure: value}}."""
+    cmd = [binary, "-q", "-m", "P.5,10", "-m", "map", "-m", "ndcg_cut.10",
+           str(TREC / "qrels.txt"), str(TREC / f"run_{setup}.txt")]
+    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+    (TREC / f"trec_eval_{setup}.txt").write_text(out, encoding="utf-8")
+    values = {}
+    for line in out.splitlines():
+        measure, need, value = line.split()
+        if measure in TREC_MEASURES:
+            values.setdefault(need, {})[TREC_MEASURES[measure]] = float(value)
+    return values
+
+
+def ours(queries, runs, judgments):
+    """The same metrics computed by this script: {setup label: {need: {metric: value}}}."""
+    out = {label: {} for label in SETUPS}
+    for q in queries:
+        need = str(q["id"])
+        grades = grades_for(judgments, need)
+        if not grades or sum(grades.values()) == 0:
+            continue  # trec_eval only evaluates needs with relevant documents in the qrels
+        for label in SETUPS:
+            if need not in runs[label]:
+                continue
+            ranked = [d["id"] for d in runs[label][need]["results"]]
+            out[label][need] = {"P@5": precision_at(ranked, grades, 5), "P@10": precision_at(ranked, grades, 10),
+                                "AP": average_precision(ranked, grades), "nDCG@10": ndcg_at(ranked, grades, 10)}
+    return out
+
+
+def trec_step(trec_eval_path):
+    queries, runs, judgments = load_queries(), load_runs(), read_judgments()
+    export_trec(queries, runs, judgments)
+    binary = find_trec_eval(trec_eval_path)
+    if not binary:
+        print("trec_eval not found (use --trec-eval PATH or set $TREC_EVAL). The files above can be "
+              "evaluated with:\n  trec_eval -q -m P.5,10 -m map -m ndcg_cut.10 evaluation/trec/qrels.txt "
+              "evaluation/trec/run_setup_a.txt")
+        return
+
+    mine = ours(queries, runs, judgments)
+    worst = 0.0
+    print(f"\ntrec_eval ({binary}) vs evaluate.py, per need:")
+    print(f"  {'setup':5} {'need':>4} " + " ".join(f"{m:>16}" for m in TREC_MEASURES.values()))
+    for label, setup in SETUPS.items():
+        theirs = run_trec_eval(binary, setup)
+        for need in sorted((n for n in theirs if n != "all"), key=int):
+            cells = []
+            for m in TREC_MEASURES.values():
+                t, o = theirs[need][m], mine[label].get(need, {}).get(m)
+                diff = abs(t - o) if o is not None else float("inf")
+                worst = max(worst, diff)
+                cells.append(f"{t:.4f} / {o:.4f}" if o is not None else f"{t:.4f} / n/a")
+            print(f"  {label:5} {need:>4} " + " ".join(f"{c:>16}" for c in cells))
+        if "all" in theirs:
+            print(f"  {label:5} {'all':>4} " + " ".join(f"{theirs['all'][m]:>16.4f}" for m in TREC_MEASURES.values())
+                  + "   (trec_eval mean)")
+    print(f"\nLargest difference: {worst:.6f} -> " + ("same results." if worst < 1e-4 else "CHECK: results differ."))
+    print(f"trec_eval output saved in {TREC.relative_to(ROOT)}/trec_eval_<setup>.txt")
+
+
 # -------------------------------------------------------------------------- main
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", nargs="?", choices=["run", "metrics"], help="default: both")
+    parser.add_argument("step", nargs="?", choices=["run", "metrics", "trec"], help="default: run + metrics")
+    parser.add_argument("--trec-eval", help="path to the trec_eval program (for the trec step)")
     args = parser.parse_args()
     if args.step in (None, "run"):
         run_queries()
     if args.step in (None, "metrics"):
         compute_metrics()
+    if args.step == "trec":
+        trec_step(args.trec_eval)
 
 
 if __name__ == "__main__":

@@ -1,2 +1,5 @@
 # python
 __pycache__/
+
+# trec_eval (built locally, see README)
+trec_eval/

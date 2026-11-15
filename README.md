@@ -76,6 +76,16 @@ uv run scripts/evaluate.py run       # (Solr running) top 20 of both setups -> e
 uv run scripts/evaluate.py metrics   # judgments -> evaluation/results.md + evaluation/figures/*.pdf
 ```
 
+To check the metrics with the official [trec_eval](https://github.com/usnistgov/trec_eval)
+(build it once with `git clone https://github.com/usnistgov/trec_eval.git && cd trec_eval && make`):
+
+```sh
+uv run scripts/evaluate.py trec --trec-eval /path/to/trec_eval
+```
+
+This writes `evaluation/trec/qrels.txt` and `run_setup_a.txt` / `run_setup_b.txt` (TREC format), runs
+trec_eval on them (output saved next to them) and compares each metric with `evaluate.py`'s own.
+
 To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant),
 following each need's narrative. Re-running `run` keeps the judgments already
 made; `metrics` shows how many are still missing.

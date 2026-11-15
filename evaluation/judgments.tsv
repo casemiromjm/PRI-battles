@@ -55,21 +55,21 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 3	Q3504617	Batalha de Cerro Corá	5	8	1		Acampamento de Cerro Corá	https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá
 3	Q4871291	Batalha de Itaparica	6	6	1		teria lidererado um grupo de mulheres para lutar 	https://pt.wikipedia.org/wiki/Batalha_de_Itaparica
 3	Q5817288	Batalha de Guaxenduba	7	7	1		composição da segunda leva de colonos franceses: 10 mulheres	https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
-3	Q119806726	Combate urbano na Revolta Paulista de 1924	8					https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
-3	Q5722798	Batalha de Piribebuí	10	9				https://pt.wikipedia.org/wiki/Batalha_de_Piribebuy
-3	Q5742709	Campanha na costa de Castillos	9					https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
-3	Q3647744	Batalha de Avaí	13	10				https://pt.wikipedia.org/wiki/Batalha_de_Avaí
-3	Q18485256	Cerco de Piratininga	11	19				https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
-3	Q9651083	Batalha de Porongos	18	12				https://pt.wikipedia.org/wiki/Massacre_de_Porongos
-3	Q4871321	Batalha do Jenipapo		13				https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-3	Q219697	Batalha de Navas de Tolosa	14	15				https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
-3	Q2480544	Batalha do Passo do Rosário	19	14				https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
-3	Q714196	Ofensiva da primavera de 1945 na Itália	15					https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
-3	Q5722289	Batalha de Carmen de Patagones	17	16				https://pt.wikipedia.org/wiki/Batalha_de_Carmen_de_Patagones
-3	Q3037792	Cerco do Porto	16					https://pt.wikipedia.org/wiki/Cerco_do_Porto
-3	Q5162454	Batalha da ilha Terceira	20	17				https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
-3	Q1628477	Batalha de Diu		18				https://pt.wikipedia.org/wiki/Batalha_de_Diu
-3	Q1341972	Batalha de Aljubarrota		20				https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+3	Q119806726	Combate urbano na Revolta Paulista de 1924	8		0		Vila Maria	https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
+3	Q5722798	Batalha de Piribebuí	10	9	1		Mulheres também participaram da defesa	https://pt.wikipedia.org/wiki/Batalha_de_Piribebuy
+3	Q5742709	Campanha na costa de Castillos	9		0		Espora chegou a Santa Teresa	https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
+3	Q3647744	Batalha de Avaí	13	10	1		participação de centenas de mulheres entre os combatentes.	https://pt.wikipedia.org/wiki/Batalha_de_Avaí
+3	Q18485256	Cerco de Piratininga	11	19	0		arrombar as portas da igreja onde as mulheres índias	https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
+3	Q9651083	Batalha de Porongos	18	12	0			https://pt.wikipedia.org/wiki/Massacre_de_Porongos
+3	Q4871321	Batalha do Jenipapo		13	0		mulheres não ficavam indiferentes: mandavam os maridos para a guerra	https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+3	Q219697	Batalha de Navas de Tolosa	14	15	0		incluindo mulheres e crianças capturadas	https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
+3	Q2480544	Batalha do Passo do Rosário	19	14	0		 rio Santa Maria	https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
+3	Q714196	Ofensiva da primavera de 1945 na Itália	15		0			https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
+3	Q5722289	Batalha de Carmen de Patagones	17	16	1		As mulheres receberam bastões	https://pt.wikipedia.org/wiki/Batalha_de_Carmen_de_Patagones
+3	Q3037792	Cerco do Porto	16		0		comando pelo visconde de Santa Marta	https://pt.wikipedia.org/wiki/Cerco_do_Porto
+3	Q5162454	Batalha da ilha Terceira	20	17	0		clamores de muitas mulheres	https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
+3	Q1628477	Batalha de Diu		18	0			https://pt.wikipedia.org/wiki/Batalha_de_Diu
+3	Q1341972	Batalha de Aljubarrota		20	1		matou pelas próprias mãos alguns castelhanos em fuga	https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
 4	Q2889839	Batalha do Sabugal	1	1				https://pt.wikipedia.org/wiki/Batalha_do_Sabugal
 4	Q3772937	Batalha Naval da Guiné	3	2				https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
 4	Q2890321	Batalha da Praia da Vitória	2	3				https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória
