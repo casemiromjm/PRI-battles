@@ -10,7 +10,7 @@ To simplify venv management, use uv to run the project
 
 
 ```sh
-  uv run main.py
+uv run main.py
 ```
 
 ### Solr
@@ -101,5 +101,3 @@ For stopping and deleting the container:
 ```sh
 docker compose down
 ```
-
-## File structure
