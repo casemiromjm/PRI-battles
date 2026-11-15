@@ -172,7 +172,7 @@ v1_need	v1_title	v1_query	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 10	Lendas e milagres	lenda ou milagre na batalha	Q4087472	Batalha de Trancoso	1	1	1			https://pt.wikipedia.org/wiki/Batalha_de_Trancoso
 10	Lendas e milagres	lenda ou milagre na batalha	Q1328537	Batalha de Ourique	2	2	1			https://pt.wikipedia.org/wiki/Batalha_de_Ourique
 10	Lendas e milagres	lenda ou milagre na batalha	Q1818854	Batalha de Monte Castello		3	0			https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello
-10	Lendas e milagres	lenda ou milagre na batalha	Q5742709	Campanha na costa de Castillos	3	0				https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
+10	Lendas e milagres	lenda ou milagre na batalha	Q5742709	Campanha na costa de Castillos	3		0			https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
 10	Lendas e milagres	lenda ou milagre na batalha	Q219697	Batalha de Navas de Tolosa	4	4	0			https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
 10	Lendas e milagres	lenda ou milagre na batalha	Q1341972	Batalha de Aljubarrota	6	5	1			https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
 10	Lendas e milagres	lenda ou milagre na batalha	Q5817288	Batalha de Guaxenduba	5	6	1			https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
