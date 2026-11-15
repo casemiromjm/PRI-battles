@@ -98,24 +98,24 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 4	Q120851322	Batalha de Três Lagoas		19	1			https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas
 4	Q4872481	Batalha do Monte das Tabocas	20		1			https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
 4	Q4110453	Conquista de Malaca		20	0			https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
-5	Q1628477	Batalha de Diu	1	1				https://pt.wikipedia.org/wiki/Batalha_de_Diu
-5	Q1328537	Batalha de Ourique	6	2				https://pt.wikipedia.org/wiki/Batalha_de_Ourique
-5	Q9651083	Batalha de Porongos	2					https://pt.wikipedia.org/wiki/Massacre_de_Porongos
-5	Q19019163	Invasões holandesas no Brasil	3	3				https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
-5	Q3307845	Batalha de Tuiuti	4	4				https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti
-5	Q5162454	Batalha da ilha Terceira	8	5				https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
-5	Q4087480	Batalha de Chaul	5					https://pt.wikipedia.org/wiki/Batalha_de_Chaul
-5	Q1121532	Batalha de Alcácer-Quibir		6				https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
-5	Q4872481	Batalha do Monte das Tabocas	7					https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
-5	Q2745716	Revolta Paulista de 1924	16	7				https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924
-5	Q4400908	Batalha de Caiboaté	9					https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté
-5	Q2717440	Batalha de Campo Grande	10					https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande
-5	Q1752752	Batalha de Ambuíla	11					https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
-5	Q932519	Batalha de M'Bororé	12					https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé
-5	Q3772937	Batalha Naval da Guiné	13					https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
-5	Q3286965	Invasão da Guiana Francesa	14					https://pt.wikipedia.org/wiki/Conquista_portuguesa_da_Guiana_Francesa
-5	Q770372	Operação Mar Verde	15					https://pt.wikipedia.org/wiki/Operação_Mar_Verde
-5	Q4871774	Batalha de Monte Santiago	17					https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago
-5	Q3286392	Restauração da Bahia	18					https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
-5	Q616931	Batalha de Monte Caseros	19					https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
-5	Q245874	Combate de Évora	20					https://pt.wikipedia.org/wiki/Combate_de_Évora
+5	Q1628477	Batalha de Diu	1	1	1			https://pt.wikipedia.org/wiki/Batalha_de_Diu
+5	Q1328537	Batalha de Ourique	6	2	0		cita cativos de guerra	https://pt.wikipedia.org/wiki/Batalha_de_Ourique
+5	Q9651083	Batalha de Porongos	2		1			https://pt.wikipedia.org/wiki/Massacre_de_Porongos
+5	Q19019163	Invasões holandesas no Brasil	3	3	1			https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
+5	Q3307845	Batalha de Tuiuti	4	4	1			https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti
+5	Q5162454	Batalha da ilha Terceira	8	5	0		não cita no documento	https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
+5	Q4087480	Batalha de Chaul	5		1		mamelucos constituíam uma casta militar de soldados-escravos islamizados	https://pt.wikipedia.org/wiki/Batalha_de_Chaul
+5	Q1121532	Batalha de Alcácer-Quibir		6	1		apenas do lado marroquino	https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
+5	Q4872481	Batalha do Monte das Tabocas	7		1			https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
+5	Q2745716	Revolta Paulista de 1924	16	7	0			https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924
+5	Q4400908	Batalha de Caiboaté	9		0		apenas apoio logístico	https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté
+5	Q2717440	Batalha de Campo Grande	10		1			https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande
+5	Q1752752	Batalha de Ambuíla	11		0		escravos apenas do ponto de vista económico	https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
+5	Q932519	Batalha de M'Bororé	12		0		escravos apenas do ponto de vista económico	https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé
+5	Q3772937	Batalha Naval da Guiné	13		0		cita escravos apenas do ponto de vista económico	https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
+5	Q3286965	Invasão da Guiana Francesa	14		1			https://pt.wikipedia.org/wiki/Conquista_portuguesa_da_Guiana_Francesa
+5	Q770372	Operação Mar Verde	15		0			https://pt.wikipedia.org/wiki/Operação_Mar_Verde
+5	Q4871774	Batalha de Monte Santiago	17		0		não cita, mas segundo a história teve	https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago
+5	Q3286392	Restauração da Bahia	18		1		o documento é vago, mas cita	https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
+5	Q616931	Batalha de Monte Caseros	19		0		seguindo o TREC não é relevante. há citações sobre, mas não neste documento	https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
+5	Q245874	Combate de Évora	20		0			https://pt.wikipedia.org/wiki/Combate_de_Évora
