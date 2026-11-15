@@ -65,48 +65,48 @@ need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
 3	Q10293069	Operação Tridente	13					https://pt.wikipedia.org/wiki/Operação_Tridente
 3	Q4872481	Batalha do Monte das Tabocas		14				https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
 3	Q5742709	Campanha na costa de Castillos	14					https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos
-3	Q5649252	Batalha da Colônia do Sacramento		15				https://pt.wikipedia.org/wiki/Batalha_da_Colônia_do_Sacramento
-3	Q1088364	Batalha de La Lys	15					https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
-3	Q1130507	Ofensiva dos Cem Dias	16					https://pt.wikipedia.org/wiki/Ofensiva_dos_Cem_Dias
-3	Q1752752	Batalha de Ambuíla		17				https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
-3	Q3286392	Restauração da Bahia	17					https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
-3	Q3647744	Batalha de Avaí	18					https://pt.wikipedia.org/wiki/Batalha_de_Avaí
-3	Q9651111	Batalha de Tejucupapo	19					https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
-3	Q4871321	Batalha do Jenipapo		19				https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-3	Q3505334	Batalha de Itororó		20				https://pt.wikipedia.org/wiki/Batalha_de_Itororó
-3	Q119806726	Combate urbano na Revolta Paulista de 1924	20					https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
-4	Q2530225	Batalha dos Atoleiros	1	2				https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
-4	Q2357384	Conquista portuguesa de Goa	13	1				https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
-4	Q1341972	Batalha de Aljubarrota	2	3				https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
-4	Q815177	Cerco de Lisboa (1147)	3	6				https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
-4	Q815121	Batalha de Badajoz		4				https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
-4	Q3504102	Batalha dos Guararapes	4					https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes
-4	Q1628477	Batalha de Diu	9	5				https://pt.wikipedia.org/wiki/Batalha_de_Diu
-4	Q2092338	Batalha de Suvali	5	7				https://pt.wikipedia.org/wiki/Batalha_de_Suvali
-4	Q15845036	Captura do Recife	6					https://pt.wikipedia.org/wiki/Saque_do_Recife
-4	Q2889892	Batalha da ilha de Saltes	7					https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes
-4	Q276059	Batalha de Vitória		8				https://pt.wikipedia.org/wiki/Batalha_de_Vitória
-4	Q2888296	Conquista de Ceuta	8					https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
-4	Q245874	Combate de Évora		9				https://pt.wikipedia.org/wiki/Combate_de_Évora
-4	Q4871138	Batalha de Grijó		10				https://pt.wikipedia.org/wiki/Batalha_de_Grijó
-4	Q5162445	Conquista de Santarém	10					https://pt.wikipedia.org/wiki/Conquista_de_Santarém
-4	Q5452540	Batalha de Tamão	11					https://pt.wikipedia.org/wiki/Batalha_de_Tamão
-4	Q209359	Batalha do Vimeiro		11				https://pt.wikipedia.org/wiki/Batalha_do_Vimeiro
-4	Q689471	Batalha de Albuera		12				https://pt.wikipedia.org/wiki/Batalha_de_Albuera
-4	Q19019163	Invasões holandesas no Brasil	12					https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
-4	Q708580	Batalha de Salamanca		13				https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
-4	Q5162454	Batalha da ilha Terceira	14					https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
-4	Q590195	Batalha de Negomano		14				https://pt.wikipedia.org/wiki/Batalha_de_Negomano
-4	Q389349	Batalha do Buçaco		15				https://pt.wikipedia.org/wiki/Batalha_do_Buçaco
-4	Q7510200	Cerco de Lisboa (1384)	15					https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)
-4	Q4871476	Batalha de Combi	16	20				https://pt.wikipedia.org/wiki/Batalha_de_Combi
-4	Q1088364	Batalha de La Lys		16				https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
-4	Q320394	Batalha de Almansa		17				https://pt.wikipedia.org/wiki/Batalha_de_Almansa
-4	Q3286392	Restauração da Bahia	17					https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
-4	Q3099190	Batalha Naval de Vila Franca	18					https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
-4	Q2890553	Batalha de Nivelle		18				https://pt.wikipedia.org/wiki/Batalha_de_Nivelle
-4	Q569290	Batalha de Fontes de Onor		19				https://pt.wikipedia.org/wiki/Batalha_de_Fontes_de_Onor
-4	Q16497147	Batalha do Cricaré	19					https://pt.wikipedia.org/wiki/Batalha_do_Cricaré
+3	Q5649252	Batalha da Colônia do Sacramento		15	1			https://pt.wikipedia.org/wiki/Batalha_da_Colônia_do_Sacramento
+3	Q1088364	Batalha de La Lys	15		1			https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
+3	Q1130507	Ofensiva dos Cem Dias	16		1			https://pt.wikipedia.org/wiki/Ofensiva_dos_Cem_Dias
+3	Q1752752	Batalha de Ambuíla		17	1			https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
+3	Q3286392	Restauração da Bahia	17		1			https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
+3	Q3647744	Batalha de Avaí	18		1			https://pt.wikipedia.org/wiki/Batalha_de_Avaí
+3	Q9651111	Batalha de Tejucupapo	19		1			https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
+3	Q4871321	Batalha do Jenipapo		19	1			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+3	Q3505334	Batalha de Itororó		20	1			https://pt.wikipedia.org/wiki/Batalha_de_Itororó
+3	Q119806726	Combate urbano na Revolta Paulista de 1924	20		0			https://pt.wikipedia.org/wiki/Combate_urbano_na_Revolta_Paulista_de_1924
+4	Q2530225	Batalha dos Atoleiros	1	2	1			https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
+4	Q2357384	Conquista portuguesa de Goa	13	1	0			https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+4	Q1341972	Batalha de Aljubarrota	2	3	1			https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota
+4	Q815177	Cerco de Lisboa (1147)	3	6	1			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
+4	Q815121	Batalha de Badajoz		4	1			https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
+4	Q3504102	Batalha dos Guararapes	4		0			https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes
+4	Q1628477	Batalha de Diu	9	5	0			https://pt.wikipedia.org/wiki/Batalha_de_Diu
+4	Q2092338	Batalha de Suvali	5	7	0		Ingleses participaram como inimigos dos portugueses	https://pt.wikipedia.org/wiki/Batalha_de_Suvali
+4	Q15845036	Captura do Recife	6		0		Ingleses participaram como inimigos dos portugueses	https://pt.wikipedia.org/wiki/Saque_do_Recife
+4	Q2889892	Batalha da ilha de Saltes	7		1			https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes
+4	Q276059	Batalha de Vitória		8	1			https://pt.wikipedia.org/wiki/Batalha_de_Vitória
+4	Q2888296	Conquista de Ceuta	8		1		Ingleses participaram como mercenários	https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
+4	Q245874	Combate de Évora		9	0			https://pt.wikipedia.org/wiki/Combate_de_Évora
+4	Q4871138	Batalha de Grijó		10	1			https://pt.wikipedia.org/wiki/Batalha_de_Grijó
+4	Q5162445	Conquista de Santarém	10		0			https://pt.wikipedia.org/wiki/Conquista_de_Santarém
+4	Q5452540	Batalha de Tamão	11		0			https://pt.wikipedia.org/wiki/Batalha_de_Tamão
+4	Q209359	Batalha do Vimeiro		11	1			https://pt.wikipedia.org/wiki/Batalha_do_Vimeiro
+4	Q689471	Batalha de Albuera		12	1			https://pt.wikipedia.org/wiki/Batalha_de_Albuera
+4	Q19019163	Invasões holandesas no Brasil	12		0			https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
+4	Q708580	Batalha de Salamanca		13	1			https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
+4	Q5162454	Batalha da ilha Terceira	14		0			https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira
+4	Q590195	Batalha de Negomano		14	0			https://pt.wikipedia.org/wiki/Batalha_de_Negomano
+4	Q389349	Batalha do Buçaco		15	1			https://pt.wikipedia.org/wiki/Batalha_do_Buçaco
+4	Q7510200	Cerco de Lisboa (1384)	15		1			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1384)
+4	Q4871476	Batalha de Combi	16	20	0			https://pt.wikipedia.org/wiki/Batalha_de_Combi
+4	Q1088364	Batalha de La Lys		16	1			https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
+4	Q320394	Batalha de Almansa		17	1			https://pt.wikipedia.org/wiki/Batalha_de_Almansa
+4	Q3286392	Restauração da Bahia	17		0			https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
+4	Q3099190	Batalha Naval de Vila Franca	18		1			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
+4	Q2890553	Batalha de Nivelle		18	1			https://pt.wikipedia.org/wiki/Batalha_de_Nivelle
+4	Q569290	Batalha de Fontes de Onor		19	1			https://pt.wikipedia.org/wiki/Batalha_de_Fontes_de_Onor
+4	Q16497147	Batalha do Cricaré	19		0			https://pt.wikipedia.org/wiki/Batalha_do_Cricaré
 4	Q16497166	Batalha Naval de Montevidéu	20					https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu
 5	Q2890728	Batalha de 4 de Maio	1	2				https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio
 5	Q2890693	Batalha dos Pirenéus	6	1				https://pt.wikipedia.org/wiki/Batalha_dos_Pirenéus
