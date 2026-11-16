@@ -1,51 +1,51 @@
 need	doc_id	name	rank_A	rank_B	relevance	judge	notes	url
-1	Q123019057	Cerco de Guimarães	1	1				https://pt.wikipedia.org/wiki/Cerco_de_Guimarães
-1	Q2733432	Batalha de São Mamede	2	7				https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
-1	Q7510376	Cerco de Santarém		2				https://pt.wikipedia.org/wiki/Cerco_de_Santarém_(1184)
-1	Q1328537	Batalha de Ourique	3	4				https://pt.wikipedia.org/wiki/Batalha_de_Ourique
-1	Q121065824	Cerco de Coimbra	8	3				https://pt.wikipedia.org/wiki/Cerco_de_Coimbra
-1	Q5162445	Conquista de Santarém	4					https://pt.wikipedia.org/wiki/Conquista_de_Santarém
-1	Q815177	Cerco de Lisboa (1147)	5	5				https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
-1	Q2887822	Batalha de Alfarrobeira	10	6				https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira
-1	Q48854974	Cerco de Badajoz	6	8				https://pt.wikipedia.org/wiki/Cerco_de_Badajoz
-1	Q9651035	Batalha de Cerneja	7	10				https://pt.wikipedia.org/wiki/Batalha_de_Cerneja
-1	Q124485717	Batalha do Cabo Espichel	9	15				https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel
-1	Q2888296	Conquista de Ceuta	17	9				https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
-1	Q9651130	Batalha de Vatalandi	11	11				https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi
-1	Q2889892	Batalha da ilha de Saltes		12				https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes
-1	Q106542709	Batalha de Água de Maias	12	18				https://pt.wikipedia.org/wiki/Batalha_de_Água_de_Maias
-1	Q1121532	Batalha de Alcácer-Quibir		13				https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
-1	Q1628477	Batalha de Diu	13	20				https://pt.wikipedia.org/wiki/Batalha_de_Diu
-1	Q2734129	Batalha de Toro		14				https://pt.wikipedia.org/wiki/Batalha_de_Toro
-1	Q1792643	Batalha do Salado	14					https://pt.wikipedia.org/wiki/Batalha_do_Salado
-1	Q4871476	Batalha de Combi	15					https://pt.wikipedia.org/wiki/Batalha_de_Combi
-1	Q25446956	Conquista de Faro	16					https://pt.wikipedia.org/wiki/Conquista_de_Faro
-1	Q2357384	Conquista portuguesa de Goa		16				https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
-1	Q2890299	Batalha de Valverde		17				https://pt.wikipedia.org/wiki/Batalha_de_Valverde
-1	Q3099190	Batalha Naval de Vila Franca	18					https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
-1	Q4872245	Batalha da Salga		19				https://pt.wikipedia.org/wiki/Batalha_da_Salga
-1	Q4087480	Batalha de Chaul	19					https://pt.wikipedia.org/wiki/Batalha_de_Chaul
-1	Q4110453	Conquista de Malaca	20					https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
-2	Q19019163	Invasões holandesas no Brasil	1	1				https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
-2	Q3504102	Batalha dos Guararapes	2	4				https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes
-2	Q3286392	Restauração da Bahia	3	2				https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
-2	Q3704801	Captura da Bahia	6	3				https://pt.wikipedia.org/wiki/Captura_da_Bahia
-2	Q15845036	Captura do Recife	4	5				https://pt.wikipedia.org/wiki/Saque_do_Recife
-2	Q18500027	Batalha de Casa Forte	5	8				https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte
-2	Q9651111	Batalha de Tejucupapo	8	6				https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
-2	Q2890640	Batalha Naval de Abrolhos	7	9				https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos
-2	Q4872481	Batalha do Monte das Tabocas	13	7				https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
-2	Q29607	Batalha de Pirajá	9					https://pt.wikipedia.org/wiki/Batalha_de_Pirajá
-2	Q5817288	Batalha de Guaxenduba	17	10				https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
-2	Q118213937	Batalha do rio Cotejipe	10					https://pt.wikipedia.org/wiki/Batalha_do_rio_Cotegipe
-2	Q125510949	Batalha de Porto Calvo	11					https://pt.wikipedia.org/wiki/Batalha_de_Porto_Calvo
-2	Q2480544	Batalha do Passo do Rosário	12	11				https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
-2	Q4871321	Batalha do Jenipapo	18	12				https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-2	Q111918023	Batalha de Cachoeira	14					https://pt.wikipedia.org/wiki/Batalha_de_Cachoeira
-2	Q1752752	Batalha de Ambuíla	15					https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
-2	Q127692117	Batalha do Forte São Pedro	16					https://pt.wikipedia.org/wiki/Batalha_do_Forte_São_Pedro
-2	Q4871476	Batalha de Combi	19					https://pt.wikipedia.org/wiki/Batalha_de_Combi
-2	Q2597500	Revolta dos 18 do Forte de Copacabana	20					https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana
+1	Q123019057	Cerco de Guimarães	1	1	1			https://pt.wikipedia.org/wiki/Cerco_de_Guimarães
+1	Q2733432	Batalha de São Mamede	2	7	1			https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
+1	Q7510376	Cerco de Santarém		2	1			https://pt.wikipedia.org/wiki/Cerco_de_Santarém_(1184)
+1	Q1328537	Batalha de Ourique	3	4	1			https://pt.wikipedia.org/wiki/Batalha_de_Ourique
+1	Q121065824	Cerco de Coimbra	8	3	0			https://pt.wikipedia.org/wiki/Cerco_de_Coimbra
+1	Q5162445	Conquista de Santarém	4		1			https://pt.wikipedia.org/wiki/Conquista_de_Santarém
+1	Q815177	Cerco de Lisboa (1147)	5	5	1			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
+1	Q2887822	Batalha de Alfarrobeira	10	6	0		batalha passou-se a mais de 260 anos da  morte de Afonso Henriques	https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira
+1	Q48854974	Cerco de Badajoz	6	8	1			https://pt.wikipedia.org/wiki/Cerco_de_Badajoz
+1	Q9651035	Batalha de Cerneja	7	10	1			https://pt.wikipedia.org/wiki/Batalha_de_Cerneja
+1	Q124485717	Batalha do Cabo Espichel	9	15	0		Afonso Henriques é mencionado, mas não participou	https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel
+1	Q2888296	Conquista de Ceuta	17	9	0		É mencionado Afonso duque de Bragança	https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
+1	Q9651130	Batalha de Vatalandi	11	11	0		É mencionado Afonso VI de Leão	https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi
+1	Q2889892	Batalha da ilha de Saltes		12	0		É mencionado João Afonso Telo (comandante)	https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes
+1	Q106542709	Batalha de Água de Maias	12	18	0		Decorreu antes de Afonso Henriques nascer	https://pt.wikipedia.org/wiki/Batalha_de_Água_de_Maias
+1	Q1121532	Batalha de Alcácer-Quibir		13	0		Foi liderada por D Sebastião	https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir
+1	Q1628477	Batalha de Diu	13	20	0		Decorreu muito depois de morrer	https://pt.wikipedia.org/wiki/Batalha_de_Diu
+1	Q2734129	Batalha de Toro		14	0		Decorreu muito depois de morrer	https://pt.wikipedia.org/wiki/Batalha_de_Toro
+1	Q1792643	Batalha do Salado	14		0		Decorreu muito depois de morrer	https://pt.wikipedia.org/wiki/Batalha_do_Salado
+1	Q4871476	Batalha de Combi	15		0			https://pt.wikipedia.org/wiki/Batalha_de_Combi
+1	Q25446956	Conquista de Faro	16		0			https://pt.wikipedia.org/wiki/Conquista_de_Faro
+1	Q2357384	Conquista portuguesa de Goa		16	0			https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+1	Q2890299	Batalha de Valverde		17	0			https://pt.wikipedia.org/wiki/Batalha_de_Valverde
+1	Q3099190	Batalha Naval de Vila Franca	18		0			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
+1	Q4872245	Batalha da Salga		19	0			https://pt.wikipedia.org/wiki/Batalha_da_Salga
+1	Q4087480	Batalha de Chaul	19		0			https://pt.wikipedia.org/wiki/Batalha_de_Chaul
+1	Q4110453	Conquista de Malaca	20		0			https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
+2	Q19019163	Invasões holandesas no Brasil	1	1	1			https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
+2	Q3504102	Batalha dos Guararapes	2	4	1			https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes
+2	Q3286392	Restauração da Bahia	3	2	1			https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos
+2	Q3704801	Captura da Bahia	6	3	1			https://pt.wikipedia.org/wiki/Captura_da_Bahia
+2	Q15845036	Captura do Recife	4	5	1			https://pt.wikipedia.org/wiki/Saque_do_Recife
+2	Q18500027	Batalha de Casa Forte	5	8	1			https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte
+2	Q9651111	Batalha de Tejucupapo	8	6	1			https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
+2	Q2890640	Batalha Naval de Abrolhos	7	9	1			https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos
+2	Q4872481	Batalha do Monte das Tabocas	13	7	1			https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas
+2	Q29607	Batalha de Pirajá	9		0		Ocorreu dois séculos depois	https://pt.wikipedia.org/wiki/Batalha_de_Pirajá
+2	Q5817288	Batalha de Guaxenduba	17	10	0			https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba
+2	Q118213937	Batalha do rio Cotejipe	10		0			https://pt.wikipedia.org/wiki/Batalha_do_rio_Cotegipe
+2	Q125510949	Batalha de Porto Calvo	11		1			https://pt.wikipedia.org/wiki/Batalha_de_Porto_Calvo
+2	Q2480544	Batalha do Passo do Rosário	12	11	0			https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
+2	Q4871321	Batalha do Jenipapo	18	12	0			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
+2	Q111918023	Batalha de Cachoeira	14		0			https://pt.wikipedia.org/wiki/Batalha_de_Cachoeira
+2	Q1752752	Batalha de Ambuíla	15		0			https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
+2	Q127692117	Batalha do Forte São Pedro	16		0			https://pt.wikipedia.org/wiki/Batalha_do_Forte_São_Pedro
+2	Q4871476	Batalha de Combi	19		0		Faz parte do mesmo conflito, mas não acontece no Brasil	https://pt.wikipedia.org/wiki/Batalha_de_Combi
+2	Q2597500	Revolta dos 18 do Forte de Copacabana	20		0			https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana
 3	Q9651111	Batalha de Tejucupapo	1	1	1			https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
 3	Q16497166	Batalha Naval de Montevidéu	2	2	0		escuna brasileira Maria Teresa 	https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu
 3	Q18500027	Batalha de Casa Forte	3	3	0		reféns várias das mulheres dos insurgentes	https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte
