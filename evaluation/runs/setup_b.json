@@ -1,584 +1,731 @@
 {
  "1": {
   "q": "batalhas e cercos de D. Afonso Henriques",
-  "num_found": 27,
+  "num_found": 218,
   "results": [
    {
     "rank": 1,
-    "id": "Q123019057",
-    "name": "Cerco de Guimarães",
-    "score": 12.421106,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Guimarães"
+    "id": "Q5162445",
+    "name": "Conquista de Santarém",
+    "score": 26.504423,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Santarém"
    },
    {
     "rank": 2,
-    "id": "Q7510376",
-    "name": "Cerco de Santarém",
-    "score": 12.072058,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Santarém_(1184)"
+    "id": "Q123019057",
+    "name": "Cerco de Guimarães",
+    "score": 24.326479,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Guimarães"
    },
    {
     "rank": 3,
-    "id": "Q121065824",
-    "name": "Cerco de Coimbra",
-    "score": 9.61747,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Coimbra"
+    "id": "Q7510376",
+    "name": "Cerco de Santarém",
+    "score": 23.811838,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Santarém_(1184)"
    },
    {
     "rank": 4,
-    "id": "Q1328537",
-    "name": "Batalha de Ourique",
-    "score": 9.418868,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
-   },
-   {
-    "rank": 5,
-    "id": "Q815177",
-    "name": "Cerco de Lisboa (1147)",
-    "score": 9.156964,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)"
-   },
-   {
-    "rank": 6,
-    "id": "Q2887822",
-    "name": "Batalha de Alfarrobeira",
-    "score": 8.455209,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira"
-   },
-   {
-    "rank": 7,
     "id": "Q2733432",
     "name": "Batalha de São Mamede",
-    "score": 8.328378,
+    "score": 22.617313,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede"
    },
    {
-    "rank": 8,
+    "rank": 5,
+    "id": "Q1328537",
+    "name": "Batalha de Ourique",
+    "score": 21.028908,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
+   },
+   {
+    "rank": 6,
+    "id": "Q815177",
+    "name": "Cerco de Lisboa (1147)",
+    "score": 17.886948,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)"
+   },
+   {
+    "rank": 7,
     "id": "Q48854974",
     "name": "Cerco de Badajoz",
-    "score": 8.207634,
+    "score": 11.637445,
     "url": "https://pt.wikipedia.org/wiki/Cerco_de_Badajoz"
    },
    {
-    "rank": 9,
-    "id": "Q2888296",
-    "name": "Conquista de Ceuta",
-    "score": 6.9093833,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Ceuta"
-   },
-   {
-    "rank": 10,
+    "rank": 8,
     "id": "Q9651035",
     "name": "Batalha de Cerneja",
-    "score": 5.43474,
+    "score": 10.766171,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerneja"
    },
    {
-    "rank": 11,
-    "id": "Q9651130",
-    "name": "Batalha de Vatalandi",
-    "score": 5.3038816,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi"
+    "rank": 9,
+    "id": "Q121065824",
+    "name": "Cerco de Coimbra",
+    "score": 9.633141,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Coimbra"
    },
    {
-    "rank": 12,
-    "id": "Q2889892",
-    "name": "Batalha da ilha de Saltes",
-    "score": 5.2194085,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes"
-   },
-   {
-    "rank": 13,
-    "id": "Q1121532",
-    "name": "Batalha de Alcácer-Quibir",
-    "score": 4.6286993,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir"
-   },
-   {
-    "rank": 14,
-    "id": "Q2734129",
-    "name": "Batalha de Toro",
-    "score": 4.626293,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Toro"
-   },
-   {
-    "rank": 15,
+    "rank": 10,
     "id": "Q124485717",
     "name": "Batalha do Cabo Espichel",
-    "score": 4.5867915,
+    "score": 7.888206,
     "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel"
    },
    {
-    "rank": 16,
+    "rank": 11,
+    "id": "Q18485256",
+    "name": "Cerco de Piratininga",
+    "score": 5.2837234,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Piratininga"
+   },
+   {
+    "rank": 12,
+    "id": "Q2887822",
+    "name": "Batalha de Alfarrobeira",
+    "score": 4.748426,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alfarrobeira"
+   },
+   {
+    "rank": 13,
+    "id": "Q2889892",
+    "name": "Batalha da ilha de Saltes",
+    "score": 4.311678,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_de_Saltes"
+   },
+   {
+    "rank": 14,
     "id": "Q2357384",
     "name": "Conquista portuguesa de Goa",
-    "score": 4.5525866,
+    "score": 4.2828784,
     "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa"
    },
    {
+    "rank": 15,
+    "id": "Q1792643",
+    "name": "Batalha do Salado",
+    "score": 4.1093616,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Salado"
+   },
+   {
+    "rank": 16,
+    "id": "Q25446956",
+    "name": "Conquista de Faro",
+    "score": 3.99307,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Faro"
+   },
+   {
     "rank": 17,
-    "id": "Q2890299",
-    "name": "Batalha de Valverde",
-    "score": 4.157775,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Valverde"
+    "id": "Q7443119",
+    "name": "Batalha da Ilha da Veniaga",
+    "score": 3.9463553,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Ilha_da_Veniaga"
    },
    {
     "rank": 18,
-    "id": "Q106542709",
-    "name": "Batalha de Água de Maias",
-    "score": 3.6233966,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Água_de_Maias"
+    "id": "Q1953346",
+    "name": "Batalha do Cabo Rachado",
+    "score": 3.9406211,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Rachado"
    },
    {
     "rank": 19,
-    "id": "Q4872245",
-    "name": "Batalha da Salga",
-    "score": 3.047417,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Salga"
+    "id": "Q219697",
+    "name": "Batalha de Navas de Tolosa",
+    "score": 3.232109,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa"
    },
    {
     "rank": 20,
-    "id": "Q1628477",
-    "name": "Batalha de Diu",
-    "score": 2.9436188,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
+    "id": "Q2890299",
+    "name": "Batalha de Valverde",
+    "score": 3.1318269,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Valverde"
    }
   ]
  },
  "2": {
   "q": "batalhas contra os holandeses na Bahia e em Pernambuco",
-  "num_found": 12,
+  "num_found": 207,
   "results": [
    {
     "rank": 1,
     "id": "Q19019163",
     "name": "Invasões holandesas no Brasil",
-    "score": 12.4420395,
+    "score": 9.27615,
     "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
    },
    {
     "rank": 2,
     "id": "Q3286392",
     "name": "Restauração da Bahia",
-    "score": 11.476301,
+    "score": 8.358804,
     "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
    },
    {
     "rank": 3,
-    "id": "Q3704801",
-    "name": "Captura da Bahia",
-    "score": 10.577395,
-    "url": "https://pt.wikipedia.org/wiki/Captura_da_Bahia"
+    "id": "Q15845036",
+    "name": "Captura do Recife",
+    "score": 8.1390505,
+    "url": "https://pt.wikipedia.org/wiki/Saque_do_Recife"
    },
    {
     "rank": 4,
     "id": "Q3504102",
     "name": "Batalha dos Guararapes",
-    "score": 9.8340845,
+    "score": 8.073644,
     "url": "https://pt.wikipedia.org/wiki/Batalha_dos_Guararapes"
    },
    {
     "rank": 5,
-    "id": "Q15845036",
-    "name": "Captura do Recife",
-    "score": 8.153113,
-    "url": "https://pt.wikipedia.org/wiki/Saque_do_Recife"
+    "id": "Q3704801",
+    "name": "Captura da Bahia",
+    "score": 7.4583373,
+    "url": "https://pt.wikipedia.org/wiki/Captura_da_Bahia"
    },
    {
     "rank": 6,
     "id": "Q9651111",
     "name": "Batalha de Tejucupapo",
-    "score": 7.4247785,
+    "score": 7.0896244,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo"
    },
    {
     "rank": 7,
     "id": "Q4872481",
     "name": "Batalha do Monte das Tabocas",
-    "score": 7.239642,
+    "score": 6.958071,
     "url": "https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas"
    },
    {
     "rank": 8,
     "id": "Q18500027",
     "name": "Batalha de Casa Forte",
-    "score": 7.1060677,
+    "score": 6.8437448,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte"
    },
    {
     "rank": 9,
-    "id": "Q2890640",
-    "name": "Batalha Naval de Abrolhos",
-    "score": 6.410028,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos"
+    "id": "Q29607",
+    "name": "Batalha de Pirajá",
+    "score": 6.6034884,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Pirajá"
    },
    {
     "rank": 10,
-    "id": "Q5817288",
-    "name": "Batalha de Guaxenduba",
-    "score": 3.915584,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
+    "id": "Q2890640",
+    "name": "Batalha Naval de Abrolhos",
+    "score": 6.126039,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_dos_Abrolhos"
    },
    {
     "rank": 11,
-    "id": "Q2480544",
-    "name": "Batalha do Passo do Rosário",
-    "score": 2.7658262,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário"
+    "id": "Q932845",
+    "name": "Primeira Batalha de Salvador",
+    "score": 5.5346127,
+    "url": "https://pt.wikipedia.org/wiki/Primeira_Batalha_de_Salvador"
    },
    {
     "rank": 12,
-    "id": "Q4871321",
-    "name": "Batalha do Jenipapo",
-    "score": 2.7225437,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
+    "id": "Q10369402",
+    "name": "Segunda Batalha de Salvador",
+    "score": 5.261885,
+    "url": "https://pt.wikipedia.org/wiki/Segunda_Batalha_de_Salvador"
+   },
+   {
+    "rank": 13,
+    "id": "Q111918023",
+    "name": "Batalha de Cachoeira",
+    "score": 4.095919,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cachoeira"
+   },
+   {
+    "rank": 14,
+    "id": "Q4871291",
+    "name": "Batalha de Itaparica",
+    "score": 3.9688137,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itaparica"
+   },
+   {
+    "rank": 15,
+    "id": "Q2890728",
+    "name": "Batalha de 4 de Maio",
+    "score": 3.8712773,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_4_de_Maio"
+   },
+   {
+    "rank": 16,
+    "id": "Q118213937",
+    "name": "Batalha do rio Cotejipe",
+    "score": 3.8339226,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_rio_Cotegipe"
+   },
+   {
+    "rank": 17,
+    "id": "Q9651123",
+    "name": "Batalha de Uauá",
+    "score": 3.7606661,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Uauá"
+   },
+   {
+    "rank": 18,
+    "id": "Q113503186",
+    "name": "Batalha da Bahía",
+    "score": 3.6570296,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Bahía"
+   },
+   {
+    "rank": 19,
+    "id": "Q5817288",
+    "name": "Batalha de Guaxenduba",
+    "score": 3.5657017,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
+   },
+   {
+    "rank": 20,
+    "id": "Q125510949",
+    "name": "Batalha de Porto Calvo",
+    "score": 3.2392602,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Porto_Calvo"
    }
   ]
  },
  "3": {
   "q": "mulheres combateram na batalha",
-  "num_found": 28,
+  "num_found": 195,
   "results": [
    {
     "rank": 1,
     "id": "Q9651111",
     "name": "Batalha de Tejucupapo",
-    "score": 2.7963214,
+    "score": 2.6819327,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo"
    },
    {
     "rank": 2,
     "id": "Q16497166",
     "name": "Batalha Naval de Montevidéu",
-    "score": 2.5552144,
+    "score": 2.2933135,
     "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu"
    },
    {
     "rank": 3,
     "id": "Q18500027",
     "name": "Batalha de Casa Forte",
-    "score": 2.1881108,
+    "score": 2.0843358,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Casa_Forte"
    },
    {
     "rank": 4,
-    "id": "Q16497147",
-    "name": "Batalha do Cricaré",
-    "score": 2.1408987,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cricaré"
+    "id": "Q3651694",
+    "name": "Campanha das Cordilheiras",
+    "score": 1.9070626,
+    "url": "https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira"
    },
    {
     "rank": 5,
-    "id": "Q4872245",
-    "name": "Batalha da Salga",
-    "score": 2.0881786,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Salga"
-   },
-   {
-    "rank": 6,
     "id": "Q4871291",
     "name": "Batalha de Itaparica",
-    "score": 2.05193,
+    "score": 1.894218,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itaparica"
    },
    {
+    "rank": 6,
+    "id": "Q3504617",
+    "name": "Batalha de Cerro Corá",
+    "score": 1.8477441,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá"
+   },
+   {
     "rank": 7,
-    "id": "Q5817288",
-    "name": "Batalha de Guaxenduba",
-    "score": 2.001587,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
+    "id": "Q16497147",
+    "name": "Batalha do Cricaré",
+    "score": 1.7997496,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Cricaré"
    },
    {
     "rank": 8,
-    "id": "Q3504617",
-    "name": "Batalha de Cerro Corá",
-    "score": 1.9915934,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Cerro_Corá"
+    "id": "Q5817288",
+    "name": "Batalha de Guaxenduba",
+    "score": 1.7984612,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Guaxenduba"
    },
    {
     "rank": 9,
     "id": "Q5722798",
     "name": "Batalha de Piribebuí",
-    "score": 1.9304703,
+    "score": 1.7223018,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Piribebuy"
    },
    {
     "rank": 10,
     "id": "Q3647744",
     "name": "Batalha de Avaí",
-    "score": 1.8570621,
+    "score": 1.6404952,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Avaí"
    },
    {
     "rank": 11,
-    "id": "Q3651694",
-    "name": "Campanha das Cordilheiras",
-    "score": 1.7543302,
-    "url": "https://pt.wikipedia.org/wiki/Campanha_da_Cordilheira"
+    "id": "Q18485256",
+    "name": "Cerco de Piratininga",
+    "score": 1.6313733,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Piratininga"
    },
    {
     "rank": 12,
-    "id": "Q9651083",
-    "name": "Batalha de Porongos",
-    "score": 1.7227106,
-    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
+    "id": "Q219697",
+    "name": "Batalha de Navas de Tolosa",
+    "score": 1.4931133,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa"
    },
    {
     "rank": 13,
-    "id": "Q4871321",
-    "name": "Batalha do Jenipapo",
-    "score": 1.6962976,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
+    "id": "Q5722289",
+    "name": "Batalha de Carmen de Patagones",
+    "score": 1.404878,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Carmen_de_Patagones"
    },
    {
     "rank": 14,
     "id": "Q2480544",
     "name": "Batalha do Passo do Rosário",
-    "score": 1.6817517,
+    "score": 1.3911449,
     "url": "https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário"
    },
    {
     "rank": 15,
-    "id": "Q219697",
-    "name": "Batalha de Navas de Tolosa",
-    "score": 1.6685199,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa"
+    "id": "Q9651083",
+    "name": "Batalha de Porongos",
+    "score": 1.3814752,
+    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
    },
    {
     "rank": 16,
-    "id": "Q5722289",
-    "name": "Batalha de Carmen de Patagones",
-    "score": 1.5884287,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Carmen_de_Patagones"
-   },
-   {
-    "rank": 17,
     "id": "Q5162454",
     "name": "Batalha da ilha Terceira",
-    "score": 1.5583727,
+    "score": 1.369723,
     "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
    },
    {
+    "rank": 17,
+    "id": "Q4872245",
+    "name": "Batalha da Salga",
+    "score": 1.3178804,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_Salga"
+   },
+   {
     "rank": 18,
-    "id": "Q1628477",
-    "name": "Batalha de Diu",
-    "score": 1.5115148,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
+    "id": "Q3037792",
+    "name": "Cerco do Porto",
+    "score": 1.3089573,
+    "url": "https://pt.wikipedia.org/wiki/Cerco_do_Porto"
    },
    {
     "rank": 19,
-    "id": "Q18485256",
-    "name": "Cerco de Piratininga",
-    "score": 1.4964964,
-    "url": "https://pt.wikipedia.org/wiki/Cerco_de_Piratininga"
+    "id": "Q4871321",
+    "name": "Batalha do Jenipapo",
+    "score": 1.2153932,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
    },
    {
     "rank": 20,
-    "id": "Q1341972",
-    "name": "Batalha de Aljubarrota",
-    "score": 1.4731545,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
+    "id": "Q1628477",
+    "name": "Batalha de Diu",
+    "score": 1.1712799,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
    }
   ]
  },
  "4": {
   "q": "tempestade chuva nevoeiro terreno decidiram a batalha",
-  "num_found": 22,
+  "num_found": 200,
   "results": [
    {
     "rank": 1,
     "id": "Q2889839",
     "name": "Batalha do Sabugal",
-    "score": 5.2937274,
+    "score": 4.9393067,
     "url": "https://pt.wikipedia.org/wiki/Batalha_do_Sabugal"
    },
    {
     "rank": 2,
     "id": "Q3772937",
     "name": "Batalha Naval da Guiné",
-    "score": 4.5120974,
+    "score": 4.216422,
     "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné"
    },
    {
     "rank": 3,
     "id": "Q2890321",
     "name": "Batalha da Praia da Vitória",
-    "score": 4.21033,
+    "score": 4.004363,
     "url": "https://pt.wikipedia.org/wiki/Batalha_da_Praia_da_Vitória"
    },
    {
     "rank": 4,
     "id": "Q616931",
     "name": "Batalha de Monte Caseros",
-    "score": 3.0746436,
+    "score": 2.78151,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros"
    },
    {
     "rank": 5,
     "id": "Q389349",
     "name": "Batalha do Buçaco",
-    "score": 3.0467834,
+    "score": 2.7596018,
     "url": "https://pt.wikipedia.org/wiki/Batalha_do_Buçaco"
    },
    {
     "rank": 6,
     "id": "Q2889383",
     "name": "Batalha de Montes Claros",
-    "score": 3.0466967,
+    "score": 2.756051,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros"
    },
    {
     "rank": 7,
-    "id": "Q138199745",
-    "name": "Batalha de Itararé",
-    "score": 3.0296555,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itararé"
+    "id": "Q5722272",
+    "name": "Batalha de Camacuã",
+    "score": 2.714288,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Camacuã"
    },
    {
     "rank": 8,
-    "id": "Q2887826",
-    "name": "Batalha de Almoster",
-    "score": 3.0274708,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Almoster"
-   },
-   {
-    "rank": 9,
-    "id": "Q2305019",
-    "name": "Batalha de Curupaiti",
-    "score": 2.9290047,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti"
-   },
-   {
-    "rank": 10,
-    "id": "Q1818854",
-    "name": "Batalha de Monte Castello",
-    "score": 2.7807126,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello"
-   },
-   {
-    "rank": 11,
     "id": "Q2357384",
     "name": "Conquista portuguesa de Goa",
-    "score": 2.715969,
+    "score": 2.6935816,
     "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa"
    },
    {
+    "rank": 9,
+    "id": "Q2887826",
+    "name": "Batalha de Almoster",
+    "score": 2.684963,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Almoster"
+   },
+   {
+    "rank": 10,
+    "id": "Q138199745",
+    "name": "Batalha de Itararé",
+    "score": 2.6758535,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Itararé"
+   },
+   {
+    "rank": 11,
+    "id": "Q2305019",
+    "name": "Batalha de Curupaiti",
+    "score": 2.5818515,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti"
+   },
+   {
     "rank": 12,
-    "id": "Q276059",
-    "name": "Batalha de Vitória",
-    "score": 2.6699095,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vitória"
+    "id": "Q1818854",
+    "name": "Batalha de Monte Castello",
+    "score": 2.486254,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Monte_Castello"
    },
    {
     "rank": 13,
-    "id": "Q815121",
-    "name": "Batalha de Badajoz",
-    "score": 2.581947,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Badajoz"
+    "id": "Q5742709",
+    "name": "Campanha na costa de Castillos",
+    "score": 2.4801197,
+    "url": "https://pt.wikipedia.org/wiki/Campanha_na_costa_de_Castillos"
    },
    {
     "rank": 14,
-    "id": "Q1341972",
-    "name": "Batalha de Aljubarrota",
-    "score": 2.5667667,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
+    "id": "Q1792643",
+    "name": "Batalha do Salado",
+    "score": 2.4715986,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Salado"
    },
    {
     "rank": 15,
-    "id": "Q1632116",
-    "name": "Batalha do Porto",
-    "score": 2.5331347,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)"
+    "id": "Q135804930",
+    "name": "Campanha viquingue no norte de Portugal",
+    "score": 2.411761,
+    "url": "https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal"
    },
    {
     "rank": 16,
-    "id": "Q4871138",
-    "name": "Batalha de Grijó",
-    "score": 1.9425344,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Grijó"
+    "id": "Q276059",
+    "name": "Batalha de Vitória",
+    "score": 2.3989818,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Vitória"
    },
    {
     "rank": 17,
-    "id": "Q1121532",
-    "name": "Batalha de Alcácer-Quibir",
-    "score": 1.7471626,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir"
+    "id": "Q815121",
+    "name": "Batalha de Badajoz",
+    "score": 2.234456,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Badajoz"
    },
    {
     "rank": 18,
-    "id": "Q4871321",
-    "name": "Batalha do Jenipapo",
-    "score": 1.7245078,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo"
+    "id": "Q1341972",
+    "name": "Batalha de Aljubarrota",
+    "score": 2.2214887,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Aljubarrota"
    },
    {
     "rank": 19,
-    "id": "Q120851322",
-    "name": "Batalha de Três Lagoas",
-    "score": 1.6381063,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas"
+    "id": "Q1632116",
+    "name": "Batalha do Porto",
+    "score": 2.188981,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Porto_(1809)"
    },
    {
     "rank": 20,
-    "id": "Q4110453",
-    "name": "Conquista de Malaca",
-    "score": 1.225471,
-    "url": "https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)"
+    "id": "Q2092338",
+    "name": "Batalha de Suvali",
+    "score": 2.1872175,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Suvali"
    }
   ]
  },
  "5": {
   "q": "escravos e libertos a combater",
-  "num_found": 7,
+  "num_found": 37,
   "results": [
    {
     "rank": 1,
-    "id": "Q1628477",
-    "name": "Batalha de Diu",
-    "score": 3.0802164,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
+    "id": "Q9651083",
+    "name": "Batalha de Porongos",
+    "score": 4.1461124,
+    "url": "https://pt.wikipedia.org/wiki/Massacre_de_Porongos"
    },
    {
     "rank": 2,
-    "id": "Q1328537",
-    "name": "Batalha de Ourique",
-    "score": 2.816986,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
+    "id": "Q1628477",
+    "name": "Batalha de Diu",
+    "score": 2.9270215,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Diu"
    },
    {
     "rank": 3,
-    "id": "Q19019163",
-    "name": "Invasões holandesas no Brasil",
-    "score": 2.510012,
-    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
-   },
-   {
-    "rank": 4,
     "id": "Q3307845",
     "name": "Batalha de Tuiuti",
-    "score": 2.215515,
+    "score": 2.7509346,
     "url": "https://pt.wikipedia.org/wiki/Batalha_de_Tuiuti"
    },
    {
+    "rank": 4,
+    "id": "Q16497164",
+    "name": "Batalha de Montese",
+    "score": 2.5301423,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Montese"
+   },
+   {
     "rank": 5,
-    "id": "Q5162454",
-    "name": "Batalha da ilha Terceira",
-    "score": 2.0240176,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
+    "id": "Q19019163",
+    "name": "Invasões holandesas no Brasil",
+    "score": 2.4947596,
+    "url": "https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil"
    },
    {
     "rank": 6,
-    "id": "Q1121532",
-    "name": "Batalha de Alcácer-Quibir",
-    "score": 1.3965036,
-    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Alcácer_Quibir"
+    "id": "Q5162454",
+    "name": "Batalha da ilha Terceira",
+    "score": 2.0084162,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_da_ilha_Terceira"
    },
    {
     "rank": 7,
+    "id": "Q4872481",
+    "name": "Batalha do Monte das Tabocas",
+    "score": 1.9631983,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_do_Monte_das_Tabocas"
+   },
+   {
+    "rank": 8,
+    "id": "Q932519",
+    "name": "Batalha de M'Bororé",
+    "score": 1.889878,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé"
+   },
+   {
+    "rank": 9,
+    "id": "Q4400908",
+    "name": "Batalha de Caiboaté",
+    "score": 1.8883381,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Caiboaté"
+   },
+   {
+    "rank": 10,
+    "id": "Q2717440",
+    "name": "Batalha de Campo Grande",
+    "score": 1.7818065,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Campo_Grande"
+   },
+   {
+    "rank": 11,
+    "id": "Q3704801",
+    "name": "Captura da Bahia",
+    "score": 1.7319531,
+    "url": "https://pt.wikipedia.org/wiki/Captura_da_Bahia"
+   },
+   {
+    "rank": 12,
+    "id": "Q1752752",
+    "name": "Batalha de Ambuíla",
+    "score": 1.7300136,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla"
+   },
+   {
+    "rank": 13,
+    "id": "Q4087480",
+    "name": "Batalha de Chaul",
+    "score": 1.718332,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Chaul"
+   },
+   {
+    "rank": 14,
+    "id": "Q3772937",
+    "name": "Batalha Naval da Guiné",
+    "score": 1.6829782,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné"
+   },
+   {
+    "rank": 15,
+    "id": "Q3286965",
+    "name": "Invasão da Guiana Francesa",
+    "score": 1.6384327,
+    "url": "https://pt.wikipedia.org/wiki/Conquista_portuguesa_da_Guiana_Francesa"
+   },
+   {
+    "rank": 16,
+    "id": "Q1328537",
+    "name": "Batalha de Ourique",
+    "score": 1.629715,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Ourique"
+   },
+   {
+    "rank": 17,
+    "id": "Q3286392",
+    "name": "Restauração da Bahia",
+    "score": 1.5961845,
+    "url": "https://pt.wikipedia.org/wiki/Jornada_dos_Vassalos"
+   },
+   {
+    "rank": 18,
     "id": "Q2745716",
     "name": "Revolta Paulista de 1924",
-    "score": 1.1702336,
+    "score": 1.441015,
     "url": "https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924"
+   },
+   {
+    "rank": 19,
+    "id": "Q120851322",
+    "name": "Batalha de Três Lagoas",
+    "score": 1.348175,
+    "url": "https://pt.wikipedia.org/wiki/Batalha_de_Três_Lagoas"
+   },
+   {
+    "rank": 20,
+    "id": "Q770372",
+    "name": "Operação Mar Verde",
+    "score": 1.2426383,
+    "url": "https://pt.wikipedia.org/wiki/Operação_Mar_Verde"
    }
   ]
  }

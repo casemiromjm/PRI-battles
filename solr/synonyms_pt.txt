@@ -10,7 +10,8 @@ wellington, wellesley
 farroupilha, farroupilhas, farrapos, farrapo
 holandeses, holandês, holandes, neerlandeses, flamengos
 índios, indios, índio, indio, indígenas, indigenas, indígena, indigena, gentio, nativos
-escravos, escravizados, cativos, escravas
+escravos, escravizados, escravas
+libertos, liberto, alforriados, alforriado
 mouros, muçulmanos, muculmanos, sarracenos
 castelhanos, espanhóis, espanhois
 absolutistas, miguelistas
