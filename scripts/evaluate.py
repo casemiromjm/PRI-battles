@@ -48,8 +48,14 @@ JUDGMENTS = EVAL / "judgments.tsv"
 RESULTS = EVAL / "results.md"
 FIGURES = EVAL / "figures"
 TREC = EVAL / "trec"
-# trec_eval measures and how they map to the metrics computed here
-TREC_MEASURES = {"P_5": "P@5", "P_10": "P@10", "map": "AP", "ndcg_cut_10": "nDCG@10"}
+# trec_eval measures (from `-m all_trec`, as in the course tutorial 06-evaluation) and how they map
+# to the metrics computed here
+TREC_MEASURES = {"P_5": "P@5", "P_10": "P@10", "map": "AP", "ndcg_cut_10": "nDCG@10",
+                 "Rprec": "R-Prec", "recip_rank": "RR", "bpref": "bpref", "11pt_avg": "11pt"}
+MAIN_METRICS = ["P@5", "P@10", "AP", "nDCG@10"]
+EXTRA_METRICS = ["R-Prec", "RR", "11pt", "bpref"]
+METRIC_NAMES = {"AP": "MAP", "RR": "MRR"}  # name of the mean over the needs
+LEVELS = [i / 10 for i in range(11)]  # 11 standard recall levels
 
 SOLR = "http://localhost:8983/solr/battles/select"
 SETUPS = {"A": "setup_a", "B": "setup_b"}
@@ -169,16 +175,63 @@ def ndcg_at(ranked, grades, k):
 
 
 def interpolated_pr(ranked, grades, levels):
-    """11-point interpolated precision (standard TREC)."""
+    """11-point interpolated precision, as trec_eval computes it (iprec_at_recall / 11pt_avg).
+
+    Interpolated precision at a recall level = the highest precision at any rank where at least
+    that many relevant documents have been retrieved. Like trec_eval, each level is first turned
+    into a number of relevant documents by rounding (level * R, halves rounded up), e.g. with
+    R = 8, recall 0.9 means 7 relevant documents (7.2 rounded), not 0.9 exactly."""
     total_relevant = sum(1 for g in grades.values() if g >= 1)
     if total_relevant == 0:
         return None
-    points, hits = [], 0
+    points, hits = [], 0  # (relevant retrieved so far, precision) at each relevant document
     for i, d in enumerate(ranked, start=1):
         if grades.get(d, 0) >= 1:
             hits += 1
-        points.append((hits / total_relevant, hits / i))
-    return [max((p for r, p in points if r >= level), default=0.0) for level in levels]
+            points.append((hits, hits / i))
+    cutoffs = [math.floor(level * total_relevant + 0.5) for level in levels]
+    return [max((p for h, p in points if h >= c), default=0.0) for c in cutoffs]
+
+
+def r_precision(ranked, grades):
+    """Precision at R, R = number of relevant documents judged for the need."""
+    total_relevant = sum(1 for g in grades.values() if g >= 1)
+    return precision_at(ranked, grades, total_relevant) if total_relevant else None
+
+
+def reciprocal_rank(ranked, grades):
+    """1 / rank of the first relevant document (0 if none is retrieved)."""
+    if not any(g >= 1 for g in grades.values()):
+        return None
+    return next((1 / i for i, d in enumerate(ranked, start=1) if grades.get(d, 0) >= 1), 0.0)
+
+
+def bpref(ranked, grades):
+    """Binary preference (trec_eval's definition). Uses only judged documents: an unjudged document
+    in the ranking neither helps nor hurts, so it is fairer than AP when judgments are incomplete."""
+    total_relevant = sum(1 for g in grades.values() if g >= 1)
+    total_nonrelevant = sum(1 for g in grades.values() if g == 0)
+    if total_relevant == 0:
+        return None
+    nonrel_above, score = 0, 0.0
+    for d in ranked:
+        if d not in grades:
+            continue
+        if grades[d] >= 1:
+            score += 1 - min(nonrel_above, total_relevant) / min(total_relevant, total_nonrelevant) if nonrel_above else 1
+        else:
+            nonrel_above += 1
+    return score / total_relevant
+
+
+def measures(ranked, grades):
+    """Every metric for one ranked list: {metric: value} (None when the need has no judgments)."""
+    curve = interpolated_pr(ranked, grades, LEVELS)
+    return {"P@5": precision_at(ranked, grades, 5) if grades else None,
+            "P@10": precision_at(ranked, grades, 10) if grades else None,
+            "AP": average_precision(ranked, grades), "nDCG@10": ndcg_at(ranked, grades, 10),
+            "R-Prec": r_precision(ranked, grades), "RR": reciprocal_rank(ranked, grades),
+            "11pt": sum(curve) / len(curve) if curve else None, "bpref": bpref(ranked, grades)}
 
 
 def fmt(x):
@@ -199,7 +252,8 @@ def compute_metrics():
             raise SystemExit(f"{path.relative_to(ROOT)} not found: run `uv run scripts/evaluate.py run` first")
         runs[label] = json.loads(path.read_text(encoding="utf-8"))
     judgments = read_judgments()
-    levels = [i / 10 for i in range(11)]
+    levels = LEVELS
+    metrics = MAIN_METRICS + EXTRA_METRICS
 
     per_need, curves = [], {label: {} for label in SETUPS}
     for q in queries:
@@ -210,21 +264,14 @@ def compute_metrics():
                "relevant": sum(1 for g in grades.values() if g >= 1)}
         for label in SETUPS:
             if need not in runs[label]:  # query added after the last `run`
-                row[label] = {"P@5": None, "P@10": None, "AP": None, "nDCG@10": None, "unjudged@10": "not run"}
+                row[label] = {m: None for m in metrics} | {"unjudged@10": "not run"}
                 curves[label][need] = None
                 continue
             ranked = [d["id"] for d in runs[label][need]["results"]]
-            row[label] = {
-                "P@5": precision_at(ranked, grades, 5) if grades else None,
-                "P@10": precision_at(ranked, grades, 10) if grades else None,
-                "AP": average_precision(ranked, grades),
-                "nDCG@10": ndcg_at(ranked, grades, 10),
-                "unjudged@10": sum(1 for d in ranked[:10] if d not in grades),
-            }
+            row[label] = measures(ranked, grades) | {"unjudged@10": sum(1 for d in ranked[:10] if d not in grades)}
             curves[label][need] = interpolated_pr(ranked, grades, levels)
         per_need.append(row)
 
-    metrics = ["P@5", "P@10", "AP", "nDCG@10"]
     means = {label: {m: mean([r[label][m] for r in per_need]) for m in metrics} for label in SETUPS}
     write_results(per_need, means, metrics)
     plot_curves(curves, levels, queries)
@@ -249,16 +296,20 @@ def write_results(per_need, means, metrics):
     for r in per_need:
         lines.append(f"| {r['need']} | {r['title']} | {r['judged']}/{r['pool']} | {r['relevant']} | "
                      f"{r['A']['unjudged@10']} / {r['B']['unjudged@10']} |")
-    lines += ["", "## Per need", "",
-              "| Need | " + " | ".join(f"{m} A | {m} B" for m in metrics) + " |",
-              "|---|" + "---|" * (2 * len(metrics))]
-    for r in per_need:
-        lines.append(f"| {r['need']} | " + " | ".join(f"{fmt(r['A'][m])} | {fmt(r['B'][m])}" for m in metrics) + " |")
+    for title, group in (("Per need", MAIN_METRICS), ("Per need, other trec_eval measures", EXTRA_METRICS)):
+        lines += ["", f"## {title}", "",
+                  "| Need | " + " | ".join(f"{m} A | {m} B" for m in group) + " |",
+                  "|---|" + "---|" * (2 * len(group))]
+        for r in per_need:
+            lines.append(f"| {r['need']} | " + " | ".join(f"{fmt(r['A'][m])} | {fmt(r['B'][m])}" for m in group) + " |")
     lines += ["", "## Means", "", "| Setup | " + " | ".join(
-        "MAP" if m == "AP" else f"mean {m}" for m in metrics) + " |", "|---|" + "---|" * len(metrics)]
+        METRIC_NAMES.get(m, f"mean {m}") for m in metrics) + " |", "|---|" + "---|" * len(metrics)]
     for label in SETUPS:
         lines.append(f"| {label} | " + " | ".join(fmt(means[label][m]) for m in metrics) + " |")
-    lines += ["", "Figures: `evaluation/figures/pr_mean.pdf` (11-point interpolated precision-recall, "
+    lines += ["", "R-Prec: precision at R (R = relevant documents judged for the need). RR: reciprocal rank "
+              "of the first relevant document (mean: MRR). 11pt: mean of the 11-point interpolated precision "
+              "(area under the precision-recall curve). bpref: binary preference, uses only judged documents.",
+              "", "Figures: `evaluation/figures/pr_mean.pdf` (11-point interpolated precision-recall, "
               "mean over the judged needs) and `evaluation/figures/pr_per_need.pdf`.", ""]
     RESULTS.write_text("\n".join(lines), encoding="utf-8")
 
@@ -370,8 +421,9 @@ def find_trec_eval(path):
 
 def run_trec_eval(binary, setup):
     """Run trec_eval on one setup; returns {need or 'all': {measure: value}}."""
-    cmd = [binary, "-q", "-m", "P.5,10", "-m", "map", "-m", "ndcg_cut.10",
-           str(TREC / "qrels.txt"), str(TREC / f"run_{setup}.txt")]
+    # all_trec: every standard measure (as in the course tutorial); the full output is saved and the
+    # measures in TREC_MEASURES are compared with ours
+    cmd = [binary, "-q", "-m", "all_trec", str(TREC / "qrels.txt"), str(TREC / f"run_{setup}.txt")]
     out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     (TREC / f"trec_eval_{setup}.txt").write_text(out, encoding="utf-8")
     values = {}
@@ -393,9 +445,7 @@ def ours(queries, runs, judgments):
         for label in SETUPS:
             if need not in runs[label]:
                 continue
-            ranked = [d["id"] for d in runs[label][need]["results"]]
-            out[label][need] = {"P@5": precision_at(ranked, grades, 5), "P@10": precision_at(ranked, grades, 10),
-                                "AP": average_precision(ranked, grades), "nDCG@10": ndcg_at(ranked, grades, 10)}
+            out[label][need] = measures([d["id"] for d in runs[label][need]["results"]], grades)
     return out
 
 
@@ -405,7 +455,7 @@ def trec_step(trec_eval_path):
     binary = find_trec_eval(trec_eval_path)
     if not binary:
         print("trec_eval not found (use --trec-eval PATH or set $TREC_EVAL). The files above can be "
-              "evaluated with:\n  trec_eval -q -m P.5,10 -m map -m ndcg_cut.10 evaluation/trec/qrels.txt "
+              "evaluated with:\n  trec_eval -q -m all_trec evaluation/trec/qrels.txt "
               "evaluation/trec/run_setup_a.txt")
         return
 

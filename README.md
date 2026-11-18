@@ -80,11 +80,12 @@ To check the metrics with the official [trec_eval](https://github.com/usnistgov/
 (build it once with `git clone https://github.com/usnistgov/trec_eval.git && cd trec_eval && make`):
 
 ```sh
-uv run scripts/evaluate.py trec --trec-eval /path/to/trec_eval
+uv run scripts/evaluate.py trec --trec-eval trec_eval/trec_eval
 ```
 
 This writes `evaluation/trec/qrels.txt` and `run_setup_a.txt` / `run_setup_b.txt` (TREC format), runs
-trec_eval on them (output saved next to them) and compares each metric with `evaluate.py`'s own.
+trec_eval on them with `-m all_trec`, as in the course tutorial (full output saved next to them), and compares
+P@5, P@10, MAP, nDCG@10, R-Precision, MRR, 11-point average and bpref with `evaluate.py`'s own.
 
 To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant),
 following each need's narrative. Re-running `run` keeps the judgments already

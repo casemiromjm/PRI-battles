@@ -1,0 +1,116 @@
+%% DRAFT - Evaluation section for the M2 report (to paste into report.tex and adapt).
+%% All metrics confirmed with trec_eval -m all_trec (largest difference 0.00005).
+%% Numbers from evaluation/results.md and evaluation/analysis/mm_check.md (2026-11-16, all 120
+%% pooled documents judged). Figure: copy evaluation/figures/pr_mean.pdf to figures/.
+%% Standalone: compiles on its own with the same class as the M1 report. To use it in the M2 report,
+%% copy everything between \begin{document} and \end{document} except the title and placeholder.
+
+\documentclass[sigconf]{acmart}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\graphicspath{{../../../evaluation/}}  % finds figures/pr_mean.pdf without copying it
+
+\begin{document}
+\title{Evaluation section (preview)}
+\maketitle
+\section{Information Needs}\label{sec:needs}  % placeholder so \ref{sec:needs} resolves
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Methodology}
+
+Each of the five information needs (Section~\ref{sec:needs}) was turned into one free-text query,
+written as a user would type it, and run in both setups with the same query text, so that the
+comparison only reflects analysis and ranking. For each need, the top~20 results of both setups
+were pooled, giving 120 distinct battle documents (20 to 28 per need). Every pooled document was
+judged manually against the need's narrative, with binary relevance (relevant or not relevant);
+55 of the 120 were judged relevant. Documents outside the pool are treated as not relevant, so
+recall is relative to the documents found by at least one of the setups.
+
+We report precision at 5 and 10 (P@5, P@10), average precision (AP) and its mean over the needs
+(MAP), and nDCG@10, together with 11-point interpolated precision-recall curves. As further
+measures reported by \texttt{trec\_eval}, we also computed R-Precision, the mean reciprocal rank
+(MRR), the 11-point average precision (an estimate of the area under the precision-recall curve)
+and bpref, which only uses judged documents and is therefore suited to incomplete judgments
+(Table~\ref{tab:means}). The metrics are computed by our evaluation script from TREC-format qrels
+and run files, and they were confirmed with the official \texttt{trec\_eval} tool.
+
+\subsection{Results}
+
+\begin{table}[t]
+  \caption{Results per information need (A: baseline, B: tuned setup).}
+  \label{tab:results}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{P@5} & \multicolumn{2}{c}{P@10} & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{nDCG@10} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Need & A & B & A & B & A & B & A & B \\
+    \midrule
+    1 & 1.00 & 0.80 & 0.70 & 0.70 & 0.88 & 0.71 & 0.92 & 0.86 \\
+    2 & 1.00 & 1.00 & 0.80 & 0.90 & 0.96 & 0.90 & 0.87 & 0.94 \\
+    3 & 0.60 & 0.20 & 0.60 & 0.60 & 0.57 & 0.56 & 0.66 & 0.61 \\
+    4 & 0.40 & 0.60 & 0.60 & 0.60 & 0.44 & 0.55 & 0.61 & 0.64 \\
+    5 & 1.00 & 0.60 & 0.70 & 0.40 & 0.76 & 0.31 & 0.79 & 0.50 \\
+    \midrule
+    Mean & \textbf{0.80} & 0.64 & \textbf{0.68} & 0.64 & \textbf{0.72} & 0.61 & \textbf{0.77} & 0.71 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Other measures, mean over the five information needs.}
+  \label{tab:means}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Setup & R-Prec & MRR & 11-pt avg. & bpref \\
+    \midrule
+    A & \textbf{0.71} & 1.00 & \textbf{0.76} & \textbf{0.70} \\
+    B & 0.67 & 1.00 & 0.68 & 0.60 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pr_mean.pdf}
+  \caption{Interpolated precision-recall curves, mean over the five information needs.}
+  \label{fig:pr}
+\end{figure}
+
+Table~\ref{tab:results} and Figure~\ref{fig:pr} show that, contrary to what we expected, the
+baseline (setup A) outperforms the tuned setup (B) on average (MAP 0.72 vs.\ 0.61). Setup B is
+better only on need~4 (natural conditions), where the query-time synonyms and the Portuguese
+stemming retrieve six relevant battles that A misses, and its top results are as good as or better
+than A's on need~2 (Dutch invasions), where all of its top five are relevant. The other measures
+(Table~\ref{tab:means}) agree: A is ahead in R-Precision, 11-point average and bpref. Both setups
+have an MRR of 1.00, since their first result is relevant for every need, so the differences
+between them come entirely from the ranks below the first.
+
+The largest difference is need~5 (enslaved people in combat), where B's AP drops to 0.31. Setup B
+is far more selective than A: for the five queries it matches between 7 and 28 documents, while A
+matches 229 to 238. For need~5, B matched only 7 documents, so six relevant battles that A
+retrieved, such as the Battle of Porongos (ranked second by A), could not be retrieved at all.
+On need~3 (women in combat), both setups reach the same P@10, but B places four non-relevant
+documents in its top five, where women appear only as victims or bystanders.
+
+\subsection{Analysis of the Minimum Match}
+
+To check whether B's selectivity comes from its minimum-match rule
+(\texttt{mm = 2<-1 5<60\%}), we re-ran B changing only that parameter and evaluated the results
+against the same judgments. This is a post-hoc analysis, made after seeing the results. Documents
+outside the pool count as not relevant, so the AP values are lower bounds (at most one such document
+per top~10); bpref, which only uses judged documents, is not affected by this.
+With \texttt{mm=50\%}, MAP rises from 0.61 to 0.68 (need~5: 0.31 to 0.64; need~1: 0.71 to 0.79),
+and removing the rule (\texttt{mm=1}) gives 0.67. bpref shows the same: 0.60 to 0.69 with
+\texttt{mm=50\%}, against 0.70 for A. The minimum match therefore explains most of the gap between
+the setups, but not all of it: even without it, B stays slightly below A, and its precision at
+10 does not change (0.64). Relaxing it also has a cost: on need~4, where B was better than A,
+removing the rule lowers its AP from 0.55 to 0.50. A stricter matching rule favours precision only when the query words
+co-occur in the relevant documents, which is often not the case for open information needs, where
+the same idea is expressed with different words (e.g.\ \emph{escravos} vs.\ \emph{libertos}).
+\end{document}
