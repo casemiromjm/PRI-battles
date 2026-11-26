@@ -1,5 +1,15 @@
-# python
+# Python / uv
 __pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Environment & OS
+.env
+.DS_Store
+
+# M3 large caches (embeddings / local model weights)
+data/embeddings/
 
 # trec_eval (built locally, see README)
 # not needed anymore, but keeping for sanity
