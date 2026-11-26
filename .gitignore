@@ -2,5 +2,6 @@
 __pycache__/
 
 # trec_eval (built locally, see README)
+# not needed anymore, but keeping for sanity
 trec_eval/
 tutorials-main/

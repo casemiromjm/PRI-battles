@@ -15,12 +15,9 @@ Two steps:
 
   uv run scripts/evaluate.py        (run + metrics)
 
-  uv run scripts/evaluate.py trec [--trec-eval PATH]
+  uv run scripts/evaluate.py trec
       Exports the judgments and runs in TREC format (evaluation/trec/qrels.txt and
-      run_setup_a.txt / run_setup_b.txt) and, if the official trec_eval program is found
-      (--trec-eval, $TREC_EVAL or `trec_eval` on the PATH), runs it on them, saves its output
-      next to them and compares every metric with the ones computed here. Does not need Solr.
-      trec_eval: https://github.com/usnistgov/trec_eval (git clone, then make).
+      run_setup_a.txt / run_setup_b.txt) and prints the per-need and mean pytrec_eval measures (also saved to evaluation/trec/trec_eval_<setup>.txt). Does not need Solr.
 
 Judging: open evaluation/judgments.tsv (any spreadsheet or the editor), read each article
 (url column) and fill `relevance` following the narrative of the need
@@ -30,15 +27,15 @@ Judging: open evaluation/judgments.tsv (any spreadsheet or the editor), read eac
 says how many. nDCG@10 is computed with binary gains (1 for relevant, 0 otherwise).
 """
 
+# TODO: make this more modular?
+
 import argparse
 import csv
 import json
 import math
-import os
-import shutil
-import subprocess
 import textwrap
 from pathlib import Path
+import pytrec_eval
 
 ROOT = Path(__file__).resolve().parent.parent
 QUERIES = ROOT / "solr" / "queries.json"
@@ -52,6 +49,7 @@ TREC = EVAL / "trec"
 # to the metrics computed here
 TREC_MEASURES = {"P_5": "P@5", "P_10": "P@10", "map": "AP", "ndcg_cut_10": "nDCG@10",
                  "Rprec": "R-Prec", "recip_rank": "RR", "bpref": "bpref", "11pt_avg": "11pt"}
+PYTREC_MEASURES = set(TREC_MEASURES) | {"iprec_at_recall"}
 MAIN_METRICS = ["P@5", "P@10", "AP", "nDCG@10"]
 EXTRA_METRICS = ["R-Prec", "RR", "11pt", "bpref"]
 METRIC_NAMES = {"AP": "MAP", "RR": "MRR"}  # name of the mean over the needs
@@ -147,101 +145,47 @@ def grades_for(judgments, need):
             out[doc] = int(value)
     return out
 
+def evaluate_one(ranked, grades):
+    """
+    Evaluate one ranked list with pytrec_eval: returns ({metric: value}, 11-pt curve).
 
-def precision_at(ranked, grades, k):
-    return sum(1 for d in ranked[:k] if grades.get(d, 0) >= 1) / k
+    Uses rank-derived descending scores (len - i) so pytrec_eval preserves Solr's exact order even if two documents had tied scores. Returns (None, None) when no relevant doc is judged.
+    """
 
+    if not grades or not any(g >= 1 for g in grades.values()):
+        return None, None
 
-def average_precision(ranked, grades):
-    """AP over the ranked list; R = number of relevant documents judged in the pool."""
-    total_relevant = sum(1 for g in grades.values() if g >= 1)
-    if total_relevant == 0:
-        return None
-    hits, score = 0, 0.0
-    for i, d in enumerate(ranked, start=1):
-        if grades.get(d, 0) >= 1:
-            hits += 1
-            score += hits / i
-    return score / total_relevant
+    run = {}
 
+    for i, doc_id in enumerate(ranked):
+        run.setdefault(doc_id, float(len(ranked) - i))
 
-def ndcg_at(ranked, grades, k):
-    def dcg(gains):
-        return sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(gains))
-    ideal = dcg(sorted(grades.values(), reverse=True)[:k])
-    if ideal == 0:
-        return None
-    return dcg([grades.get(d, 0) for d in ranked[:k]]) / ideal
+    evaluator = pytrec_eval.RelevanceEvaluator(
+        {"q": grades},
+        PYTREC_MEASURES
+    )
+    res = evaluator.evaluate({"q": run}).get("q")
 
+    if not res:
+        return None, None
 
-def interpolated_pr(ranked, grades, levels):
-    """11-point interpolated precision, as trec_eval computes it (iprec_at_recall / 11pt_avg).
+    metric_values = {label: res[trec_key] for trec_key, label in TREC_MEASURES.items()}
+    curve = [res[f"iprec_at_recall_{lvl:.2f}"] for lvl in LEVELS]
 
-    Interpolated precision at a recall level = the highest precision at any rank where at least
-    that many relevant documents have been retrieved. Like trec_eval, each level is first turned
-    into a number of relevant documents by rounding (level * R, halves rounded up), e.g. with
-    R = 8, recall 0.9 means 7 relevant documents (7.2 rounded), not 0.9 exactly."""
-    total_relevant = sum(1 for g in grades.values() if g >= 1)
-    if total_relevant == 0:
-        return None
-    points, hits = [], 0  # (relevant retrieved so far, precision) at each relevant document
-    for i, d in enumerate(ranked, start=1):
-        if grades.get(d, 0) >= 1:
-            hits += 1
-            points.append((hits, hits / i))
-    cutoffs = [math.floor(level * total_relevant + 0.5) for level in levels]
-    return [max((p for h, p in points if h >= c), default=0.0) for c in cutoffs]
-
-
-def r_precision(ranked, grades):
-    """Precision at R, R = number of relevant documents judged for the need."""
-    total_relevant = sum(1 for g in grades.values() if g >= 1)
-    return precision_at(ranked, grades, total_relevant) if total_relevant else None
-
-
-def reciprocal_rank(ranked, grades):
-    """1 / rank of the first relevant document (0 if none is retrieved)."""
-    if not any(g >= 1 for g in grades.values()):
-        return None
-    return next((1 / i for i, d in enumerate(ranked, start=1) if grades.get(d, 0) >= 1), 0.0)
-
-
-def bpref(ranked, grades):
-    """Binary preference (trec_eval's definition). Uses only judged documents: an unjudged document
-    in the ranking neither helps nor hurts, so it is fairer than AP when judgments are incomplete."""
-    total_relevant = sum(1 for g in grades.values() if g >= 1)
-    total_nonrelevant = sum(1 for g in grades.values() if g == 0)
-    if total_relevant == 0:
-        return None
-    nonrel_above, score = 0, 0.0
-    for d in ranked:
-        if d not in grades:
-            continue
-        if grades[d] >= 1:
-            score += 1 - min(nonrel_above, total_relevant) / min(total_relevant, total_nonrelevant) if nonrel_above else 1
-        else:
-            nonrel_above += 1
-    return score / total_relevant
-
+    return metric_values, curve
 
 def measures(ranked, grades):
-    """Every metric for one ranked list: {metric: value} (None when the need has no judgments)."""
-    curve = interpolated_pr(ranked, grades, LEVELS)
-    return {"P@5": precision_at(ranked, grades, 5) if grades else None,
-            "P@10": precision_at(ranked, grades, 10) if grades else None,
-            "AP": average_precision(ranked, grades), "nDCG@10": ndcg_at(ranked, grades, 10),
-            "R-Prec": r_precision(ranked, grades), "RR": reciprocal_rank(ranked, grades),
-            "11pt": sum(curve) / len(curve) if curve else None, "bpref": bpref(ranked, grades)}
+    """Every metric for one ranked list: {metric: value} (None when the need has no relevant docs)."""
+    m, _ = evaluate_one(ranked, grades)
 
+    return m if m is not None else {k: None for k in MAIN_METRICS + EXTRA_METRICS}
 
 def fmt(x):
     return "n/a" if x is None else f"{x:.2f}"
 
-
 def mean(values):
     values = [v for v in values if v is not None]
     return sum(values) / len(values) if values else None
-
 
 def compute_metrics():
     queries = load_queries()
@@ -268,8 +212,9 @@ def compute_metrics():
                 curves[label][need] = None
                 continue
             ranked = [d["id"] for d in runs[label][need]["results"]]
-            row[label] = measures(ranked, grades) | {"unjudged@10": sum(1 for d in ranked[:10] if d not in grades)}
-            curves[label][need] = interpolated_pr(ranked, grades, levels)
+            m, curve = evaluate_one(ranked, grades)
+            row[label] = (m if m is not None else {k: None for k in metrics}) | {"unjudged@10": sum(1 for d in ranked[:10] if d not in grades)}
+            curves[label][need] = curve
         per_need.append(row)
 
     means = {label: {m: mean([r[label][m] for r in per_need]) for m in metrics} for label in SETUPS}
@@ -285,7 +230,6 @@ def compute_metrics():
         print(f"  Setup {label}: MAP {fmt(means[label]['AP'])}, mean P@10 {fmt(means[label]['P@10'])}, "
               f"mean nDCG@10 {fmt(means[label]['nDCG@10'])}")
     print(f"Wrote {RESULTS} and {FIGURES}/")
-
 
 def write_results(per_need, means, metrics):
     lines = ["# Evaluation results (M2)", "",
@@ -313,7 +257,6 @@ def write_results(per_need, means, metrics):
               "mean over the judged needs) and `evaluation/figures/pr_per_need.pdf`.", ""]
     RESULTS.write_text("\n".join(lines), encoding="utf-8")
 
-
 def style_axes(ax):
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1.05)
@@ -323,7 +266,6 @@ def style_axes(ax):
     for side in ("left", "bottom"):
         ax.spines[side].set_color("#8a8984")
     ax.tick_params(colors="#55544f", labelsize=8)
-
 
 def plot_curves(curves, levels, queries):
     import matplotlib
@@ -379,7 +321,6 @@ def plot_curves(curves, levels, queries):
     fig.savefig(FIGURES / "pr_per_need.pdf")
     plt.close(fig)
 
-
 # -------------------------------------------------------------------- trec_eval
 
 def load_runs():
@@ -390,7 +331,6 @@ def load_runs():
             raise SystemExit(f"{path.relative_to(ROOT)} not found: run `uv run scripts/evaluate.py run` first")
         runs[label] = json.loads(path.read_text(encoding="utf-8"))
     return runs
-
 
 def export_trec(queries, runs, judgments):
     """Write qrels.txt and one run file per setup, in the formats trec_eval reads."""
@@ -411,89 +351,71 @@ def export_trec(queries, runs, judgments):
     print(f"Wrote {TREC.relative_to(ROOT)}/qrels.txt ({len(qrels)} judgments) and "
           f"{', '.join(f'run_{s}.txt' for s in SETUPS.values())}")
 
+def run_pytrec_eval(setup):
+    """Evaluate one exported TREC run with pytrec_eval; returns {need or 'all': {metric: value}}."""
+    with open(TREC / "qrels.txt", encoding="utf-8") as f:
+        qrels = pytrec_eval.parse_qrel(f)
+    with open(TREC / f"run_{setup}.txt", encoding="utf-8") as f:
+        run = pytrec_eval.parse_run(f)
 
-def find_trec_eval(path):
-    for candidate in (path, os.environ.get("TREC_EVAL"), shutil.which("trec_eval")):
-        if candidate and Path(candidate).is_file():
-            return str(Path(candidate).resolve())
-    return None
+    evaluator = pytrec_eval.RelevanceEvaluator(qrels, PYTREC_MEASURES)
+    raw = evaluator.evaluate(run)
 
+    values = {
+        need: {label: scores[trec_key] for trec_key, label in TREC_MEASURES.items()} for need, scores in raw.items()
+    }
 
-def run_trec_eval(binary, setup):
-    """Run trec_eval on one setup; returns {need or 'all': {measure: value}}."""
-    # all_trec: every standard measure (as in the course tutorial); the full output is saved and the
-    # measures in TREC_MEASURES are compared with ours
-    cmd = [binary, "-q", "-m", "all_trec", str(TREC / "qrels.txt"), str(TREC / f"run_{setup}.txt")]
-    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
-    (TREC / f"trec_eval_{setup}.txt").write_text(out, encoding="utf-8")
-    values = {}
-    for line in out.splitlines():
-        measure, need, value = line.split()
-        if measure in TREC_MEASURES:
-            values.setdefault(need, {})[TREC_MEASURES[measure]] = float(value)
+    if raw:
+        values["all"] = {
+            label: pytrec_eval.compute_aggregated_measure(
+                trec_key, [scores[trec_key] for scores in raw.values()]
+            ) for trec_key, label in TREC_MEASURES.items()
+        }
+
+    lines = [
+        f"{measure}\t{need}\t{raw[need][measure]:.4f}"
+        for need in sorted(raw, key=int)
+        for measure in sorted(raw[need])
+    ]
+
+    if raw:
+        for measure in sorted(next(iter(raw.values()))):
+            agg = pytrec_eval.compute_aggregated_measure(
+                measure, [scores[measure] for scores in raw.values()]
+            )
+            lines.append(f"{measure}\tall\t{agg:.4f}")
+    (TREC / f"trec_eval_{setup}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     return values
 
-
-def ours(queries, runs, judgments):
-    """The same metrics computed by this script: {setup label: {need: {metric: value}}}."""
-    out = {label: {} for label in SETUPS}
-    for q in queries:
-        need = str(q["id"])
-        grades = grades_for(judgments, need)
-        if not grades or sum(grades.values()) == 0:
-            continue  # trec_eval only evaluates needs with relevant documents in the qrels
-        for label in SETUPS:
-            if need not in runs[label]:
-                continue
-            out[label][need] = measures([d["id"] for d in runs[label][need]["results"]], grades)
-    return out
-
-
-def trec_step(trec_eval_path):
+def trec_step():
     queries, runs, judgments = load_queries(), load_runs(), read_judgments()
     export_trec(queries, runs, judgments)
-    binary = find_trec_eval(trec_eval_path)
-    if not binary:
-        print("trec_eval not found (use --trec-eval PATH or set $TREC_EVAL). The files above can be "
-              "evaluated with:\n  trec_eval -q -m all_trec evaluation/trec/qrels.txt "
-              "evaluation/trec/run_setup_a.txt")
-        return
 
-    mine = ours(queries, runs, judgments)
-    worst = 0.0
-    print(f"\ntrec_eval ({binary}) vs evaluate.py, per need:")
-    print(f"  {'setup':5} {'need':>4} " + " ".join(f"{m:>16}" for m in TREC_MEASURES.values()))
+    print("\npytrec_eval results per need:")
+    print(f"  {'setup':5} {'need':>4} " + " ".join(f"{m:>8}" for m in TREC_MEASURES.values()))
+
     for label, setup in SETUPS.items():
-        theirs = run_trec_eval(binary, setup)
-        for need in sorted((n for n in theirs if n != "all"), key=int):
-            cells = []
-            for m in TREC_MEASURES.values():
-                t, o = theirs[need][m], mine[label].get(need, {}).get(m)
-                diff = abs(t - o) if o is not None else float("inf")
-                worst = max(worst, diff)
-                cells.append(f"{t:.4f} / {o:.4f}" if o is not None else f"{t:.4f} / n/a")
-            print(f"  {label:5} {need:>4} " + " ".join(f"{c:>16}" for c in cells))
-        if "all" in theirs:
-            print(f"  {label:5} {'all':>4} " + " ".join(f"{theirs['all'][m]:>16.4f}" for m in TREC_MEASURES.values())
-                  + "   (trec_eval mean)")
-    print(f"\nLargest difference: {worst:.6f} -> " + ("same results." if worst < 1e-4 else "CHECK: results differ."))
-    print(f"trec_eval output saved in {TREC.relative_to(ROOT)}/trec_eval_<setup>.txt")
+        scores = run_pytrec_eval(setup)
+        for need in sorted((n for n in scores if n != "all"), key=int):
+            print(f"  {label:5} {need:>4} " + " ".join(f"{scores[need][m]:>8.4f}" for m in TREC_MEASURES.values()))
+        if "all" in scores:
+            print(f"  {label:5} {'all':>4} " + " ".join(f"{scores['all'][m]:>8.4f}" for m in TREC_MEASURES.values()) + "   (mean)")
 
+    print(f"\nSaved pytrec_eval output in {TREC.relative_to(ROOT)}/trec_eval_<setup>.txt")
 
 # -------------------------------------------------------------------------- main
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", nargs="?", choices=["run", "metrics", "trec"], help="default: run + metrics")
-    parser.add_argument("--trec-eval", help="path to the trec_eval program (for the trec step)")
     args = parser.parse_args()
     if args.step in (None, "run"):
         run_queries()
     if args.step in (None, "metrics"):
         compute_metrics()
     if args.step == "trec":
-        trec_step(args.trec_eval)
-
+        trec_step()
 
 if __name__ == "__main__":
     main()

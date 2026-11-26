@@ -81,20 +81,15 @@ uv run scripts/evaluate.py run       # (Solr running) top 20 of both setups -> e
 uv run scripts/evaluate.py metrics   # judgments -> evaluation/results.md + evaluation/figures/*.pdf
 ```
 
-To check the metrics with the official [trec_eval](https://github.com/usnistgov/trec_eval)
-(build it once with `git clone https://github.com/usnistgov/trec_eval.git && cd trec_eval && make`):
+Metrics (P@5, P@10, MAP, nDCG@10, R-Precision, MRR, 11-point average, and bpref) are computed directly with [pytrec-eval-terrier](https://pypi.org/project/pytrec-eval-terrier/) (embedded `trec_eval` C bindings installed automatically by `uv`).
+
+To also export standard TREC-format files (`evaluation/trec/qrels.txt`, `run_setup_a.txt`, `run_setup_b.txt`) and save the per-need and mean `pytrec_eval` output (`trec_eval_<setup>.txt`):
 
 ```sh
-uv run scripts/evaluate.py trec --trec-eval trec_eval/trec_eval
+uv run scripts/evaluate.py trec
 ```
 
-This writes `evaluation/trec/qrels.txt` and `run_setup_a.txt` / `run_setup_b.txt` (TREC format), runs
-trec_eval on them with `-m all_trec`, as in the course tutorial (full output saved next to them), and compares
-P@5, P@10, MAP, nDCG@10, R-Precision, MRR, 11-point average and bpref with `evaluate.py`'s own.
-
-To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant),
-following each need's narrative. Re-running `run` keeps the judgments already
-made; `metrics` shows how many are still missing.
+To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant), following each need's narrative. Re-running `run` keeps the judgments already made; `metrics` shows how many are still missing.
 
 For stopping the container:
 

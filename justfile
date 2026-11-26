@@ -17,11 +17,5 @@ index:
     @uv run scripts/index_solr.py
 
 [group: 'eval']
-trec_eval:
-    @mkdir -p trec_eval
-    @curl -sL https://github.com/usnistgov/trec_eval/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C trec_eval
-    @make -C trec_eval
-
-[group: 'eval']
 evaluate:
     @uv run scripts/evaluate.py
