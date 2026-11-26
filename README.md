@@ -8,6 +8,11 @@ Project developed in PRI course 2026/27 @ FEUP
 
 To simplify venv management, use uv to run the project
 
+If your machine has a NVDIA GPU, you can use GPU embbeddings. Otherwise, you can use the CPU version.
+
+```sh
+uv sync --extra [cpu|gpu]
+```
 
 ```sh
 uv run main.py
