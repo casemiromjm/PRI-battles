@@ -26,7 +26,7 @@ FIGURES_DIR = EVAL_DIR / "figures"
 TREC_DIR = EVAL_DIR / "trec"
 
 # Solr connection (can use .env in the future)
-SOLR_URL = os.environ.get("SOLR_URL", "https://localhost:8983/solr").rstrip("/")
+SOLR_URL = os.environ.get("SOLR_URL", "http://localhost:8983/solr").rstrip("/")
 SOLR_CORE = os.environ.get("SOLR_CORE", "battles")
 SOLR_CORE_URL = f"{SOLR_URL}/{SOLR_CORE}"
 SOLR_SELECT_URL = f"{SOLR_CORE_URL}/select"
