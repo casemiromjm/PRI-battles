@@ -1,0 +1,34 @@
+"""All paths and configs for the project"""
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Data
+DATA_DIR = ROOT / "data"
+SOLR_DOCS_PATH = DATA_DIR / "solr" / "battles.json"
+EMBEDDINGS_DIR = DATA_DIR / "embeddings"
+
+# Solr configs
+SOLR_DIR = ROOT / "solr"
+SCHEMA_PATH = SOLR_DIR / "schema.json"
+SYNONYMS_PATH = SOLR_DIR / "synonyms_pt.txt"
+SETUPS_PATH = SOLR_DIR / "setups.json"
+QUERIES_PATH = SOLR_DIR / "queries.json"
+
+# Evaluation
+EVAL_DIR = ROOT / "evaluation"
+RUNS_DIR = EVAL_DIR / "runs"
+JUDGMENTS_PATH = EVAL_DIR / "judgements.tsv"
+RESULTS_PATH = EVAL_DIR / "results.md"
+FIGURES_DIR = EVAL_DIR / "figures"
+TREC_DIR = EVAL_DIR / "trec"
+
+# Solr connection (can use .env in the future)
+SOLR_URL = os.environ.get("SOLR_URL", "https://localhost:8983/solr").rstrip("/")
+SOLR_CORE = os.environ.get("SOLR_CORE", "battles")
+SOLR_CORE_URL = f"{SOLR_URL}/{SOLR_CORE}"
+SOLR_SELECT_URL = f"{SOLR_CORE_URL}/select"
+
+DEFAULT_DEPTH = 20
