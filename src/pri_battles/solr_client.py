@@ -1,4 +1,5 @@
 """Thin HTTP client for Solr"""
+import json
 
 from typing import Any
 import requests
@@ -43,8 +44,15 @@ class SolrClient:
         r.raise_for_status()
         return r.json()["response"]
 
-    def post():
-        pass
+    def post(self, path: str, payload: Any, timeout: int = 60) -> dict[str, Any]:
+        """POST JSON to a core endpoint (schema, config, update, ...)."""
+        url = f"{self.core_url}/{path.lstrip('/')}"
+        r = requests.post(url, json=payload, timeout=timeout)
+
+        if not r.ok:
+            raise SystemExit(f"POST {url} failed ({r.status_code}):\n{r.text}")
+
+        return r.json()
 
     def reload(self) -> None:
         r = requests.get(
