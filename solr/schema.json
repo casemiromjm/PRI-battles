@@ -89,6 +89,12 @@
           }
         ]
       }
+    },
+    {
+      "name": "knn_vector_768",
+      "class": "solr.DenseVectorField",
+      "vectorDimension": 768,
+      "similiratyFunction": "cosine"
     }
   ],
   "add-field": [
@@ -212,6 +218,12 @@
       "type": "string",
       "stored": true,
       "multiValued": true
+    },
+    {
+      "name": "vector",
+      "type": "knn_vector_768",
+      "indexed": true,
+      "stored": false
     }
   ],
   "add-copy-field": [
