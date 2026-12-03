@@ -1,12 +1,14 @@
-"""Retriever registry: maps strin name -> Retriever instances."""
+"""Retriever registry: maps string names -> Retriever instances."""
 
 from collections.abc import Callable
 
 from pri_battles.retrieval.base import Retriever
 from pri_battles.retrieval.lexical import load_paramset_names, SolrParamSetRetriever
 
+# Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
-
+    # "semantic": lambda: SemanticRetriever(),
+    # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 
 def list_retrievers() -> list[str]:

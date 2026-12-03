@@ -31,7 +31,7 @@ def grades_for(judgements: dict[tuple[str, str], dict[str, str]], need: str):
     return out
 
 def _parse_pooled(row: dict[str, str]) -> dict[str, int]:
-    """Read pooled_by ('setup_a:1,setup_b:2) or legacy rank_A/rank_B columns."""
+    """Read pooled_by ('setup_a:1,setup_b:2') or legacy rank_A/rank_B columns."""
     ranks: dict[str, int] = {}
     raw = row.get("pooled_by", "").strip()
 

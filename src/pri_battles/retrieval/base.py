@@ -5,7 +5,7 @@ from typing import Any
 from abc import ABC, abstractmethod
 
 @dataclass(frozen=True)
-class SearchResult():
+class SearchResult:
     rank: int
     doc_id: str
     name: str
@@ -23,7 +23,7 @@ class SearchResult():
         }
 
 @dataclass(frozen=True)
-class QueryResponse():
+class QueryResponse:
     results: list[SearchResult]
     num_found: int
 
@@ -31,5 +31,5 @@ class Retriever(ABC):
     name: str
 
     @abstractmethod
-    def search(self, query: str, top_k: int = 20, filters: list[str] | None = None,) -> QueryResponse:
+    def search(self, query: str, top_k: int = 20, filters: list[str] | None = None) -> QueryResponse:
         ...

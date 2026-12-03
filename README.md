@@ -2,6 +2,24 @@
 
 Project developed in the PRI course (2026/27 @ FEUP) - an information retrieval search engine over historical battles of Portugal and Brazil.
 
+## Project structure
+
+```text
+src/pri_battles/
+├── config.py          # Central paths & Solr settings (env-overridable)
+├── solr_client.py     # Shared Solr HTTP client (GET/POST /select, schema, update)
+├── indexing/          # Solr doc preparation, indexing, and M3 embedding cache helpers
+├── retrieval/         # Retriever ABC, Solr ParamSet retrievers, and M3 plugin registry
+└── evaluation/        # pytrec_eval metrics, run-agnostic pooling, N-run runner & PR plots
+
+scripts/               # Thin CLI entrypoints (prepare_solr, index_solr, evaluate, mm_check) + M1 scrapers
+solr/                  # Declarative Solr schema, synonyms, ParamSets, and queries
+data/                  # M1 JSONL collection, Solr docs, and gitignored M3 embeddings cache
+evaluation/            # Judgements, saved runs, TREC exports, reports, and PR curves
+tests/                 # Fast offline unit tests
+docs/                  # Milestone deliverables (m1, m2, m3) and notes
+```
+
 ## Setup
 
 Use [`uv`](https://docs.astral.sh/uv/) to manage the Python virtual environment. Choose the PyTorch extra that matches your hardware (NVIDIA GPU vs. CPU-only):
@@ -116,3 +134,13 @@ uv run --no-sync scripts/evaluate.py trec --runs setup_a setup_b
 ```
 
 To judge newly pooled documents, fill the `relevance` column of [evaluation/judgements.tsv](evaluation/judgements.tsv) (`1` relevant, `0` not relevant) following each need's narrative. Re-running `run` preserves all existing judgments and appends only newly discovered documents; `metrics` reports how many documents in each top-10 are still unjudged.
+
+### 5. Testing
+
+Run the offline unit test suite (verifies metrics, M2 reproducibility, document prep, and the retriever registry):
+
+```sh
+just test
+# or
+uv run --no-sync python -m unittest discover -s tests -v
+```

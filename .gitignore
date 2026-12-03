@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 .venv/
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
 
 # Environment & OS
 .env
@@ -11,7 +13,6 @@ __pycache__/
 # M3 large caches (embeddings / local model weights)
 data/embeddings/
 
-# trec_eval (built locally, see README)
-# not needed anymore, but keeping for sanity
+# Local / legacy reference folders
 trec_eval/
 tutorials-main/
