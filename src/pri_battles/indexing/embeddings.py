@@ -32,8 +32,17 @@ def _embedding_cache_path(
     return embeddings_dir / f"{slug}_mw{max_words}_ow{overlap_word}.jsonl"
 
 def _battle_header(doc: dict[str, Any]) -> str:
-    #TODO
-    return ""
+    parts = [doc["name"]]
+    loc = ", ".join(
+        filter(None, [doc.get("location_name"), doc.get("location_region"), doc.get("location_country")])
+    )
+
+    if loc:
+        parts.append(f"Location: {loc}")
+    if doc.get("commanders"):
+        parts.append(f"Commanders: {', '.join(doc['commanders'][:6])}")
+
+    return ". ".join(parts) + "."
 
 def _split_text(
     text: str,
