@@ -19,7 +19,3 @@ embed:
 [group: 'eval']
 evaluate:
     @uv run --no-sync scripts/evaluate.py
-
-[group: 'dev']
-test:
-    @uv run --no-sync python -m unittest discover -s tests -v
