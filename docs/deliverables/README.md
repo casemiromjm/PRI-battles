@@ -1,12 +1,17 @@
-# notes about doing the deliverables
+# Deliverables Notes
 
-As overleaf is tricky and we must use latex (bleh), It think we could use [Murfy](https://murfy.ai/en)
+Deliverables are organized per milestone (`m1/`, `m2/`, and upcoming `m3/`).
 
-## How to compile slides?
+## Reports (LaTeX)
 
-In any of the milestones folder you can use typst CLI tool to the compile the slide:
+Reports are written in LaTeX (ACM `sigconf` template). Online compilation works cleanly on [Murfy](https://murfy.ai/en) or Overleaf.
+
+## Slides (Typst)
+
+In any milestone folder, compile slides locally with the [Typst](https://typst.app/) CLI:
+
 ```sh
 typst compile slides.typ
 ```
 
-If you don't want to locally install typst you can copy the typst source and paste it to an online typst compiler, like [this](https://typst.pages.dev/)
+Or compile online without installing Typst locally using [typst.pages.dev](https://typst.pages.dev/) or [typst.app](https://typst.app/).

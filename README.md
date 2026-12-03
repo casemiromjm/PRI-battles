@@ -1,104 +1,146 @@
-# Search Engine over battles
+# Search Engine over Battles
 
-Project developed in PRI course 2026/27 @ FEUP
+Project developed in the PRI course (2026/27 @ FEUP) - an information retrieval search engine over historical battles of Portugal and Brazil.
+
+## Project structure
+
+```text
+src/pri_battles/
+├── config.py          # Central paths & Solr settings (env-overridable)
+├── solr_client.py     # Shared Solr HTTP client (GET/POST /select, schema, update)
+├── indexing/          # Solr doc preparation, indexing, and M3 embedding cache helpers
+├── retrieval/         # Retriever ABC, Solr ParamSet retrievers, and M3 plugin registry
+└── evaluation/        # pytrec_eval metrics, run-agnostic pooling, N-run runner & PR plots
+
+scripts/               # Thin CLI entrypoints (prepare_solr, index_solr, evaluate, mm_check) + M1 scrapers
+solr/                  # Declarative Solr schema, synonyms, ParamSets, and queries
+data/                  # M1 JSONL collection, Solr docs, and gitignored M3 embeddings cache
+evaluation/            # Judgements, saved runs, TREC exports, reports, and PR curves
+tests/                 # Fast offline unit tests
+docs/                  # Milestone deliverables (m1, m2, m3) and notes
+```
+
+## Setup
+
+Use [`uv`](https://docs.astral.sh/uv/) to manage the Python virtual environment. Choose the PyTorch extra that matches your hardware (NVIDIA GPU vs. CPU-only):
+
+```sh
+# CPU-only
+uv sync --extra cpu
+
+# NVIDIA GPU (CUDA 12.8)
+uv sync --extra gpu
+```
+
+> **Important:** Because `cpu` and `gpu` are optional extras, running plain `uv run ...` afterwards will re-sync without the extra and replace your PyTorch wheel. Pass `--no-sync` (e.g., `uv run --no-sync ...`) or export `UV_NO_SYNC=1` in your shell after syncing once.
 
 ## How to run
 
-### Data gathering
+### 1. Data gathering (M1, optional)
 
-To simplify venv management, use uv to run the project
-
+The processed M1 collection (`data/battles.jsonl`, `data/locations.jsonl`, `data/commanders.jsonl`) is already committed. Only run this if you want to re-scrape Wikipedia/Wikidata from scratch:
 
 ```sh
-uv run main.py
+uv run --no-sync main.py
 ```
 
-### Solr
+### 2. Solr & indexing
 
-If running for the first time:
+Start Solr (first time):
 
 ```sh
 docker compose up -d
 ```
 
-When running after this:
+Start an existing container afterwards:
 
 ```sh
-# if just is available 
+# Docker Desktop (macOS/Windows/Linux Desktop)
 just solr
 
-# otherwise
+# Plain Docker Engine
 docker compose start
 ```
 
-To build the Solr documents, apply the schema ([solr/schema.json](solr/schema.json)) and index
-(safe to re-run, the core is emptied first):
+Build the Solr documents, apply the schema ([solr/schema.json](solr/schema.json)), load synonyms/ParamSets, and index into the `battles` core (safe to re-run — the core is emptied first):
 
 ```sh
-# start Solr + schema + indexing, all in one
+# Start Solr + schema + indexing in one command
 ./startup.sh
 
-# or, with Solr already running
+# Or, with Solr already running
 just index
 
-# otherwise
-uv run scripts/prepare_solr.py   # data/*.jsonl -> data/solr/battles.json
-uv run scripts/index_solr.py     # schema, synonyms, setups + indexing into the `battles` core
+# Or manually
+uv run --no-sync scripts/prepare_solr.py   # data/*.jsonl -> data/solr/battles.json
+uv run --no-sync scripts/index_solr.py     # schema, synonyms, setups + indexing
 ```
 
-The Solr admin UI is at http://localhost:8983/solr/#/battles. There is one core, `battles`: the battle is
-the retrieval unit, and each battle document includes its location and commanders.
-If you had older cores (`pri`, `locations`, `commanders`), recreate the container once: `docker compose up -d --force-recreate`
+The Solr admin UI is at [http://localhost:8983/solr/#/battles](http://localhost:8983/solr/#/battles). There is one core, `battles`: each battle document includes its denormalized location and commander fields.
 
-### Retrieval setups (M2)
+If you have older cores (`pri`, `locations`, `commanders`), recreate the container once: `docker compose up -d --force-recreate`.
 
-Two setups are compared, both defined in [solr/setups.json](solr/setups.json) and stored in the
-`battles` core as ParamSets, so a query only needs `useParams`:
+To stop or remove the container:
 
-- `setup_a` (baseline): lowercase-only analysis, `name` + `text`, no boosts;
-- `setup_b` (tuned): Portuguese analysis (stopwords, stemming, accent folding), query-time synonyms
-  ([solr/synonyms_pt.txt](solr/synonyms_pt.txt)), location/commander fields, boosts, phrase boost, minimum match.
+```sh
+docker compose stop   # stop container, keep data
+docker compose down   # stop and delete container
+```
+
+### 3. Retrieval setups & adding M3 approaches
+
+Lexical setups are defined in [solr/setups.json](solr/setups.json) and stored in the `battles` core as ParamSets (`useParams`):
+
+- `setup_a` (baseline): lowercase-only analysis (`text_basic`), `name` + `text`, no boosts;
+- `setup_b` (tuned): Portuguese analysis (`text_pt_folded`: stopwords, protected light stemming, accent folding, query-time synonyms from [solr/synonyms_pt.txt](solr/synonyms_pt.txt)), location/commander fields, field boosts, phrase & bigram boosts (`pf`, `pf2`), and `mm=1`.
 
 ```sh
 curl "http://localhost:8983/solr/battles/select?q=Wellington&useParams=setup_b"
 ```
 
-In the admin UI, put `useParams=setup_b` in *Raw Query Parameters*. After editing the setups or the
-synonyms, re-run `uv run scripts/index_solr.py`.
+In the admin UI, put `useParams=setup_b` in *Raw Query Parameters*. After editing `solr/setups.json` or `solr/synonyms_pt.txt`, re-run `uv run --no-sync scripts/index_solr.py`.
 
-### Evaluation (M2)
+#### Adding a new M3 retriever
+
+All retrieval approaches share the `Retriever` interface in [src/pri_battles/retrieval/base.py](src/pri_battles/retrieval/base.py):
+
+1. Create your module in `src/pri_battles/retrieval/` (e.g., `semantic.py`, `hybrid.py`, `rerank.py`, `rewrite.py`) implementing `Retriever` (`name: str` and `search(query, top_k=20, filters=None) -> QueryResponse`).
+2. Register a lazy factory in `CUSTOM_RETRIEVERS` inside [src/pri_battles/retrieval/registry.py](src/pri_battles/retrieval/registry.py) (so heavy ML models only load when requested).
+3. Run and evaluate it immediately with `scripts/evaluate.py --runs ...` (no edits to evaluation code needed).
+
+### 4. Evaluation
 
 Information needs: [docs/deliverables/m2/information_needs.md](docs/deliverables/m2/information_needs.md).
 Queries: [solr/queries.json](solr/queries.json).
 
 ```sh
-uv run scripts/evaluate.py run       # (Solr running) top 20 of both setups -> evaluation/runs/, pool -> evaluation/judgments.tsv
-uv run scripts/evaluate.py metrics   # judgments -> evaluation/results.md + evaluation/figures/*.pdf
+# Run all registered retrievers (or pass --runs to pick specific ones)
+# Saves top-k to evaluation/runs/<name>.json and updates the pool in evaluation/judgements.tsv
+uv run --no-sync scripts/evaluate.py run
+uv run --no-sync scripts/evaluate.py run --runs setup_a setup_b
+
+# Compute metrics & PR curves from saved runs (does not need Solr)
+uv run --no-sync scripts/evaluate.py metrics
+uv run --no-sync scripts/evaluate.py metrics --runs setup_a setup_b --out evaluation/results_m3.md --figures evaluation/figures_m3
 ```
 
-To check the metrics with the official [trec_eval](https://github.com/usnistgov/trec_eval)
-(build it once with `git clone https://github.com/usnistgov/trec_eval.git && cd trec_eval && make`):
+Metrics (`P@5`, `P@10`, `AP`/`MAP`, `nDCG@10`, `R-Prec`, `RR`/`MRR`, `11pt`, and `bpref`) are computed directly with [pytrec-eval-terrier](https://pypi.org/project/pytrec-eval-terrier/) (embedded `trec_eval` C bindings installed automatically by `uv`).
+
+To export standard TREC-format files (`evaluation/trec/qrels.txt` and `run_<name>.txt`) and save per-need and mean `pytrec_eval` tables (`trec_eval_<name>.txt`):
 
 ```sh
-uv run scripts/evaluate.py trec --trec-eval trec_eval/trec_eval
+uv run --no-sync scripts/evaluate.py trec
+uv run --no-sync scripts/evaluate.py trec --runs setup_a setup_b
 ```
 
-This writes `evaluation/trec/qrels.txt` and `run_setup_a.txt` / `run_setup_b.txt` (TREC format), runs
-trec_eval on them with `-m all_trec`, as in the course tutorial (full output saved next to them), and compares
-P@5, P@10, MAP, nDCG@10, R-Precision, MRR, 11-point average and bpref with `evaluate.py`'s own.
+To judge newly pooled documents, fill the `relevance` column of [evaluation/judgements.tsv](evaluation/judgements.tsv) (`1` relevant, `0` not relevant) following each need's narrative. Re-running `run` preserves all existing judgments and appends only newly discovered documents; `metrics` reports how many documents in each top-10 are still unjudged.
 
-To judge, fill the `relevance` column of `evaluation/judgments.tsv` (1 relevant, 0 not relevant),
-following each need's narrative. Re-running `run` keeps the judgments already
-made; `metrics` shows how many are still missing.
+### 5. Testing
 
-For stopping the container:
+Run the offline unit test suite (verifies metrics, M2 reproducibility, document prep, and the retriever registry):
 
 ```sh
-docker compose stop
-```
-
-For stopping and deleting the container:
-
-```sh
-docker compose down
+just test
+# or
+uv run --no-sync python -m unittest discover -s tests -v
 ```

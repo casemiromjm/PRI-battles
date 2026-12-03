@@ -1,3 +1,8 @@
+"""Run the M1 data collection and EDA pipeline end-to-end.
+
+Usage: uv run --no-sync main.py [--force]
+"""
+
 import subprocess
 import sys
 from pathlib import Path
@@ -17,9 +22,9 @@ def run(script, out=None, skip_if_exists=None):
     if out:
         (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
         with open(ROOT / out, "w") as f:
-            subprocess.run(["uv", "run", str(script_path)], stdout=f, check=True, cwd=ROOT)
+            subprocess.run(["uv", "run", "--no-sync", str(script_path)], stdout=f, check=True, cwd=ROOT)
     else:
-        subprocess.run(["uv", "run", str(script_path)], check=True, cwd=ROOT)
+        subprocess.run(["uv", "run", "--no-sync", str(script_path)], check=True, cwd=ROOT)
 
 
 def main():

@@ -2,10 +2,6 @@ _default:
     @just -l
 
 [group: 'dev']
-requirements:
-    @uv pip freeze > requirements.txt
-
-[group: 'dev']
 solr:
     @docker desktop start
     @wait
@@ -13,15 +9,13 @@ solr:
 
 [group: 'solr']
 index:
-    @uv run scripts/prepare_solr.py
-    @uv run scripts/index_solr.py
-
-[group: 'eval']
-trec_eval:
-    @mkdir -p trec_eval
-    @curl -sL https://github.com/usnistgov/trec_eval/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C trec_eval
-    @make -C trec_eval
+    @uv run --no-sync scripts/prepare_solr.py
+    @uv run --no-sync scripts/index_solr.py
 
 [group: 'eval']
 evaluate:
-    @uv run scripts/evaluate.py
+    @uv run --no-sync scripts/evaluate.py
+
+[group: 'dev']
+test:
+    @uv run --no-sync python -m unittest discover -s tests -v
