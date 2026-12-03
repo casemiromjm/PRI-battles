@@ -49,8 +49,43 @@ def _split_text(
     max_words: int = DEFAULT_MAX_WORDS,
     overlap_words: int = DEFAULT_OVERLAP_WORDS,
 ) -> list[str]:
-    #TODO
-    return []
+    if overlap_words >= max_words:
+        raise ValueError("overlap_words must be smaller than max_words")
+
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
+    if not paragraphs:
+        return []
+
+    chunks: list[str] = []
+    current_words: list[str] = []
+    stride: int = max_words - overlap_words
+
+    for para in paragraphs:
+        p_words = para.split()
+
+        if len(p_words) > max_words:
+            if current_words:
+                chunks.append(" ".join(current_words))
+                current_words = []
+
+            for start in range(0, len(p_words), stride):
+                window = p_words[start : start + max_words]
+                chunks.append(" ".join(window))
+
+                if start + max_words >= len(p_words):
+                    break
+            continue
+
+        if current_words and (len(current_words) + len(p_words)) > max_words:
+            chunks.append(" ".join(current_words))
+            current_words = current_words[-overlap_words:] if overlap_words else []
+
+        current_words.extend(p_words)
+
+    if current_words:
+        chunks.append(" ".join(current_words))
+
+    return chunks
 
 def chunk_battle(
     doc: dict[str, Any],
@@ -71,7 +106,6 @@ def chunk_battle(
         }
         for i, body in enumerate(body_chunks)
     ]
-
 
 def build_embeddings(
     model_name: str = DEFAULT_MODEL,
@@ -104,9 +138,7 @@ def build_embeddings(
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     print(f"Wrote {len(chunks)} chunk vectors (dim={vectors.shape[1]}) to {out_path.relative_to(ROOT)}")
-
     return out_path
-
 
 def main() -> None:
         parser = argparse.ArgumentParser(description="Chunk battles and compute cached dense embeddings.")
@@ -115,4 +147,5 @@ def main() -> None:
         parser.add_argument("--overlap", type=int, default=DEFAULT_OVERLAP_WORDS)
         parser.add_argument("--batch-size", type=int, default=32)
         args = parser.parse_args()
+
         build_embeddings(args.model, args.max_words, args.overlap, args.batch_size)

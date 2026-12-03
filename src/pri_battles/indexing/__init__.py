@@ -1,4 +1,4 @@
-from pri_battles.indexing.embeddings import embedding_cache_path
+from pri_battles.indexing.embeddings import _embedding_cache_path
 from pri_battles.indexing.index import run_indexing
 from pri_battles.indexing.prepare import battle_doc, build_solr_docs, parse_years, unique
 

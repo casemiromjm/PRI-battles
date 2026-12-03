@@ -3,7 +3,7 @@
 import unittest
 
 from pri_battles.evaluation.pool import _format_pooled, _parse_pooled
-from pri_battles.indexing.embeddings import embedding_cache_path
+from pri_battles.indexing.embeddings import _embedding_cache_path
 from pri_battles.retrieval import SearchResult, get_retriever, list_retrievers
 
 
@@ -35,7 +35,7 @@ class TestRetrievalAndPool(unittest.TestCase):
         self.assertEqual(_format_pooled(parsed), "semantic:3,setup_b:1")
 
     def test_embedding_cache_path(self) -> None:
-        p = embedding_cache_path("intfloat/multilingual-e5-base")
+        p = _embedding_cache_path("intfloat/multilingual-e5-base")
         self.assertEqual(p.name, "intfloat__multilingual-e5-base.json")
 
 
