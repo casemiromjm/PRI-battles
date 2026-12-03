@@ -4,7 +4,6 @@ Keeping embedding generation separate from Solr indexing lets you cache vectors 
 `data/embeddings/<model_slug>.json` (gitignored) so re-indexing or tweaking lexical
 ParamSets does not require re-encoding all 238 battles.
 """
-from sentence_transformers.util import normalize_embeddings
 
 import json
 import argparse
@@ -38,9 +37,9 @@ def _battle_header(doc: dict[str, Any]) -> str:
     )
 
     if loc:
-        parts.append(f"Location: {loc}")
+        parts.append(f"Local: {loc}")
     if doc.get("commanders"):
-        parts.append(f"Commanders: {', '.join(doc['commanders'][:6])}")
+        parts.append(f"Comandantes: {', '.join(doc['commanders'][:6])}")
 
     return ". ".join(parts) + "."
 
