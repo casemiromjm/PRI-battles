@@ -152,13 +152,3 @@ uv run --no-sync scripts/evaluate.py trec --runs setup_a setup_b
 ```
 
 To judge newly pooled documents, fill the `relevance` column of [evaluation/judgements.tsv](evaluation/judgements.tsv) (`1` relevant, `0` not relevant) following each need's narrative. Re-running `run` preserves all existing judgments and appends only newly discovered documents; `metrics` reports how many documents in each top-10 are still unjudged.
-
-### 5. Testing
-
-Run the offline unit test suite (verifies metrics, M2 reproducibility, document prep, and the retriever registry):
-
-```sh
-just test
-# or
-uv run --no-sync python -m unittest discover -s tests -v
-```
