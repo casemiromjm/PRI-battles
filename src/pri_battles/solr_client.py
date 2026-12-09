@@ -4,10 +4,10 @@ import json
 from typing import Any
 import requests
 
-from pri_battles.config import SOLR_URL, SOLR_CORE
+from pri_battles.config import SOLR_URL, SOLR_BATTLES_CORE
 
 class SolrClient:
-    def __init__(self, base_url: str = SOLR_URL, core: str = SOLR_CORE, timeout: int = 30):
+    def __init__(self, base_url: str = SOLR_URL, core: str = SOLR_BATTLES_CORE, timeout: int = 30):
         self.base_url = base_url.rstrip("/")
         self.core = core
         self.core_url = f"{self.base_url}/{self.core}"

@@ -14,15 +14,27 @@ from pri_battles.config import (
     ROOT,
     SCHEMA_PATH,
     SETUPS_PATH,
-    SOLR_CORE,
+    SOLR_BATTLES_CORE,
     SOLR_DOCS_PATH,
     SOLR_URL,
-    SYNONYMS_PATH,
+    SYNONYMS_PATH, DEFAULT_MODEL, SOLR_CHUNKS_CORE, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, EMBEDDINGS_DIR, CHUNKS_SCHEMA_PATH,
 )
 from pri_battles.solr_client import SolrClient
 
 SYNONYMS_RESOURCE = "pt"  # matches `managed` name in solr/schema.json
 
+def _ensure_core(client: SolrClient):
+    try:
+        status = requests.get(
+            f"{client.base_url}/admin/cores", params={"action": "STATUS"}, timeout=5
+        ).json()["status"]
+    except requests.ConnectionError:
+        raise SystemExit(f"Solr is not reachable at {client.base_url}. Start it with: docker compose up -d")
+    if client.core not in status:
+        raise SystemExit(
+            f"Core {client.core!r} does not exist. It is created by docker-compose.yaml: "
+            "docker compose up -d --force-recreate"
+        )
 
 def apply_schema(client: SolrClient, schema_path: Path = SCHEMA_PATH) -> None:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -49,7 +61,6 @@ def apply_schema(client: SolrClient, schema_path: Path = SCHEMA_PATH) -> None:
         f"{len(schema['add-copy-field'])} copy fields"
     )
 
-
 def read_synonyms(synonyms_path: Path = SYNONYMS_PATH) -> list[list[str]]:
     """synonyms_pt.txt -> list of groups of equivalent terms."""
     groups = []
@@ -58,7 +69,6 @@ def read_synonyms(synonyms_path: Path = SYNONYMS_PATH) -> list[list[str]]:
         if line:
             groups.append([t.strip().lower() for t in line.split(",") if t.strip()])
     return groups
-
 
 def load_synonyms(client: SolrClient, synonyms_path: Path = SYNONYMS_PATH) -> None:
     """Replace the managed synonyms of the core with synonyms_pt.txt."""
@@ -73,7 +83,6 @@ def load_synonyms(client: SolrClient, synonyms_path: Path = SYNONYMS_PATH) -> No
             raise SystemExit(f"PUT {url} failed ({r.status_code}):\n{r.text}")
     print(f"Synonyms: {len(groups)} groups")
 
-
 def store_setups(client: SolrClient, setups_path: Path = SETUPS_PATH) -> None:
     """Store retrieval setups as Solr ParamSets (keys starting with _ are comments)."""
     setups = json.loads(setups_path.read_text(encoding="utf-8"))
@@ -85,7 +94,6 @@ def store_setups(client: SolrClient, setups_path: Path = SETUPS_PATH) -> None:
     client.post("config/params", {"set": params})
     print(f"Setups: {', '.join(params)}")
 
-
 def index_documents(client: SolrClient, docs_path: Path = SOLR_DOCS_PATH) -> None:
     docs = json.loads(docs_path.read_text(encoding="utf-8"))
     client.post("update?commit=true", {"delete": {"query": "*:*"}})
@@ -93,20 +101,9 @@ def index_documents(client: SolrClient, docs_path: Path = SOLR_DOCS_PATH) -> Non
     resp = client.select({"q": "*:*", "rows": 0})
     print(f"Documents: {resp['numFound']} indexed (from {len(docs)} in {docs_path.relative_to(ROOT)})")
 
-
-def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_CORE) -> None:
+def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_BATTLES_CORE) -> None:
     client = SolrClient(base_url=base_url, core=core)
-    try:
-        status = requests.get(
-            f"{client.base_url}/admin/cores", params={"action": "STATUS"}, timeout=5
-        ).json()["status"]
-    except requests.ConnectionError:
-        raise SystemExit(f"Solr is not reachable at {client.base_url}. Start it with: docker compose up -d")
-    if client.core not in status:
-        raise SystemExit(
-            f"Core {client.core!r} does not exist. It is created by docker-compose.yaml: "
-            "docker compose up -d --force-recreate"
-        )
+    _ensure_core(client)
 
     apply_schema(client)
     load_synonyms(client)
@@ -114,10 +111,58 @@ def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_CORE) -> None:
     store_setups(client)
     index_documents(client)
 
+def index_chunks(client: SolrClient, chunks_path: Path, batch_size: int = 200) -> None:
+    if not chunks_path.exists():
+        raise SystemExit(
+            f"Embeddings cache not found: {chunks_path.relative_to(ROOT)}\n"
+            "Run `just embed` (or `uv run --no-sync scripts/build_embeddings.py`) first."
+        )
+
+    with open(chunks_path, encoding="utf-8") as f:
+        chunks = [json.loads(line) for line in f if line.strip()]
+
+    client.post("update?commit=true", {"delete": {"query": "*:*"}})
+    for start in range(0, len(chunks), batch_size):
+        batch = chunks[start : start + batch_size]
+        # commit when there is no more embeddings in chunks
+        commit = "true" if start + batch_size >= len(chunks) else "false"
+        client.post(f"update?commit={commit}", batch)
+
+    resp = client.select({
+        "q": "*:*",
+        "rows": 0
+    })
+    print(f"Chunks: {resp['numFound']} indexed from ({len(chunks)}) in {chunks_path.relative_to(ROOT)}")
+
+def run_chunk_indexing(
+    base_url: str = SOLR_URL,
+    core: str = SOLR_CHUNKS_CORE,
+    model: str = DEFAULT_MODEL,
+    max_words: int = DEFAULT_MAX_WORDS,
+    overlap_words: int = DEFAULT_OVERLAP_WORDS,
+    chunks_path: Path | None = None
+):
+    if chunks_path is None:
+        slug = model.replace("/", "__").replace(" ", "_")
+        chunks_path = EMBEDDINGS_DIR / f"{slug}_mw{max_words}_ow{overlap_words}.jsonl"
+
+    client = SolrClient(base_url=base_url, core=core)
+    _ensure_core(client)
+
+    apply_schema(client, schema_path=CHUNKS_SCHEMA_PATH)
+    index_chunks(client, chunks_path=chunks_path)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply schema, synonyms, ParamSets, and index documents in Solr.")
+
     parser.add_argument("--url", default=SOLR_URL, help="Solr base URL")
-    parser.add_argument("--core", default=SOLR_CORE, help="Solr core name")
+    parser.add_argument("--core", default=None, help="Solr core name")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Embeddings model name (use with --chunks)")
+    parser.add_argument("--chunks", action="store_true", help="Index cached chunk embeddings into battle_chunks core")
+
     args = parser.parse_args()
-    run_indexing(base_url=args.url, core=args.core)
+
+    if args.chunks:
+        run_chunk_indexing(base_url=args.url, core=args.core or SOLR_CHUNKS_CORE, model=args.model)
+    else:
+        run_indexing(base_url=args.url, core=args.core or SOLR_BATTLES_CORE)
