@@ -94,7 +94,7 @@
       "name": "knn_vector_768",
       "class": "solr.DenseVectorField",
       "vectorDimension": 768,
-      "similiratyFunction": "cosine"
+      "similarityFunction": "cosine"
     }
   ],
   "add-field": [
