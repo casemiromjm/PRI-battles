@@ -5,9 +5,14 @@ from collections.abc import Callable
 from pri_battles.retrieval.base import Retriever
 from pri_battles.retrieval.lexical import load_paramset_names, SolrParamSetRetriever
 
+def _make_semantic_e5() -> Retriever:
+    # TODO: make it possible to create different SemanticRetriever s with other models
+    from pri_battles.retrieval.semantic import SemanticRetriever
+    return SemanticRetriever(name="semantic_e5")
+
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
-    # "semantic": lambda: SemanticRetriever(),
+    "semantic_e5": _make_semantic_e5,
     # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 
