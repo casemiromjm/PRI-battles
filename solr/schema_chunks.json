@@ -1,7 +1,7 @@
 {
   "add-field-type": [
     {
-      "name": "knn_vector_768",
+      "name": "knn_vector",
       "class": "solr.DenseVectorField",
       "vectorDimension": 768,
       "similarityFunction": "cosine"
@@ -13,7 +13,7 @@
     { "name": "name", "type": "string", "stored": true },
     { "name": "wikipedia_url", "type": "string", "stored": true, "indexed": false, "docValues": false },
     { "name": "chunk_text", "type": "string", "stored": true, "indexed": false, "docValues": false },
-    { "name": "vector", "type": "knn_vector_768", "stored": false, "indexed": true }
+    { "name": "vector", "type": "knn_vector", "stored": false, "indexed": true }
   ],
   "add-copy-field": []
 }

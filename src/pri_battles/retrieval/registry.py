@@ -5,19 +5,17 @@ from collections.abc import Callable
 from pri_battles.retrieval.base import Retriever
 from pri_battles.retrieval.lexical import load_paramset_names, SolrParamSetRetriever
 
-def _make_semantic_e5() -> Retriever:
-    # TODO: make it possible to create different SemanticRetriever s with other models
-    from pri_battles.retrieval.semantic import SemanticRetriever
-    return SemanticRetriever(name="semantic_e5")
-
-def _make_semantic_e5_w80() -> Retriever:
-    from pri_battles.retrieval.semantic import SemanticRetriever
-    return SemanticRetriever(name="semantic_e5_w80", k_chunks=400)
+def _make_semantic(name: str, model_name: str, k_chunks: int = 200) -> Callable[[], Retriever]:
+    def factory() -> Retriever:
+        from pri_battles.retrieval.semantic import SemanticRetriever
+        return SemanticRetriever(model_name=model_name, name=name, k_chunks=k_chunks)
+    return factory
 
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
-    "semantic_e5": _make_semantic_e5,
-    "semantic_e5_w80": _make_semantic_e5_w80
+    "semantic_e5": _make_semantic("semantic_e5", "intfloat/multilingual_e5_base"),
+    "semantic_e5_w80": _make_semantic("semantic_e5_w80", "intfloat/multilingual_e5_base"),
+    "semantic_minilm": _make_semantic("semantic_minilm", "all-MiniLM-L6-v2"),
     # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 

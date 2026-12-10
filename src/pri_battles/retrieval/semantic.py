@@ -31,8 +31,9 @@ class SemanticRetriever(Retriever):
         vec = [round(float(x), 6) for x in self.model.encode(prefixed_query, normalize_embeddings=True)]
         k = max(self.k_chunks, top_k*10)
 
+        vector_field = f"vector_{len(vec)}"
         payload: dict[str, Any] = {
-            "query":f"{{!knn f=vector topK={k}}}{vec}",
+            "query":f"{{!knn f={vector_field} topK={k}}}{vec}",
             "fields": "battle_id,name,score,wikipedia_url",
             "limit": k
         }
