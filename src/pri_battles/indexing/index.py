@@ -7,116 +7,33 @@ afterwards, and the core is emptied before indexing.
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import quote
 
 from pri_battles.config import (
-    ROOT,
-    SCHEMA_PATH,
-    SETUPS_PATH,
-    SOLR_BATTLES_CORE,
-    SOLR_DOCS_PATH,
     SOLR_URL,
-    SYNONYMS_PATH, DEFAULT_MODEL, SOLR_CHUNKS_CORE, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, EMBEDDINGS_DIR, CHUNKS_SCHEMA_PATH,
+    SOLR_BATTLES_CORE,
+    SOLR_CHUNKS_CORE,
+    DEFAULT_MODEL,
 )
 from pri_battles.solr_client import SolrClient
 from pri_battles.indexing.schema import apply_schema
-
-SYNONYMS_RESOURCE = "pt"  # matches `managed` name in solr/schema.json
-
-def read_synonyms(synonyms_path: Path = SYNONYMS_PATH) -> list[list[str]]:
-    """synonyms_pt.txt -> list of groups of equivalent terms."""
-    groups = []
-    for line in synonyms_path.read_text(encoding="utf-8").splitlines():
-        line = line.split("#")[0].strip()
-        if line:
-            groups.append([t.strip().lower() for t in line.split(",") if t.strip()])
-    return groups
-
-def load_synonyms(client: SolrClient, synonyms_path: Path = SYNONYMS_PATH) -> None:
-    """Replace the managed synonyms of the core with synonyms_pt.txt."""
-    url_path_synonym = f"/schema/analysis/synonyms/{SYNONYMS_RESOURCE}"
-
-    current = client.get(url_path_synonym)["synonymMappings"]["managedMap"]
-    for term in current:
-        client.delete(f"{url_path_synonym}/{quote(term, safe='')}")
-
-    groups = read_synonyms(synonyms_path)
-    for group in groups:
-        client.put(f"{url_path_synonym}", group)
-
-    print(f"Synonyms: {len(groups)} groups")
-
-def store_setups(client: SolrClient, setups_path: Path = SETUPS_PATH) -> None:
-    """Store retrieval setups as Solr ParamSets (keys starting with _ are comments)."""
-    setups = json.loads(setups_path.read_text(encoding="utf-8"))
-    params = {
-        name: {k: v for k, v in values.items() if not k.startswith("_")}
-        for name, values in setups.items()
-        if not name.startswith("_")
-    }
-    client.post("config/params", {"set": params})
-    print(f"Setups: {', '.join(params)}")
-
-def index_documents(client: SolrClient, docs_path: Path = SOLR_DOCS_PATH) -> None:
-    docs = json.loads(docs_path.read_text(encoding="utf-8"))
-
-    n = client.replace_docs(docs)
-
-    print(f"Documents: {n} indexed (from {len(docs)} in {docs_path.relative_to(ROOT)})")
-
-def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_BATTLES_CORE) -> None:
-    client = SolrClient(base_url=base_url, core=core)
-    client.ensure_core()
-
-    apply_schema(client)
-    load_synonyms(client)
-    client.reload()
-    store_setups(client)
-    index_documents(client)
-
-def index_chunks(client: SolrClient, chunks_path: Path, batch_size: int = 200) -> None:
-    if not chunks_path.exists():
-        raise SystemExit(
-            f"Embeddings cache not found: {chunks_path.relative_to(ROOT)}\n"
-            "Run `just embed` (or `uv run --no-sync scripts/build_embeddings.py`) first."
-        )
-
-    with open(chunks_path, encoding="utf-8") as f:
-        chunks = [json.loads(line) for line in f if line.strip()]
-
-    n = client.replace_docs(chunks, batch_size=batch_size)
-
-    print(f"Chunks: {n} indexed from ({len(chunks)}) in {chunks_path.relative_to(ROOT)}")
-
-def run_chunk_indexing(
-    base_url: str = SOLR_URL,
-    core: str = SOLR_CHUNKS_CORE,
-    model: str = DEFAULT_MODEL,
-    max_words: int = DEFAULT_MAX_WORDS,
-    overlap_words: int = DEFAULT_OVERLAP_WORDS,
-    chunks_path: Path | None = None
-):
-    if chunks_path is None:
-        slug = model.replace("/", "__").replace(" ", "_")
-        chunks_path = EMBEDDINGS_DIR / f"{slug}_mw{max_words}_ow{overlap_words}.jsonl"
-
-    client = SolrClient(base_url=base_url, core=core)
-    client.ensure_core()
-
-    apply_schema(client, schema_path=CHUNKS_SCHEMA_PATH)
-    index_chunks(client, chunks_path=chunks_path)
+from pri_battles.indexing.battles import run_indexing
+from pri_battles.indexing.chunks import run_chunk_indexing
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply schema, synonyms, ParamSets, and index documents in Solr.")
 
+    parser.add_argument("step", nargs="?", default="all", choices=["battles", "chunks", "all"], help="target to index (default: all)")
+
     parser.add_argument("--url", default=SOLR_URL, help="Solr base URL")
-    parser.add_argument("--core", default=None, help="Solr core name")
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="Embeddings model name (use with --chunks)")
-    parser.add_argument("--chunks", action="store_true", help="Index cached chunk embeddings into battle_chunks core")
+    parser.add_argument("--core", default=None, help="Override Solr core name (used with 'battles' or 'chunks')")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Embeddings model name (use with 'chunks' or 'all')")
 
     args = parser.parse_args()
 
-    if args.chunks:
-        run_chunk_indexing(base_url=args.url, core=args.core or SOLR_CHUNKS_CORE, model=args.model)
-    else:
+    if args.step == "all" and args.core:
+        raise SystemExit("Cannot use --core with 'all' (it indexes two different cores)")
+
+    if args.step in ("battles", "all"):
         run_indexing(base_url=args.url, core=args.core or SOLR_BATTLES_CORE)
+    if args.step in ("chunks", "all"):
+        run_chunk_indexing(base_url=args.url, core=args.core or SOLR_CHUNKS_CORE, model=args.model)
