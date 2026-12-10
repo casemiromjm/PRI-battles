@@ -12,7 +12,7 @@ from pri_battles.config import (
     SOLR_URL,
     SOLR_BATTLES_CORE,
     SOLR_CHUNKS_CORE,
-    DEFAULT_MODEL,
+    DEFAULT_MODEL, DEFAULT_MAX_WORDS,
 )
 from pri_battles.solr_client import SolrClient
 from pri_battles.indexing.schema import apply_schema
@@ -27,6 +27,8 @@ def main() -> None:
     parser.add_argument("--url", default=SOLR_URL, help="Solr base URL")
     parser.add_argument("--core", default=None, help="Override Solr core name (used with 'battles' or 'chunks')")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Embeddings model name (use with 'chunks' or 'all')")
+    parser.add_argument("--max-words", "-mw", default=DEFAULT_MAX_WORDS, help="Max words size for chunks (use with 'chunks' or 'all'")
+    parser.add_argument("--overlap-words", "-ow", default=DEFAULT_MAX_WORDS, help="Overlapping words size for chunks (use with 'chunks' or 'all'")
 
     args = parser.parse_args()
 
@@ -36,4 +38,4 @@ def main() -> None:
     if args.step in ("battles", "all"):
         run_indexing(base_url=args.url, core=args.core or SOLR_BATTLES_CORE)
     if args.step in ("chunks", "all"):
-        run_chunk_indexing(base_url=args.url, core=args.core or SOLR_CHUNKS_CORE, model=args.model)
+        run_chunk_indexing(base_url=args.url, core=args.core or SOLR_CHUNKS_CORE, model=args.model, max_words=args.max_words, overlap_words=args.overlap_words)

@@ -10,9 +10,14 @@ def _make_semantic_e5() -> Retriever:
     from pri_battles.retrieval.semantic import SemanticRetriever
     return SemanticRetriever(name="semantic_e5")
 
+def _make_semantic_e5_w80() -> Retriever:
+    from pri_battles.retrieval.semantic import SemanticRetriever
+    return SemanticRetriever(name="semantic_e5_w80", k_chunks=400)
+
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
     "semantic_e5": _make_semantic_e5,
+    "semantic_e5_w80": _make_semantic_e5_w80
     # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 
