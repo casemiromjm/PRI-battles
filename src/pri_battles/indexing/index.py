@@ -7,8 +7,7 @@ afterwards, and the core is emptied before indexing.
 import argparse
 import json
 from pathlib import Path
-
-import requests
+from urllib.parse import quote
 
 from pri_battles.config import (
     ROOT,
@@ -23,22 +22,9 @@ from pri_battles.solr_client import SolrClient
 
 SYNONYMS_RESOURCE = "pt"  # matches `managed` name in solr/schema.json
 
-def _ensure_core(client: SolrClient):
-    try:
-        status = requests.get(
-            f"{client.base_url}/admin/cores", params={"action": "STATUS"}, timeout=5
-        ).json()["status"]
-    except requests.ConnectionError:
-        raise SystemExit(f"Solr is not reachable at {client.base_url}. Start it with: docker compose up -d")
-    if client.core not in status:
-        raise SystemExit(
-            f"Core {client.core!r} does not exist. It is created by docker-compose.yaml: "
-            "docker compose up -d --force-recreate"
-        )
-
 def apply_schema(client: SolrClient, schema_path: Path = SCHEMA_PATH) -> None:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    current = requests.get(f"{client.core_url}/schema", timeout=30).json()["schema"]
+    current = client.get(f"/schema")["schema"]
     types = {t["name"] for t in current["fieldTypes"]}
     fields = {f["name"] for f in current["fields"]}
     copies = {(c["source"], c["dest"]) for c in current.get("copyFields", [])}
@@ -72,15 +58,16 @@ def read_synonyms(synonyms_path: Path = SYNONYMS_PATH) -> list[list[str]]:
 
 def load_synonyms(client: SolrClient, synonyms_path: Path = SYNONYMS_PATH) -> None:
     """Replace the managed synonyms of the core with synonyms_pt.txt."""
-    url = f"{client.core_url}/schema/analysis/synonyms/{SYNONYMS_RESOURCE}"
-    current = requests.get(url, timeout=30).json()["synonymMappings"]["managedMap"]
+    url_path_synonym = f"/schema/analysis/synonyms/{SYNONYMS_RESOURCE}"
+
+    current = client.get(url_path_synonym)["synonymMappings"]["managedMap"]
     for term in current:
-        requests.delete(f"{url}/{requests.utils.quote(term, safe='')}", timeout=30).raise_for_status()
+        client.delete(f"{url_path_synonym}/{quote(term, safe='')}")
+
     groups = read_synonyms(synonyms_path)
     for group in groups:
-        r = requests.put(url, json=group, timeout=30)
-        if not r.ok:
-            raise SystemExit(f"PUT {url} failed ({r.status_code}):\n{r.text}")
+        client.put(f"{url_path_synonym}", group)
+
     print(f"Synonyms: {len(groups)} groups")
 
 def store_setups(client: SolrClient, setups_path: Path = SETUPS_PATH) -> None:
@@ -103,7 +90,7 @@ def index_documents(client: SolrClient, docs_path: Path = SOLR_DOCS_PATH) -> Non
 
 def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_BATTLES_CORE) -> None:
     client = SolrClient(base_url=base_url, core=core)
-    _ensure_core(client)
+    client.ensure_core()
 
     apply_schema(client)
     load_synonyms(client)
@@ -147,7 +134,7 @@ def run_chunk_indexing(
         chunks_path = EMBEDDINGS_DIR / f"{slug}_mw{max_words}_ow{overlap_words}.jsonl"
 
     client = SolrClient(base_url=base_url, core=core)
-    _ensure_core(client)
+    client.ensure_core()
 
     apply_schema(client, schema_path=CHUNKS_SCHEMA_PATH)
     index_chunks(client, chunks_path=chunks_path)
