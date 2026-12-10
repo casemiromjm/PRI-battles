@@ -19,33 +19,9 @@ from pri_battles.config import (
     SYNONYMS_PATH, DEFAULT_MODEL, SOLR_CHUNKS_CORE, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, EMBEDDINGS_DIR, CHUNKS_SCHEMA_PATH,
 )
 from pri_battles.solr_client import SolrClient
+from pri_battles.indexing.schema import apply_schema
 
 SYNONYMS_RESOURCE = "pt"  # matches `managed` name in solr/schema.json
-
-def apply_schema(client: SolrClient, schema_path: Path = SCHEMA_PATH) -> None:
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    current = client.get(f"/schema")["schema"]
-    types = {t["name"] for t in current["fieldTypes"]}
-    fields = {f["name"] for f in current["fields"]}
-    copies = {(c["source"], c["dest"]) for c in current.get("copyFields", [])}
-
-    # Turn off schemaless mode: unknown fields must fail instead of being guessed
-    client.post("config", {"set-user-property": {"update.autoCreateFields": "false"}})
-
-    commands: dict[str, list] = {}
-    for t in schema["add-field-type"]:
-        commands.setdefault("replace-field-type" if t["name"] in types else "add-field-type", []).append(t)
-    for f in schema["add-field"]:
-        commands.setdefault("replace-field" if f["name"] in fields else "add-field", []).append(f)
-    new_copies = [c for c in schema["add-copy-field"] if (c["source"], c["dest"]) not in copies]
-    if new_copies:
-        commands["add-copy-field"] = new_copies
-
-    client.post("schema", commands)
-    print(
-        f"Schema: {len(schema['add-field-type'])} field types, {len(schema['add-field'])} fields, "
-        f"{len(schema['add-copy-field'])} copy fields"
-    )
 
 def read_synonyms(synonyms_path: Path = SYNONYMS_PATH) -> list[list[str]]:
     """synonyms_pt.txt -> list of groups of equivalent terms."""
@@ -108,7 +84,7 @@ def index_chunks(client: SolrClient, chunks_path: Path, batch_size: int = 200) -
     with open(chunks_path, encoding="utf-8") as f:
         chunks = [json.loads(line) for line in f if line.strip()]
 
-    n = client.replace_docs(chunks)
+    n = client.replace_docs(chunks, batch_size=batch_size)
 
     print(f"Chunks: {n} indexed from ({len(chunks)}) in {chunks_path.relative_to(ROOT)}")
 
