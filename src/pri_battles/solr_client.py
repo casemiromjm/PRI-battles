@@ -12,7 +12,6 @@ class SolrClient:
         self.core_url = f"{self.base_url}/{self.core}"
         self.timeout = timeout
 
-
     def _request(self, method: str, url: str, **kwargs: Any) -> requests.Response:
         """A Generic request method. Returns the Response object."""
 
@@ -28,7 +27,6 @@ class SolrClient:
             raise SystemExit(f"{method} {url} failed ({r.status_code}):\n{r.text}")
 
         return r
-
 
     def ping(self) -> bool:
         try:
@@ -85,5 +83,21 @@ class SolrClient:
         )
 
     def replace_docs(self, docs: list[dict[str, Any]], batch_size: int = 200) -> int:
-        # TODO
-        return 0
+        """Clear the core, index `docs` in batches. Return the new numFound"""
+
+        # clear the core
+        self.post("update?commit=true", {"delete": {"query": "*:*"}})
+
+        for cur in range(0, len(docs), batch_size):
+            batch = docs[cur : cur + batch_size]
+            # if cur + batch_size >= len(docs) => done!
+            commit = "true" if cur + batch_size >= len(docs) else "false"
+            # this sends to lucene inside solr
+            self.post(f"/update?commit={commit}", batch)
+
+        r = self.select({
+            "q": "*:*",
+            "rows": 0
+        })
+
+        return r["numFound"]

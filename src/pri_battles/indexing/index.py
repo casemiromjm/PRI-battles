@@ -83,10 +83,10 @@ def store_setups(client: SolrClient, setups_path: Path = SETUPS_PATH) -> None:
 
 def index_documents(client: SolrClient, docs_path: Path = SOLR_DOCS_PATH) -> None:
     docs = json.loads(docs_path.read_text(encoding="utf-8"))
-    client.post("update?commit=true", {"delete": {"query": "*:*"}})
-    client.post("update?commit=true", docs)
-    resp = client.select({"q": "*:*", "rows": 0})
-    print(f"Documents: {resp['numFound']} indexed (from {len(docs)} in {docs_path.relative_to(ROOT)})")
+
+    n = client.replace_docs(docs)
+
+    print(f"Documents: {n} indexed (from {len(docs)} in {docs_path.relative_to(ROOT)})")
 
 def run_indexing(base_url: str = SOLR_URL, core: str = SOLR_BATTLES_CORE) -> None:
     client = SolrClient(base_url=base_url, core=core)
@@ -108,18 +108,9 @@ def index_chunks(client: SolrClient, chunks_path: Path, batch_size: int = 200) -
     with open(chunks_path, encoding="utf-8") as f:
         chunks = [json.loads(line) for line in f if line.strip()]
 
-    client.post("update?commit=true", {"delete": {"query": "*:*"}})
-    for start in range(0, len(chunks), batch_size):
-        batch = chunks[start : start + batch_size]
-        # commit when there is no more embeddings in chunks
-        commit = "true" if start + batch_size >= len(chunks) else "false"
-        client.post(f"update?commit={commit}", batch)
+    n = client.replace_docs(chunks)
 
-    resp = client.select({
-        "q": "*:*",
-        "rows": 0
-    })
-    print(f"Chunks: {resp['numFound']} indexed from ({len(chunks)}) in {chunks_path.relative_to(ROOT)}")
+    print(f"Chunks: {n} indexed from ({len(chunks)}) in {chunks_path.relative_to(ROOT)}")
 
 def run_chunk_indexing(
     base_url: str = SOLR_URL,
