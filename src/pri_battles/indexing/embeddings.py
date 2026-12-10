@@ -9,7 +9,6 @@ import json
 import argparse
 from pathlib import Path
 from typing import Any
-from sentence_transformers import SentenceTransformer
 
 from pri_battles.config import ROOT, EMBEDDINGS_DIR, DEFAULT_MODEL, DEFAULT_MAX_WORDS, DEFAULT_OVERLAP_WORDS, SOLR_DOCS_PATH
 
@@ -17,11 +16,11 @@ def _passage_prefix(model_name: str) -> str:
     """Gets the passage prefix for e5 models. e5 requires 'passage: '."""
     return "passage: " if "e5" in model_name.lower() else ""
 
-def _query_prefix(model_name: str) -> str:
+def query_prefix(model_name: str) -> str:
     """Gets the query prefix for e5 models. e5 requires 'query: '."""
     return "query: " if "e5" in model_name.lower() else ""
 
-def _embedding_cache_path(
+def get_embedding_cache_path(
     model_name: str = DEFAULT_MODEL,
     max_words: int = DEFAULT_MAX_WORDS,
     overlap_word: int = DEFAULT_OVERLAP_WORDS,
@@ -114,6 +113,8 @@ def build_embeddings(
     docs_path: Path = SOLR_DOCS_PATH,
     embeddings_dir: Path = EMBEDDINGS_DIR
 ) -> Path:
+    # having an import in the middle of the code is counter intuitive, but this is good for better performance
+    from sentence_transformers import SentenceTransformer
 
     docs = json.loads(docs_path.read_text(encoding="utf-8"))
     chunks = [c for doc in docs for c in chunk_battle(doc, max_words=max_words, overlap_word=overlap_words)]
@@ -129,7 +130,7 @@ def build_embeddings(
         show_progress_bar=True,
     )
 
-    out_path = _embedding_cache_path(model_name, max_words, overlap_words, embeddings_dir)
+    out_path = get_embedding_cache_path(model_name, max_words, overlap_words, embeddings_dir)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for chunk, vec in zip(chunks, vectors):

@@ -13,7 +13,7 @@ services:
         command:
             - bash
             - -c
-            - precreate-core battles && exec solr-foreground --user-managed
+            - precreate-core battles && precreate-core battles_chunks && exec solr-foreground --user-managed
         restart: unless-stopped
 
 volumes:
