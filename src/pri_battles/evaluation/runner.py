@@ -152,6 +152,8 @@ def compute_metrics(
     results_path: Path = RESULTS_PATH,
     figures_dir: Path = FIGURES_DIR,
 ) -> None:
+    results_path = results_path.resolve()
+    figures_dir = figures_dir.resolve()
     queries = load_queries()
     runs = load_runs(run_names)
     names = list(runs)

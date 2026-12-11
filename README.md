@@ -44,43 +44,7 @@ The processed M1 collection (`data/battles.jsonl`, `data/locations.jsonl`, `data
 uv run --no-sync main.py
 ```
 
-### 2. Solr & indexing
-
-Start Solr (first time):
-
-```sh
-docker compose up -d
-```
-
-Start an existing container afterwards:
-
-```sh
-# Docker Desktop (macOS/Windows/Linux Desktop)
-just solr
-
-# Plain Docker Engine
-docker compose start
-```
-
-Build the Solr documents, apply the schema ([solr/schema.json](solr/schema.json)), load synonyms/ParamSets, and index into the `battles` core (safe to re-run — the core is emptied first):
-
-```sh
-# Start Solr + schema + indexing in one command
-./startup.sh
-
-# Or, with Solr already running
-just index
-
-# Or manually
-uv run --no-sync scripts/prepare_solr.py   # data/*.jsonl -> data/solr/battles.json
-uv run --no-sync scripts/index_solr.py     # schema, synonyms, setups + indexing
-```
-
-The Solr admin UI is at [http://localhost:8983/solr/#/battles](http://localhost:8983/solr/#/battles). There is one core, `battles`: each battle document includes its denormalized location and commander fields.
-
-If you have older cores (`pri`, `locations`, `commanders`), recreate the container once: `docker compose up -d --force-recreate`.
-
-#### Chunk embeddings (M3)
+### Chunk embeddings (M3)
 
 Battle articles are split into overlapping paragraph-aware chunks (prefixed with each battle's title, location, and commanders) and encoded into cached JSONL files under gitignored `data/embeddings/<model_slug>_mw<max_words>_ow<overlap>.jsonl`:
 
@@ -104,6 +68,40 @@ To stop or remove the container:
 docker compose stop   # stop container, keep data
 docker compose down   # stop and delete container
 ```
+
+### 2. Solr & indexing
+
+Start Solr (first time):
+
+```sh
+docker compose up -d
+```
+
+Start an existing container afterwards:
+
+```sh
+# Docker Desktop (macOS/Windows/Linux Desktop)
+just solr
+
+# Plain Docker Engine
+docker compose start
+```
+
+Build the Solr documents, apply the schema ([solr/schema.json](solr/schema.json) + [solr/schema_chunks.json](solr/schema_chunks.json)), load synonyms/ParamSets, and index into the cores (`battles` and `battles_chunks`), safe to re-run as the core is emptied first:
+
+```sh
+# Start Solr + schema + indexing in one command
+./startup.sh
+
+# Or, with Solr already running
+just index
+
+# Or manually
+uv run --no-sync scripts/prepare_solr.py   # data/*.jsonl -> data/solr/battles.json
+uv run --no-sync scripts/index_solr.py     # schema, synonyms, setups + indexing
+```
+
+The Solr admin UI is at [http://localhost:8983/solr/#/battles](http://localhost:8983/solr/#/battles). There is two core, `battles` and `battles_chunks`. The first has  one document per battle and includes its denormalized location and commander fields, used for lexical retrieval. The other has passage chunks with dense vectors, used for semantic retrieval.
 
 ### 3. Retrieval setups & adding M3 approaches
 

@@ -8,7 +8,7 @@ solr:
     @docker compose start
 
 [group: 'solr']
-index:
+index: embed
     @uv run --no-sync scripts/prepare_solr.py
     @uv run --no-sync scripts/index_solr.py
 
