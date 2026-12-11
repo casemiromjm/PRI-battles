@@ -23,8 +23,8 @@ def main() -> None:
     parser.add_argument("--url", default=SOLR_URL, help="Solr base URL")
     parser.add_argument("--core", default=None, help="Override Solr core name (used with 'battles' or 'chunks')")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Embeddings model name (use with 'chunks' or 'all')")
-    parser.add_argument("--max-words", "-mw", default=DEFAULT_MAX_WORDS, help="Max words size for chunks (use with 'chunks' or 'all'")
-    parser.add_argument("--overlap-words", "-ow", default=DEFAULT_OVERLAP_WORDS, help="Overlapping words size for chunks (use with 'chunks' or 'all'")
+    parser.add_argument("--max-words", "-mw", type=int, default=DEFAULT_MAX_WORDS, help="Max words size for chunks (use with 'chunks' or 'all')")
+    parser.add_argument("--overlap-words",  "--overlap", "-ow", type=int,default=DEFAULT_OVERLAP_WORDS, help="Overlapping words size for chunks (use with 'chunks' or 'all')")
 
     args = parser.parse_args()
 
