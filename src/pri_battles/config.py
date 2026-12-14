@@ -39,3 +39,7 @@ DEFAULT_DEPTH = 20
 DEFAULT_MODEL = "intfloat/multilingual-e5-base"
 DEFAULT_MAX_WORDS = 220
 DEFAULT_OVERLAP_WORDS = 40
+
+# LLM (local, served by Ollama)
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+DEFAULT_LLM = os.environ.get("RERANK_LLM", "qwen3:8b")

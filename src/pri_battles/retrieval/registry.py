@@ -1,6 +1,7 @@
 """Retriever registry: maps string names -> Retriever instances."""
 
 from collections.abc import Callable
+from typing import Any
 
 from pri_battles.retrieval.base import Retriever
 from pri_battles.retrieval.lexical import load_paramset_names, SolrParamSetRetriever
@@ -11,11 +12,29 @@ def _make_semantic(name: str, model_name: str, k_chunks: int = 200) -> Callable[
         return SemanticRetriever(model_name=model_name, name=name, k_chunks=k_chunks)
     return factory
 
+def _make_llm_rerank(name: str, think: bool = False, num_ctx: int = 10240, **options: Any) -> Callable[[], Retriever]:
+    """setup_b re-ranked by a local LLM. `options` are passed to LLMReranker.
+
+    num_ctx: 20 candidates with 1 passage take ~8k tokens. A larger context uses more GPU memory,
+    and what does not fit in the GPU runs on the CPU, several times slower.
+    """
+    def factory() -> Retriever:
+        from pri_battles.llm import OllamaClient
+        from pri_battles.retrieval.rerank import LLMReranker
+        return LLMReranker(SolrParamSetRetriever("setup_b"), llm=OllamaClient(think=think, num_ctx=num_ctx), name=name, **options)
+    return factory
+
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
-    "semantic_e5": _make_semantic("semantic_e5", "intfloat/multilingual_e5_base"),
-    "semantic_e5_w80": _make_semantic("semantic_e5_w80", "intfloat/multilingual_e5_base"),
+    "semantic_e5": _make_semantic("semantic_e5", "intfloat/multilingual-e5-base"),
+    "semantic_e5_w80": _make_semantic("semantic_e5_w80", "intfloat/multilingual-e5-base"),
     "semantic_minilm": _make_semantic("semantic_minilm", "all-MiniLM-L6-v2"),
+    "llm_rerank": _make_llm_rerank("llm_rerank"),
+    # ablations of llm_rerank, changing one thing at a time
+    "llm_rerank_c10": _make_llm_rerank("llm_rerank_c10", candidates=10),
+    "llm_rerank_p2": _make_llm_rerank("llm_rerank_p2", passages_per_battle=2, num_ctx=16384),
+    "llm_rerank_rev": _make_llm_rerank("llm_rerank_rev", reverse_input=True),
+    "llm_rerank_think": _make_llm_rerank("llm_rerank_think", think=True, num_ctx=16384),
     # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 
