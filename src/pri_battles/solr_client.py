@@ -55,6 +55,18 @@ class SolrClient:
 
         return self._request("post", f"{self.core_url}/select", json=payload).json()["response"]
 
+    def analyse_field_type(self, field_type: str, text: str) -> dict[str, Any]:
+        """Run Solr's field analysis (/analysis/field) of `text` with a field type. POST, as texts can be long."""
+        data = {"analysis.fieldtype": field_type, "analysis.fieldvalue": text, "wt": "json"}
+        return self._request("post", f"{self.core_url}/analysis/field", data=data).json()
+
+    def doc_freqs(self, field: str, terms: list[str]) -> tuple[int, dict[str, int]]:
+        """(number of documents, document frequency of each indexed term in `field`), from the terms component."""
+        data = {"terms.fl": field, "terms.list": ",".join(terms), "terms.stats": "true", "wt": "json"}
+        resp = self._request("post", f"{self.core_url}/terms", data=data).json()
+        flat = resp["terms"].get(field, [])
+        return int(resp["indexstats"]["numDocs"]), dict(zip(flat[::2], flat[1::2]))
+
     def post(self, path: str, payload: Any, timeout: int = 60) -> dict[str, Any]:
         """POST JSON to a core endpoint (schema, config, update, ...). Returns a JSON."""
         return self._request("post", f"{self.core_url}/{path.lstrip('/')}", json=payload, timeout=timeout).json()

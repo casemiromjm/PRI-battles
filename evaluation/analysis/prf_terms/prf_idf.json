@@ -1,0 +1,370 @@
+{
+ "run": "prf_idf",
+ "param_set": "setup_b",
+ "fb_docs": 10,
+ "fb_terms": 10,
+ "orig_weight": 0.5,
+ "idf": true,
+ "queries": {
+  "batalhas e cercos de D. Afonso Henriques": [
+   {
+    "term": "afons",
+    "word": "afonso",
+    "p_rel": 0.18406730612388994,
+    "boost": 0.7362692244955598,
+    "in_query": true
+   },
+   {
+    "term": "henriques",
+    "word": "henriques",
+    "p_rel": 0.17191650290030716,
+    "boost": 0.6876660116012286,
+    "in_query": true
+   },
+   {
+    "term": "santarem",
+    "word": "santarém",
+    "p_rel": 0.1358021759286228,
+    "boost": 0.5432087037144911,
+    "in_query": false
+   },
+   {
+    "term": "teres",
+    "word": "teresa",
+    "p_rel": 0.10368723118563045,
+    "boost": 0.4147489247425218,
+    "in_query": false
+   },
+   {
+    "term": "vii",
+    "word": "vii",
+    "p_rel": 0.0755450440659169,
+    "boost": 0.3021801762636676,
+    "in_query": false
+   },
+   {
+    "term": "leao",
+    "word": "leão",
+    "p_rel": 0.06957106496700584,
+    "boost": 0.27828425986802335,
+    "in_query": false
+   },
+   {
+    "term": "abu",
+    "word": "abu",
+    "p_rel": 0.0686421227413271,
+    "boost": 0.2745684909653084,
+    "in_query": false
+   },
+   {
+    "term": "rei",
+    "word": "rei",
+    "p_rel": 0.06817541193392097,
+    "boost": 0.2727016477356839,
+    "in_query": false
+   },
+   {
+    "term": "almoravid",
+    "word": "almorávidas",
+    "p_rel": 0.06222690256071776,
+    "boost": 0.24890761024287103,
+    "in_query": false
+   },
+   {
+    "term": "iucuf",
+    "word": "iúçufe",
+    "p_rel": 0.060366237592661104,
+    "boost": 0.24146495037064442,
+    "in_query": false
+   }
+  ],
+  "batalhas contra os holandeses na Bahia e em Pernambuco": [
+   {
+    "term": "holandes",
+    "word": "holandeses",
+    "p_rel": 0.2591030987064325,
+    "boost": 1.2955154935321624,
+    "in_query": true
+   },
+   {
+    "term": "pernambuc",
+    "word": "pernambuco",
+    "p_rel": 0.18030659042119648,
+    "boost": 0.9015329521059824,
+    "in_query": true
+   },
+   {
+    "term": "recif",
+    "word": "recife",
+    "p_rel": 0.10168342701137585,
+    "boost": 0.5084171350568792,
+    "in_query": false
+   },
+   {
+    "term": "bahi",
+    "word": "bahia",
+    "p_rel": 0.07909541719380421,
+    "boost": 0.39547708596902104,
+    "in_query": true
+   },
+   {
+    "term": "capitani",
+    "word": "capitania",
+    "p_rel": 0.0695718052187548,
+    "boost": 0.34785902609377406,
+    "in_query": false
+   },
+   {
+    "term": "guararap",
+    "word": "guararapes",
+    "p_rel": 0.06890304464588297,
+    "boost": 0.34451522322941486,
+    "in_query": false
+   },
+   {
+    "term": "luso",
+    "word": "luso",
+    "p_rel": 0.06304379686556726,
+    "boost": 0.3152189843278363,
+    "in_query": false
+   },
+   {
+    "term": "pernambucan",
+    "word": "pernambucana",
+    "p_rel": 0.06130643371669716,
+    "boost": 0.3065321685834858,
+    "in_query": false
+   },
+   {
+    "term": "holand",
+    "word": "holanda",
+    "p_rel": 0.059317638229872446,
+    "boost": 0.29658819114936225,
+    "in_query": false
+   },
+   {
+    "term": "lancaster",
+    "word": "lancaster",
+    "p_rel": 0.05766874799041627,
+    "boost": 0.28834373995208135,
+    "in_query": false
+   }
+  ],
+  "mulheres combateram na batalha": [
+   {
+    "term": "paraguai",
+    "word": "paraguai",
+    "p_rel": 0.14062469047341455,
+    "boost": 0.4218740714202437,
+    "in_query": false
+   },
+   {
+    "term": "tejucupap",
+    "word": "tejucupapo",
+    "p_rel": 0.12851844808866997,
+    "boost": 0.3855553442660099,
+    "in_query": false
+   },
+   {
+    "term": "mulheres",
+    "word": "mulheres",
+    "p_rel": 0.10875757174203268,
+    "boost": 0.326272715226098,
+    "in_query": true
+   },
+   {
+    "term": "itaparic",
+    "word": "itaparica",
+    "p_rel": 0.10623380587268823,
+    "boost": 0.3187014176180647,
+    "in_query": false
+   },
+   {
+    "term": "lopez",
+    "word": "lópez",
+    "p_rel": 0.09787876142765078,
+    "boost": 0.29363628428295235,
+    "in_query": false
+   },
+   {
+    "term": "brasileir",
+    "word": "brasileiro",
+    "p_rel": 0.09490672162209816,
+    "boost": 0.2847201648662945,
+    "in_query": false
+   },
+   {
+    "term": "holandes",
+    "word": "holandeses",
+    "p_rel": 0.08465840502774345,
+    "boost": 0.25397521508323034,
+    "in_query": false
+   },
+   {
+    "term": "pernambucan",
+    "word": "pernambucana",
+    "p_rel": 0.08078923234894164,
+    "boost": 0.24236769704682493,
+    "in_query": false
+   },
+   {
+    "term": "montevideu",
+    "word": "montevidéu",
+    "p_rel": 0.07894243203578453,
+    "boost": 0.2368272961073536,
+    "in_query": false
+   },
+   {
+    "term": "dona",
+    "word": "dona",
+    "p_rel": 0.07868993136097603,
+    "boost": 0.2360697940829281,
+    "in_query": false
+   }
+  ],
+  "tempestade chuva nevoeiro terreno decidiram a batalha": [
+   {
+    "term": "canari",
+    "word": "canária",
+    "p_rel": 0.164365673236947,
+    "boost": 0.986194039421682,
+    "in_query": false
+   },
+   {
+    "term": "miguelist",
+    "word": "miguelistas",
+    "p_rel": 0.12159780549075566,
+    "boost": 0.729586832944534,
+    "in_query": false
+   },
+   {
+    "term": "castelhan",
+    "word": "castelhana",
+    "p_rel": 0.10947817973521828,
+    "boost": 0.6568690784113097,
+    "in_query": false
+   },
+   {
+    "term": "frot",
+    "word": "frota",
+    "p_rel": 0.09493224393368634,
+    "boost": 0.569593463602118,
+    "in_query": false
+   },
+   {
+    "term": "camacua",
+    "word": "camacuã",
+    "p_rel": 0.0914319769262688,
+    "boost": 0.5485918615576127,
+    "in_query": false
+   },
+   {
+    "term": "guine",
+    "word": "guiné",
+    "p_rel": 0.0897593219158255,
+    "boost": 0.5385559314949531,
+    "in_query": false
+   },
+   {
+    "term": "divisa",
+    "word": "divisão",
+    "p_rel": 0.08797532566761726,
+    "boost": 0.5278519540057036,
+    "in_query": false
+   },
+   {
+    "term": "itarare",
+    "word": "itararé",
+    "p_rel": 0.08335957585012221,
+    "boost": 0.5001574551007333,
+    "in_query": false
+   },
+   {
+    "term": "liberal",
+    "word": "liberais",
+    "p_rel": 0.08164151194196041,
+    "boost": 0.4898490716517625,
+    "in_query": false
+   },
+   {
+    "term": "saldanh",
+    "word": "saldanha",
+    "p_rel": 0.07545838530159855,
+    "boost": 0.45275031180959135,
+    "in_query": false
+   }
+  ],
+  "escravos e libertos a combater": [
+   {
+    "term": "holandes",
+    "word": "holandesa",
+    "p_rel": 0.1390852049855551,
+    "boost": 0.4172556149566653,
+    "in_query": false
+   },
+   {
+    "term": "montes",
+    "word": "montese",
+    "p_rel": 0.1306447238623235,
+    "boost": 0.3919341715869705,
+    "in_query": false
+   },
+   {
+    "term": "bandeirant",
+    "word": "bandeirantes",
+    "p_rel": 0.10881931473448916,
+    "boost": 0.3264579442034675,
+    "in_query": false
+   },
+   {
+    "term": "paraguai",
+    "word": "paraguai",
+    "p_rel": 0.1048534131962008,
+    "boost": 0.3145602395886024,
+    "in_query": false
+   },
+   {
+    "term": "reduca",
+    "word": "reduções",
+    "p_rel": 0.10427481810730044,
+    "boost": 0.3128244543219013,
+    "in_query": false
+   },
+   {
+    "term": "jesuit",
+    "word": "jesuítas",
+    "p_rel": 0.08942889786180135,
+    "boost": 0.268286693585404,
+    "in_query": false
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.08727686976207777,
+    "boost": 0.2618306092862333,
+    "in_query": false
+   },
+   {
+    "term": "mirocem",
+    "word": "mirocém",
+    "p_rel": 0.08506686862431166,
+    "boost": 0.25520060587293497,
+    "in_query": false
+   },
+   {
+    "term": "escrav",
+    "word": "escravos",
+    "p_rel": 0.07644777376641311,
+    "boost": 0.22934332129923934,
+    "in_query": true
+   },
+   {
+    "term": "diu",
+    "word": "diu",
+    "p_rel": 0.07410211509952705,
+    "boost": 0.22230634529858115,
+    "in_query": false
+   }
+  ]
+ }
+}

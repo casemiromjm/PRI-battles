@@ -24,6 +24,13 @@ def _make_llm_rerank(name: str, think: bool = False, num_ctx: int = 10240, **opt
         return LLMReranker(SolrParamSetRetriever("setup_b"), llm=OllamaClient(think=think, num_ctx=num_ctx), name=name, **options)
     return factory
 
+def _make_prf(name: str, **options: Any) -> Callable[[], Retriever]:
+    """setup_b with pseudo-relevance feedback (RM3). `options` are passed to PRFRetriever."""
+    def factory() -> Retriever:
+        from pri_battles.retrieval.prf import PRFRetriever
+        return PRFRetriever(param_set="setup_b", name=name, **options)
+    return factory
+
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
     "semantic_e5": _make_semantic("semantic_e5", "intfloat/multilingual-e5-base"),
@@ -35,6 +42,13 @@ CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
     "llm_rerank_p2": _make_llm_rerank("llm_rerank_p2", passages_per_battle=2, num_ctx=16384),
     "llm_rerank_rev": _make_llm_rerank("llm_rerank_rev", reverse_input=True),
     "llm_rerank_think": _make_llm_rerank("llm_rerank_think", think=True, num_ctx=16384),
+    # pseudo-relevance feedback: 10 feedback documents, 10 terms, lambda = 0.5 (original query weight)
+    "prf": _make_prf("prf", fb_docs=10, fb_terms=10, orig_weight=0.5),
+    # ablations of prf, changing one thing at a time
+    "prf_d5": _make_prf("prf_d5", fb_docs=5, fb_terms=10, orig_weight=0.5),
+    "prf_t20": _make_prf("prf_t20", fb_docs=10, fb_terms=20, orig_weight=0.5),
+    "prf_l07": _make_prf("prf_l07", fb_docs=10, fb_terms=10, orig_weight=0.7),
+    "prf_idf": _make_prf("prf_idf", fb_docs=10, fb_terms=10, orig_weight=0.5, idf=True),
     # "hybrid_rrf": lambda: HybridRRFRetriever(),
 }
 
