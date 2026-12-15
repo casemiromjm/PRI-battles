@@ -13,6 +13,7 @@ EMBEDDINGS_DIR = DATA_DIR / "embeddings"
 # Solr configs
 SOLR_DIR = ROOT / "solr"
 SCHEMA_PATH = SOLR_DIR / "schema.json"
+CHUNKS_SCHEMA_PATH = SOLR_DIR / "schema_chunks.json"
 SYNONYMS_PATH = SOLR_DIR / "synonyms_pt.txt"
 SETUPS_PATH = SOLR_DIR / "setups.json"
 QUERIES_PATH = SOLR_DIR / "queries.json"
@@ -27,8 +28,18 @@ TREC_DIR = EVAL_DIR / "trec"
 
 # Solr connection (can use .env in the future)
 SOLR_URL = os.environ.get("SOLR_URL", "http://localhost:8983/solr").rstrip("/")
-SOLR_CORE = os.environ.get("SOLR_CORE", "battles")
-SOLR_CORE_URL = f"{SOLR_URL}/{SOLR_CORE}"
-SOLR_SELECT_URL = f"{SOLR_CORE_URL}/select"
+SOLR_BATTLES_CORE = os.environ.get("SOLR_BATTLES_CORE", "battles")
+SOLR_CHUNKS_CORE = os.environ.get("SOLR_CHUNKS_CORE", "battles_chunks")
+SOLR_BATTLES_CORE_URL = f"{SOLR_URL}/{SOLR_BATTLES_CORE}"
+SOLR_SELECT_URL = f"{SOLR_BATTLES_CORE_URL}/select"
 
 DEFAULT_DEPTH = 20
+
+# EMBEDDINGS
+DEFAULT_MODEL = "intfloat/multilingual-e5-base"
+DEFAULT_MAX_WORDS = 220
+DEFAULT_OVERLAP_WORDS = 40
+
+# LLM (local, served by Ollama)
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+DEFAULT_LLM = os.environ.get("RERANK_LLM", "qwen3:8b")

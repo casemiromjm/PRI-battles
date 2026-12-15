@@ -1,0 +1,19 @@
+{
+  "add-field-type": [
+    {
+      "name": "knn_vector",
+      "class": "solr.DenseVectorField",
+      "vectorDimension": 768,
+      "similarityFunction": "cosine"
+    }
+  ],
+  "add-field": [
+    { "name": "battle_id", "type": "string", "stored": true },
+    { "name": "chunk_index", "type": "pint", "stored": true },
+    { "name": "name", "type": "string", "stored": true },
+    { "name": "wikipedia_url", "type": "string", "stored": true, "indexed": false, "docValues": false },
+    { "name": "chunk_text", "type": "string", "stored": true, "indexed": false, "docValues": false },
+    { "name": "vector", "type": "knn_vector", "stored": false, "indexed": true }
+  ],
+  "add-copy-field": []
+}

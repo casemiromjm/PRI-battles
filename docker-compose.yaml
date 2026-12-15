@@ -7,13 +7,10 @@ services:
         volumes:
             - ./data:/data
             - solr_data:/var/solr
-        # One core, `battles`: the battle is the retrieval unit (locations and commanders are
-        # folded into each battle document). precreate-core skips the core if it already exists.
-        # --user-managed: standalone mode (Solr 10 defaults to SolrCloud), same as solr-precreate.
         command:
             - bash
             - -c
-            - precreate-core battles && exec solr-foreground --user-managed
+            - precreate-core battles && precreate-core battles_chunks && exec solr-foreground --user-managed
         restart: unless-stopped
 
 volumes:
