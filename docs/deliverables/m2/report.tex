@@ -1,0 +1,884 @@
+%% PRI M.EIC 2026/27 - Milestone 2: Information Retrieval
+%% This report extends the M1 report (docs/deliverables/m1/report.tex): Sections 2-5 are the M1
+%% text, with the changes made after the M1 feedback (listed at the end of the Introduction);
+%% Section 6 is the revised version of the M1 information needs; Sections 7-9 are new in M2.
+%% Based on the ACM sample-sigconf.tex template (acmart class).
+%% Do NOT change margins, fonts or spacing (no \vspace tricks): the template must stay unmodified.
+%% Figures (vector PDF): data/figures/ (scripts/eda.py) and evaluation/figures/
+%% (scripts/evaluate.py); when compiling elsewhere (e.g. Overleaf), copy both folders' files next to
+%% this file in figures/.
+%% M2 numbers come from evaluation/results.md and evaluation/analysis/mm_check.md, and the metrics
+%% were confirmed with trec_eval -m all_trec (largest difference 0.00005).
+
+\documentclass[sigconf]{acmart}
+
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.multipart}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management: course report, no ACM license, DOI or ISBN
+\setcopyright{none}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+\acmConference[PRI 2026/27]{Information Processing and Retrieval}{2026/27}{Porto, Portugal}
+
+\definecolor{srcblue}{RGB}{190,215,255}
+\definecolor{steporange}{RGB}{255,200,130}
+\definecolor{outgreen}{RGB}{185,230,185}
+\definecolor{clsyellow}{RGB}{255,248,205}
+
+\graphicspath{{../../../data/figures/}{../../../evaluation/figures/}{figures/}}
+
+\begin{document}
+
+\title{Battles of Portugal and Brazil: A Document Collection and Two Retrieval Setups in Solr}
+\subtitle{Milestone 2: Information Retrieval (Group 33)}
+
+%% Authors
+\author{Casemiro Melo Jorge de Medeiros}
+\email{up202301897@up.pt}
+\affiliation{%
+  \institution{FEUP, University of Porto}
+  \city{Porto}
+  \country{Portugal}}
+
+\author{Jos\'{e} Sebasti\~{a}o Pereira Vizca\'{i}no}
+\email{up202305009@up.pt}
+\affiliation{%
+  \institution{FEUP, University of Porto}
+  \city{Porto}
+  \country{Portugal}}
+
+\author{Maria Carneiro de Sousa}
+\email{up202303834@up.pt}
+\affiliation{%
+  \institution{FEUP, University of Porto}
+  \city{Porto}
+  \country{Portugal}}
+
+\author{Vasco Nuno Pinhal Ferreira Alves}
+\email{up202304912@up.pt}
+\affiliation{%
+  \institution{FEUP, University of Porto}
+  \city{Porto}
+  \country{Portugal}}
+
+\renewcommand{\shortauthors}{}
+
+\begin{abstract}
+We are building a search system over the battles of Portugal and Brazil. In the first milestone we
+collected 238 battle articles from the Portuguese Wikipedia (283,948 words, 1,232 per article on
+average but a median of 480) and linked them to Wikidata and GeoNames to get their date, location
+and commanders; 98\% of the battles have a date, 90\% commanders and 84\% coordinates. In this
+second milestone we index the collection in Apache Solr, with the battle as the only retrieval unit
+and its location and commanders folded into it, and compare two retrieval setups on five
+information needs, revised so that most of them depend on what the text describes. Setup~A is a
+baseline with lowercase-only analysis; setup~B adds Portuguese stopwords, light stemming, accent
+folding, synonyms, the location and commander fields, boosts and a minimum-match rule. We pooled the
+top~20 results of both setups and judged 120 documents by hand. Contrary to our expectations, the
+baseline was better (MAP 0.72 vs.\ 0.61), mostly because B's minimum-match rule leaves out relevant
+documents that describe the same idea with other words.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10002951.10003317</concept_id>
+       <concept_desc>Information systems~Information retrieval</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002951.10003317.10003318</concept_id>
+       <concept_desc>Information systems~Document representation</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002951.10003317.10003359</concept_id>
+       <concept_desc>Information systems~Evaluation of retrieval results</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Information retrieval}
+\ccsdesc[300]{Information systems~Document representation}
+\ccsdesc[300]{Information systems~Evaluation of retrieval results}
+
+\keywords{information retrieval, document collection, Solr, query analysis, retrieval evaluation,
+Wikipedia, Wikidata, GeoNames}
+
+\maketitle
+
+%% ===============================================================
+\section{Introduction}
+%% ===============================================================
+Portugal and Brazil fought several hundred battles over more than a thousand years, from the
+Christian reconquest of the 9th century to the colonial wars of the 20th. Many of them are
+described only in the Portuguese Wikipedia, and what a reader wants to know is often not in any
+structured field: whether women fought, whether a storm decided the outcome, or whether enslaved
+people were among the soldiers. Questions like these need free-text search over the articles, and
+they are hard for a search engine, because the same idea is written in many ways (\emph{escravos},
+\emph{cativos}, \emph{libertos}, \emph{Lanceiros Negros}), the same person has several names
+(\emph{Wellesley}, \emph{Wellington}) and the texts mix old and new Portuguese spelling. At the same
+time, each battle has structured data (a date, a place and its commanders) that can complement the
+text. Our users are students, teachers and anyone interested in the history of the two countries.
+
+The goal of the project is a search system over this collection. In the first milestone (M1) we
+prepared the data: Section~\ref{sec:sources} presents the data sources, Section~\ref{sec:pipeline}
+the processing pipeline, Section~\ref{sec:model} the conceptual model and the documents and
+Section~\ref{sec:eda} the analysis of the collection. In this milestone (M2) we revised the
+information needs (Section~\ref{sec:needs}), indexed the collection in Apache Solr~\cite{solr}
+(Section~\ref{sec:indexing}), defined two retrieval setups (Section~\ref{sec:setups}) and evaluated
+them (Section~\ref{sec:evaluation}); Section~\ref{sec:future} presents the plans for the final
+system.
+
+\paragraph{Changes since M1.} Following the feedback on M1, we made these changes to the M1 part of
+the report:
+\begin{itemize}
+  \item \emph{Retrieval unit.} M1 had three types of documents (battles, locations and commanders).
+  Since all our information needs ask for battles, the battle is now the only retrieval unit, and the
+  data of its location and commanders is folded into it (Sections~\ref{sec:model}
+  and~\ref{sec:indexing}).
+  \item \emph{Information needs.} Most M1 needs could be answered by an exact criterion over the
+  metadata. We kept three of them, added two open needs that depend on the text, and dropped the
+  rest (Section~\ref{sec:needs}).
+  \item \emph{Presentation.} We cite the two Wikipedia list pages, the MediaWiki API and the tools we
+  used, the figures are now in vector format, the abstract and the motivation give more detail, and
+  short subsections were merged.
+\end{itemize}
+
+%% ===============================================================
+\section{Data Sources}
+\label{sec:sources}
+%% ===============================================================
+
+We searched the PRI list of suggested data sources, Kaggle and DBpedia for datasets about battles.
+The ones we found covered only well-known battles, were in English, or had no long text, so we
+built our own collection from the Portuguese Wikipedia, where many of these battles have their
+only article. The pages \emph{Lista de batalhas de Portugal}~\cite{listapt} and \emph{Lista de batalhas do
+Brasil}~\cite{listabr} define the subset: we kept every battle in their tables that has its own article (116 and
+145; 147 battles in the lists have no article).
+
+We combined three sources (Table~\ref{tab:sources}):
+\begin{itemize}
+  \item \textbf{Wikipedia (Portuguese)}~\cite{wikipedia} for the text of the battles, locations and
+  commanders, obtained through the MediaWiki API~\cite{mediawikiapi};
+  \item \textbf{Wikidata}~\cite{vrandecic2014wikidata} for the structured data of the battles
+  (date, location, coordinates and participants) and of the commanders (birth and death dates,
+  citizenship);
+  \item \textbf{GeoNames}~\cite{geonames} for the geography of the locations: present-day
+  country, region (district or state) and population.
+\end{itemize}
+
+\begin{table}[t]
+  \caption{Data sources.}
+  \label{tab:sources}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{12mm}>{\raggedright\arraybackslash}p{17mm}%
+                  >{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{15mm}@{}}
+    \toprule
+    Source & Format & Used & License \\
+    \midrule
+    Wikipedia & HTML (MediaWiki API, JSON) & 2 list pages, 238 battle articles, location and
+      commander articles & CC BY-SA 4.0 \\
+    Wikidata & JSON (Wikidata API) & battle, location, commander and country items & CC0 1.0 \\
+    GeoNames & TSV dumps & 236,020 places, 252 countries, first-level regions & CC BY 4.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Authority.} Wikipedia is written by volunteers and is not peer reviewed, but most of
+the articles we collected cite their sources. Wikidata is maintained by the same community and is
+widely used as a knowledge base. GeoNames is built from official geographic databases of each
+country. For each document we saved the exact Wikipedia and Wikidata revision used, so the
+collection can be checked and rebuilt.
+
+\paragraph{Data quality.} While building the collection we found some problems:
+\begin{itemize}
+  \item \emph{Not every entry in the lists is a battle.} 7 articles were removed because their
+  Wikidata type showed they were a war, a fictional battle, a cancelled battle, a fleet, a
+  defensive line, a date or a general article.
+  \item \emph{Duplicates.} Some entries point to the same article, and 3 battles are in both
+  lists. These were merged into a single document.
+  \item \emph{Missing dates.} 51 battles have no date on Wikidata, so we read the date from the
+  Wikipedia infobox and converted it to the same format (for example \emph{``19 -- 20 de fevereiro
+  de 1822''} becomes \texttt{1822-02-19/1822-02-20}). Only 4 battles have no date at all.
+  \item \emph{Missing commanders.} Most battles do not list their commanders on Wikidata, so we
+  took them from the links in the Wikipedia infobox. 23 battles still have no commanders.
+  \item \emph{Old countries.} Wikidata sometimes gives a country that no longer exists (for
+  example a former Portuguese colony), so we use GeoNames to get the present-day country.
+\end{itemize}
+All the battles have a Wikidata identifier and a location name, 98\% have a date, 90\%
+commanders and 84\% coordinates (Figure~\ref{fig:coverage}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{field_coverage.pdf}
+  \caption{Percentage of battle documents that have each structured field.}
+  \Description{Horizontal bar chart: Wikidata id 100\%, location name 100\%, date 98\%,
+  commanders 90\%, coordinates 84\%.}
+  \label{fig:coverage}
+\end{figure}
+
+
+%% ===============================================================
+\section{Data Preparation Pipeline}
+\label{sec:pipeline}
+%% ===============================================================
+
+The pipeline is shown in Figure~\ref{fig:pipeline}. The battles are selected from the two list
+pages, completed with Wikidata, and then used to build the location and commander documents.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      node distance=3.2mm and 3mm,
+      every node/.style={font=\scriptsize, align=center},
+      src/.style={draw, rounded corners, fill=srcblue, minimum height=6mm, text width=17mm},
+      pstep/.style={draw, fill=steporange, minimum height=6mm, text width=19mm},
+      pout/.style={draw, fill=outgreen, minimum height=6mm, text width=19mm},
+      >={Stealth[length=1.6mm]}]
+    \node[src] (lists) {Wikipedia list pages (PT, BR)};
+    \node[pstep, right=of lists] (scrape) {1. Read the list tables};
+    \node[pout, right=of scrape] (urls) {261 article links};
+    \node[pstep, below=of urls] (collect) {2. Get articles, link to Wikidata, remove non-battles};
+    \node[src, left=of collect] (wp) {Wikipedia + Wikidata};
+    \node[pout, below=of collect] (battles) {238 battles};
+    \node[pout, left=of battles] (excl) {7 removed};
+    \node[pstep, below=of battles] (locs) {3. Build locations};
+    \node[pstep, left=of locs] (cmds) {4. Build commanders};
+    \node[src, right=-1mm of locs, text width=12mm, xshift=3mm] (gn) {GeoNames};
+    \node[pout, below=of locs] (locout) {192 locations};
+    \node[pout, below=of cmds] (cmdout) {480 commanders};
+    \draw[->] (lists) -- (scrape);
+    \draw[->] (scrape) -- (urls);
+    \draw[->] (urls) -- (collect);
+    \draw[->] (wp) -- (collect);
+    \draw[->] (collect) -- (battles);
+    \draw[->] (collect) -- (excl);
+    \draw[->] (battles) -- (locs);
+    \draw[->] (battles) -- (cmds);
+    \draw[->] (gn) -- (locs);
+    \draw[->] (locs) -- (locout);
+    \draw[->] (cmds) -- (cmdout);
+  \end{tikzpicture}
+  \caption{Data processing pipeline. Blue: data sources; orange: processing steps; green: results.}
+  \Description{Flow diagram from the Wikipedia list pages to the battles, locations and
+  commanders collections.}
+  \label{fig:pipeline}
+\end{figure}
+
+\paragraph{Extraction and cleaning.} We read the tables of the two list pages. The tables do not all have the same columns, so we find
+the column with the battle name by its header (for example ``Batalha'' or ``Conflito'') and keep
+only the battles that link to an existing article. For each article we get its HTML and its
+Wikidata identifier, and we remove the articles whose Wikidata type shows they are not battles.
+
+From the text of each article we remove tables, references, image captions and the final sections
+(references, bibliography, see also, notes), because they are not useful for search. Articles
+reached through different list entries (redirects) are merged. Dates are normalised to ISO 8601
+dates or intervals, whether they come from Wikidata or from the infobox text.
+
+\paragraph{Linking the datasets.} Each Wikipedia article has the identifier of its Wikidata item, so the two sources are linked
+without having to match names. The location of a battle is its Wikidata ``location'' (or, if it
+has none, its country). Each location is matched to a GeoNames place by the GeoNames identifier
+stored in Wikidata or, if it has none, by the closest town to its coordinates (up to 50\,km
+away). The commanders are found directly on Wikidata, through the article that the infobox links
+to, or, as a last option, by searching the name on Wikidata; a search result is only accepted if
+there is exactly one person with that name who was alive at the date of the battle. The location
+and commander documents get the full text of their own Wikipedia article and a summary (the first
+paragraphs) of each of their battles.
+
+\paragraph{Tools and reproducibility.} The pipeline is written in Python~\cite{python}, with the libraries \texttt{requests}~\cite{requests},
+\texttt{BeautifulSoup}~\cite{beautifulsoup}, NumPy~\cite{harris2020numpy} and
+Matplotlib~\cite{hunter2007matplotlib}, and the whole collection is built with a single command
+(\texttt{uv run main.py}, using the \texttt{uv} package manager~\cite{uv}). All API responses are cached locally with their download time
+(248\,MB, including the GeoNames dumps), so the pipeline can be rerun without downloading everything; requests are spaced out to
+respect the API limits.
+
+%% ===============================================================
+\section{Conceptual Model}
+\label{sec:model}
+%% ===============================================================
+
+The conceptual model is shown in Figure~\ref{fig:model}. A battle happens at one location, and a
+location can have several battles. A battle can have several commanders and a commander can take
+part in several battles. A location can also be linked to a GeoNames place.
+
+Each battle also keeps the list it came from (PT or BR). This is not the same as where the battle
+happened: 48 battles of the Portuguese list were fought outside present-day Portugal, and 63
+battles of the Brazilian list outside Brazil.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      every node/.style={font=\scriptsize},
+      cls/.style={draw, rectangle split, rectangle split parts=2, fill=clsyellow,
+                  text width=25mm, align=left, inner sep=2pt}]
+    \node[cls] (b) {\textbf{Battle}\nodepart{second}
+      battle\_id (Wikidata)\\ name, date\\ source list (PT/BR)\\
+      text\\ source (URL, revisions)};
+    \node[cls, right=12mm of b, yshift=6mm] (l) {\textbf{Location}\nodepart{second}
+      location\_id, name\\ description, type\\ country, present country\\
+      coordinates, text};
+    \node[cls, below=4mm of l] (g) {\textbf{GeoNames place}\nodepart{second}
+      geonameid, name\\ region, population};
+    \node[cls, below=7mm of b] (c) {\textbf{Commander}\nodepart{second}
+      commander\_id, name\\ description\\ birth/death date\\ citizenship, text};
+    \draw (b.east) -- node[above, pos=0.15]{*} node[above, pos=0.85]{0..1}
+          node[below, midway, font=\tiny]{fought at} (l.west);
+    \draw (b.south) -- node[right, pos=0.2]{*} node[right, pos=0.8]{*}
+          node[left, midway, font=\tiny]{commanded by} (c.north);
+    \draw (l.south) -- node[right, pos=0.2]{*} node[right, pos=0.8]{0..1} (g.north);
+  \end{tikzpicture}
+  \caption{Conceptual model (UML class diagram).}
+  \Description{Battle is related to Location (many to at most one) and to Commander (many to
+  many); Location is related to at most one GeoNames place.}
+  \label{fig:model}
+\end{figure}
+
+\paragraph{Final document collection.} The final collection has three types of documents, stored as JSON Lines
+(Table~\ref{tab:collection}). The \textbf{battle} documents are the main ones: they have the
+structured fields (identifier, name, date, location, coordinates, commanders, source list) and the
+full text of the article as the unstructured field (Figure~\ref{fig:example}). The
+\textbf{location} and \textbf{commander} documents have their own structured fields, the full
+text of their Wikipedia article and the list of their battles, each with a short summary. Following the M1 feedback, these two types are no longer retrieval units:
+all our information needs ask for battles, so their data is folded into each battle document,
+which is the only document indexed (Section~\ref{sec:indexing}).
+
+\begin{table}[t]
+  \caption{The three types of documents.}
+  \label{tab:collection}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+                                  & Battles & Locations & Commanders \\
+    \midrule
+    Documents                     & 238     & 192       & 480        \\
+    Linked to Wikidata            & 238     & 170       & 412        \\
+    With coordinates / birth date & 200     & 161       & 367        \\
+    With article text             & 238     & 162       & 394        \\
+    Average words of text         & 1,232   & 2,794     & 1,411      \\
+    Average battles per document  & --      & 1.2       & 1.5        \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+{\scriptsize
+\begin{verbatim}
+{"battle_id": "Q1341972",
+ "name": "Batalha de Aljubarrota",
+ "date": "1385-08-14", "date_source": "wikidata",
+ "date_text": "14 de agosto de 1385",
+ "location": {"name": "Leiria",
+              "coordinates": [39.639, -8.844]},
+ "commanders": ["D. João I de Portugal",
+                "D. Nuno Álvares Pereira", ...],
+ "country": ["PT"],
+ "source": {"wikipedia_revision": 72786772,
+            "wikidata_revision": 2506065304, ...},
+ "unstructured_text": "A Batalha de Aljubarrota
+   decorreu no final da tarde de 14 de agosto ..."}
+\end{verbatim}}
+  \caption{A battle document (shortened).}
+  \Description{JSON record of the Battle of Aljubarrota with its identifier, name, date, location,
+  commanders, source list, source revisions and article text.}
+  \label{fig:example}
+\end{figure}
+
+%% ===============================================================
+\section{Data Characterization and Exploratory Analysis}
+\label{sec:eda}
+%% ===============================================================
+
+
+Of the 238 battles, 98 come only from the Portuguese list, 137 only from the Brazilian list and 3
+from both. The oldest battle is from 868 and the most recent from 1973, and more than half (127)
+are from the 19th century. 68 battles were fought in present-day Brazil and 47 in Portugal; the
+others were fought in 19 other countries, mostly in wars against neighbouring countries and
+overseas. Table~\ref{tab:collection} shows the size of each type of document.
+
+\subsection{Textual Analysis}
+For the analysis of the text we split it into words, in lowercase. When we mention ``content
+words'' we ignore a list of Portuguese stopwords and words with less than three letters.
+
+\paragraph{Document length.} The length of the documents varies a lot (Figure~\ref{fig:length}).
+The average is 1,232 words, but the median is only 480, because a few documents are very long (up
+to 15,442 words). 23 documents have fewer than 100 words. Battles from the Portuguese list have
+longer articles (median 623 words) than the ones from the Brazilian list (median 373).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{length_distribution.pdf}
+  \caption{Number of words per battle document.}
+  \Description{Histogram of words per document, concentrated below 1,000 words with a long tail
+  up to 15,000 words.}
+  \label{fig:length}
+\end{figure}
+
+\paragraph{Vocabulary and term metrics.} The battle documents have 283,948 words in total and
+21,628 different words, of which 9,868 (46\%) appear only once. Without stopwords, the most
+frequent words are \emph{batalha}, \emph{forças}, \emph{exército}, \emph{tropas} and
+\emph{general}. These words also appear in most documents (\emph{batalha} is in 193 of the 238
+documents), so their IDF is very low (0.21 for \emph{batalha}) and they will not help much to tell
+documents apart. On the other hand, 11,075 of the 21,392 content words appear in only one
+document, which gives them the highest possible IDF.
+
+\paragraph{Keywords by period and country.} To extract the keywords of each century and country we
+compared the document frequency of each word in its group with the rest of the collection. The results match the topics we
+expected: for example \emph{mouros} and \emph{almorávidas} for the 12th century, \emph{holandeses}
+and \emph{Pernambuco} for the 17th century, \emph{metralhadoras} and \emph{aviões} for the 20th
+century, \emph{Lisboa} and \emph{castelo} for Portugal, and \emph{Bahia} and \emph{Pernambuco} for
+Brazil. This means the text of the documents should be enough to answer queries about a period or
+a war.
+
+\subsection{Other Relevant Properties}
+\paragraph{Time.} The distribution of the battles over time shows that the two lists cover
+different periods: the Middle Ages appear almost only in the Portuguese list,
+and the 19th century is dominated by the wars of the Brazilian list.
+
+
+\paragraph{Locations and commanders.} 32 battles only have a country as their location (21 of
+them only ``Brasil'') and 16 have no country, so for these the place can only be found in the
+text. 155 of the 192 locations were linked to GeoNames. Each commander took part in 1.5 battles on
+average and 123 commanders took part in more than one; the most frequent are Arthur Wellesley (13
+battles), Bento Manuel Ribeiro (11) and Bernardino Caballero (10). 68 commanders could not be
+linked to Wikidata, so we only have their name.
+
+\paragraph{Main findings.} Ranking will have to account for the very different document lengths, and the shortest documents
+depend more on their structured fields. Other problems we expect are different names for the same
+person (\emph{Wellesley}, \emph{Wellington}) and the old and new Portuguese spelling.
+
+%% ===============================================================
+\section{Information Needs (Revised in M2)}
+\label{sec:needs}
+%% ===============================================================
+The users (Section~1) search for the battles of a person, a war or a region, or for battles where
+something specific happened, which can only be found in the text. In M1 we defined ten information
+needs. The M1 feedback pointed out that most of them were of a data retrieval nature, answered by an
+exact criterion over the metadata: for example, the battles of the Restoration War fought in
+Portugal are a date range and a country. We therefore revised them (Table~\ref{tab:needs}). We kept
+M1 needs 1, 6 and 8 (now 1, 2 and 3), added two open needs (4 and 5), and dropped the other seven:
+six could be answered by filters on the date, the place or the commanders, and the last one asked
+for commanders, not battles, which no longer matches our retrieval unit. Needs 3, 4 and 5 have no
+closed set of answers and depend only on what the text describes.
+Need~2 also uses the locations: three of its relevant battles mention Bahia or Pernambuco only
+through the region of their location. We are aware that need~1 is close to data retrieval, as most
+of its answer is the presence of D.~Afonso Henriques among the commanders, but we kept it because it
+is the only need that uses the commander fields, and the text is still needed to separate the
+battles he fought from those where he is only mentioned. Each need has a description and a
+narrative that defines relevance, as in TREC~\cite{voorhees2005trec}, and one free-text query, the
+same in both setups and without filters.
+
+\begin{table*}[t]
+  \caption{Information needs, their queries and the relevance criteria. Relevant: number of relevant
+  documents found in the pool.}
+  \label{tab:needs}
+  \scriptsize
+  \begin{tabular}{@{}rp{36mm}p{36mm}p{76mm}r@{}}
+    \toprule
+    \# & Information need (M1 number) & Query & Relevant / not relevant & Relevant \\
+    \midrule
+    1 & In which battles and sieges did D.~Afonso Henriques take part? (M1: 1)
+      & \emph{batalhas e cercos de D. Afonso Henriques}
+      & Battles or sieges where he commanded or fought. Not relevant: 12th century battles where he
+        is only mentioned (e.g.\ fought by others during his reign). & 8 \\
+    2 & Which battles were fought against the Dutch in Bahia and Pernambuco in the 17th century? (M1: 6)
+      & \emph{batalhas contra os holandeses na Bahia e em Pernambuco}
+      & Battles and sieges of the Dutch invasions in the Northeast of Brazil, on land or at sea,
+        and articles about the invasions as a whole. Not relevant: fights with the Dutch outside
+        Brazil. & 10 \\
+    3 & In which battles in Portugal or Brazil did women fight or defend a position? (M1: 8)
+      & \emph{mulheres combateram na batalha}
+      & Women fighting or defending a position, including legends like the Padeira de Aljubarrota.
+        Not relevant: women only as victims, hostages or people fleeing, or only encouraging the
+        men. & 9 \\
+    4 & In which battles did the weather, the sea or the terrain decisively influence the outcome? (new)
+      & \emph{tempestade chuva nevoeiro terreno decidiram a batalha}
+      & Storms, winds, rain, fog or the terrain change the course or the outcome of the battle. Not
+        relevant: descriptions of the weather or the landscape with no effect on the fighting. & 18 \\
+    5 & In which battles did enslaved people, freedmen or quilombolas fight? (new)
+      & \emph{escravos e libertos a combater}
+      & Enslaved people or freedmen fighting, including the Lanceiros Negros. Not relevant: slavery
+        mentioned only as economic or social context. & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+%% ===============================================================
+\section{Document Model and Indexing}
+\label{sec:indexing}
+%% ===============================================================
+As explained in Section~\ref{sec:model}, the \textbf{battle} is the only retrieval unit, and the
+data of its location and commanders is folded into it, so that a query can match a battle through the
+name of its region or of a commander even when the article does not mention them. The script
+\texttt{prepare\_solr.py} turns the JSON Lines collection into 238 Solr documents, and
+\texttt{index\_solr.py} applies the schema with the Schema API, loads the synonyms, stores the two
+setups and indexes the documents into one core. Solr~10.1 runs in Docker~\cite{docker}, and a single
+script (\texttt{startup.sh}) starts it and rebuilds the index, so the whole process can be repeated.
+
+Table~\ref{tab:fields} shows the indexed components. The text fields use our Portuguese field type
+(\texttt{text\_pt\_folded}, Section~\ref{sec:setups}). The article name and text are also copied to
+fields with a lowercase-only type for the baseline, so both setups query the same index. The
+structured fields are indexed as exact values (\texttt{string}), integers or coordinates, for
+filtering and faceting in M3; the date, the URL and the original date text are only stored. Not
+every battle has every field: 215 have commanders, 212 coordinates and 162 a region, which is why
+the text remains the main source of evidence. Ranking uses Solr's default BM25
+similarity~\cite{robertson2009bm25}.
+
+\begin{table}[t]
+  \caption{Indexed components of a battle document (22 fields, 5 copy fields).}
+  \label{tab:fields}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{17mm}%
+                  >{\raggedright\arraybackslash}p{13mm}>{\raggedright\arraybackslash}p{10mm}@{}}
+    \toprule
+    Fields & Type & Source & Setup \\
+    \midrule
+    \texttt{name}, \texttt{text} & Portuguese text & Wikipedia & B \\
+    \texttt{name\_basic}, \texttt{text\_basic} (copies) & lowercase text & Wikipedia & A \\
+    \texttt{location\_name}, \texttt{\_region}, \texttt{\_country}, \texttt{\_description}
+      & Portuguese text & Wikidata, GeoNames & B \\
+    \texttt{commanders} & Portuguese text & Wikidata, Wikipedia & B \\
+    \texttt{commander\_descriptions} & Portuguese text & Wikidata & -- \\
+    \texttt{country}, region, country and commander copies & string & lists, GeoNames & filters \\
+    \texttt{year\_start}, \texttt{year\_end} & integer & Wikidata & filters \\
+    \texttt{location\_coords} & coordinates & Wikidata & filters \\
+    \texttt{date}, \texttt{date\_text}, \texttt{wikipedia\_url} & stored only & Wikidata & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ===============================================================
+\section{Retrieval Setups}
+\label{sec:setups}
+%% ===============================================================
+Both setups use the eDisMax query parser, so users can type free text, and are stored in Solr as
+parameter sets, so a query only needs \texttt{useParams=setup\_a} or \texttt{setup\_b}. They receive
+exactly the same query text.
+
+\textbf{Setup A (baseline)} searches \texttt{name\_basic} and \texttt{text\_basic} with the same
+weight, any term may match (\texttt{q.op=OR}) and the only analysis is the standard tokenizer and
+lowercasing: no stopwords, stemming, accent folding or synonyms.
+
+\textbf{Setup B (tuned)} was designed with the problems found in M1 in mind. Its field type removes
+Portuguese stopwords, applies the light Portuguese stemmer~\cite{savoy2006light}, which removes
+plural and gender endings (\emph{escravos} $\rightarrow$ \emph{escrav}), and folds accents, so that
+\emph{indígenas} and \emph{indigenas} match. At query time a synonym filter expands 14 groups of
+equivalent terms before stemming (e.g.\ \emph{wellington}/\emph{wellesley},
+\emph{holandeses}/\emph{neerlandeses}/\emph{flamengos}, \emph{escravos}/\emph{escravizados}/%
+\emph{cativos}, \emph{tempestade}/\emph{temporal}); the parameter \texttt{sow=false} lets the
+filter see multi-word input. Words such as \emph{índios} are protected from stemming, which would
+otherwise reduce them and \emph{Índia} to the same term. B searches the name (boost 3), the
+commanders, location name and region (boost 2), the location country and description and the text
+(boost 1), and gives a phrase boost to documents where the query words appear close together in the
+name (5) or the text (2) (\texttt{pf}, \texttt{ps=3}). Finally, a minimum-match rule
+(\texttt{mm=2<-1 5<60\%}) requires that, for queries with three to five words, all but one match,
+and 60\% for longer ones, to favour precision. Figure~\ref{fig:demo} shows the analysis of a query
+and its results in both setups.
+
+\begin{figure}[t]
+  \centering
+{\scriptsize
+\begin{verbatim}
+q = "escravos e libertos a combater"
+B, query analysis of "escravos a combater":
+  tokens     escravos  a  combater
+  synonyms   cativos escravas escravizados escravos
+  stopwords  (a removed)
+  stemming   cativ escrav escravizad combater
+A: 238 matches               B: 7 matches
+ 1 Batalha de Diu             1 Batalha de Diu
+ 2 Batalha de Porongos        2 Batalha de Ourique
+ 3 Invasoes holandeses (BR)   3 Invasoes holandeses (BR)
+ 4 Batalha de Tuiuti          4 Batalha de Tuiuti
+ 5 Batalha de Chaul           5 Batalha da ilha Terceira
+\end{verbatim}}
+  \caption{Query analysis in setup B (Solr's analysis API) and top five results of both setups for
+  need 5.}
+  \Description{Text figure with the tokens produced by each analysis step for a query, and the
+  first five battles returned by setups A and B.}
+  \label{fig:demo}
+\end{figure}
+
+%% ===============================================================
+\section{Evaluation}
+\label{sec:evaluation}
+%% ===============================================================
+For each need, the top~20 results of both setups were pooled, giving 120 distinct documents (20 to
+28 per need), and every one was judged by hand against the narrative, with binary relevance; 55 were
+judged relevant. Documents outside the pool count as not relevant, so recall is relative to the
+documents found by at least one setup~\cite{manning2008ir}. We report P@5, P@10, average precision
+(AP) and its mean (MAP), nDCG@10~\cite{jarvelin2002ndcg} with binary gains, and 11-point
+interpolated precision-recall curves. As further measures from \texttt{trec\_eval}, we also computed
+R-Precision, the mean reciprocal rank (MRR), the 11-point average (an estimate of the area under the
+precision-recall curve) and bpref~\cite{buckley2004bpref}, which only uses judged documents and is
+therefore suited to incomplete judgments. Our evaluation script exports the judgments and the runs
+in TREC format, and every value was confirmed with the official \texttt{trec\_eval}
+tool~\cite{treceval}.
+
+\begin{table}[t]
+  \caption{Results per information need (A: baseline, B: tuned setup).}
+  \label{tab:results}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{P@5} & \multicolumn{2}{c}{P@10} & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{nDCG@10} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Need & A & B & A & B & A & B & A & B \\
+    \midrule
+    1 & 1.00 & 0.80 & 0.70 & 0.70 & 0.88 & 0.71 & 0.92 & 0.86 \\
+    2 & 1.00 & 1.00 & 0.80 & 0.90 & 0.96 & 0.90 & 0.87 & 0.94 \\
+    3 & 0.60 & 0.20 & 0.60 & 0.60 & 0.57 & 0.56 & 0.66 & 0.61 \\
+    4 & 0.40 & 0.60 & 0.60 & 0.60 & 0.44 & 0.55 & 0.61 & 0.64 \\
+    5 & 1.00 & 0.60 & 0.70 & 0.40 & 0.76 & 0.31 & 0.79 & 0.50 \\
+    \midrule
+    Mean & \textbf{0.80} & 0.64 & \textbf{0.68} & 0.64 & \textbf{0.72} & 0.61 & \textbf{0.77} & 0.71 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Other measures, mean over the five needs, and the post-hoc minimum-match variants of B.}
+  \label{tab:means}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Run & MAP & R-Prec & MRR & 11-pt avg. & bpref \\
+    \midrule
+    A & \textbf{0.72} & \textbf{0.71} & 1.00 & \textbf{0.76} & \textbf{0.70} \\
+    B & 0.61 & 0.67 & 1.00 & 0.68 & 0.60 \\
+    \midrule
+    B, \texttt{mm=50\%} & 0.68 & -- & -- & -- & 0.69 \\
+    B, \texttt{mm=1} & 0.67 & -- & -- & -- & 0.68 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{pr_mean.pdf}
+  \caption{Interpolated precision-recall curves, mean over the five information needs.}
+  \Description{Line chart of interpolated precision against recall for setups A and B; the curve of
+  A is above the curve of B at most recall levels.}
+  \label{fig:pr}
+\end{figure}
+
+\paragraph{Results.} Tables~\ref{tab:results} and~\ref{tab:means} and Figure~\ref{fig:pr} show that,
+contrary to what we expected, the baseline outperforms the tuned setup on average (MAP 0.72
+vs.\ 0.61), and every other measure agrees. Both setups have an MRR of 1.00, since their first
+result is relevant for every need, so the differences come from the ranks below the first. Setup B
+is better only on need~4 (natural conditions), where the synonyms and the stemming retrieve six
+relevant battles that A misses, and its top ten is better on need~2 (Dutch invasions). The largest
+difference is need~5 (enslaved people in combat), where B's AP drops to 0.31. B is far more
+selective than A: it matches between 7 and 28 documents per query, while A matches 229 to 238,
+because A keeps stopwords such as \emph{e} and \emph{a} and BM25 only gives them a low weight. For
+need~5, B matched only 7 documents (Figure~\ref{fig:demo}), so six relevant battles that A
+retrieved, such as the Battle of Porongos (second in A), could not be retrieved at all. The light
+stemmer does not help here, as it does not reduce verbs (\emph{combater} does not match
+\emph{combateram}). On need~3 (women in combat), both reach the same P@10, but B places four
+non-relevant documents in its top five, where women appear only as victims or bystanders.
+
+\paragraph{Analysis of the minimum match.} To check whether B's selectivity comes from its
+minimum-match rule, we re-ran B changing only that parameter and evaluated the results against the
+same judgments (Table~\ref{tab:means}). This is a post-hoc analysis, made after seeing the results;
+the new runs bring at most one unjudged document into each top~10, which counts as not relevant for
+AP but is ignored by bpref. With \texttt{mm=50\%}, MAP rises from 0.61 to 0.68 (need~5: 0.31 to 0.64;
+need~1: 0.71 to 0.79) and bpref from 0.60 to 0.69, against 0.70 for A. The minimum match therefore
+explains most of the gap, but not all of it: even without it, B stays slightly below A and its P@10
+does not change (0.64). Relaxing it also has a cost: on need~4, where B was better, removing the
+rule lowers its AP from 0.55 to 0.50. A strict matching rule only favours precision when the query
+words co-occur in the relevant documents, which is often not the case for open information needs,
+where the same idea is expressed with different words (\emph{escravos} vs.\ \emph{libertos}).
+
+%% ===============================================================
+\section{Conclusions and Future Work}
+\label{sec:future}
+%% ===============================================================
+In M1 we built a collection of 238 battles, 192 locations and 480 commanders by combining
+Wikipedia, Wikidata and GeoNames. In M2 we indexed the 238 battles in Solr as a single retrieval unit that includes their location and
+commanders, and compared a lowercase-only baseline with a setup tuned for Portuguese. The tuned
+setup helped when its synonyms matched the vocabulary of the relevant documents (need~4), but its
+minimum-match rule made it too strict for open needs, and on average the baseline was better. The
+main limitations of the evaluation are the small number of needs and the pooling, which only finds
+relevant documents retrieved by one of the setups.
+
+For the final search system (M3) we plan to: (1)~add semantic search with sentence
+embeddings and Solr's dense vector fields, combined with BM25, so that relevant documents that use
+different words can be found; (2)~replace the strict minimum match with a softer rule and improve
+the analysis of verbs and of old spellings; (3)~test query expansion with relevance feedback; and
+(4)~build a user interface with filters by period, country and map (using the year and coordinate
+fields already indexed), highlighted snippets and links to the articles. We will extend the
+evaluation with more needs and compare the new system with the two setups of this milestone.
+
+%% References are embedded so the report compiles without BibTeX (e.g. on Overleaf), as in M1.
+\begin{thebibliography}{21}
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[{Apache Software Foundation}(2026)]{solr}
+{Apache Software Foundation}. 2026.
+\newblock Apache Solr 10.1.
+\newblock \url{https://solr.apache.org}.
+\newblock Accessed November 2026.
+
+\bibitem[{Astral}(2026)]{uv}
+{Astral}. 2026.
+\newblock uv: Python Package and Project Manager.
+\newblock \url{https://docs.astral.sh/uv/}.
+\newblock Accessed October 2026.
+
+\bibitem[Buckley and Voorhees(2004)]{buckley2004bpref}
+Chris Buckley and Ellen~M. Voorhees. 2004.
+\newblock \showarticletitle{Retrieval Evaluation with Incomplete Information}.
+\newblock In \emph{Proceedings of the 27th Annual International ACM SIGIR Conference on Research and
+  Development in Information Retrieval}. ACM, 25--32.
+\newblock \url{https://doi.org/10.1145/1008992.1009000}
+
+\bibitem[{Docker Inc.}(2026)]{docker}
+{Docker Inc.} 2026.
+\newblock Docker.
+\newblock \url{https://www.docker.com}.
+\newblock Accessed November 2026.
+
+\bibitem[{GeoNames}(2026)]%
+        {geonames}
+\bibfield{author}{\bibinfo{person}{{GeoNames}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{GeoNames Geographical Database}.
+\newblock \bibinfo{howpublished}{\url{https://www.geonames.org}}.
+\newblock
+\newblock
+\shownote{Accessed October 2026}.
+
+\bibitem[Harris et~al.(2020)]{harris2020numpy}
+Charles~R. Harris, K.~Jarrod Millman, St\'{e}fan~J. van~der Walt, et~al. 2020.
+\newblock \showarticletitle{Array Programming with NumPy}.
+\newblock \emph{Nature} 585 (2020), 357--362.
+\newblock \url{https://doi.org/10.1038/s41586-020-2649-2}
+
+\bibitem[Hunter(2007)]{hunter2007matplotlib}
+John~D. Hunter. 2007.
+\newblock \showarticletitle{Matplotlib: A 2D Graphics Environment}.
+\newblock \emph{Computing in Science \& Engineering} 9, 3 (2007), 90--95.
+\newblock \url{https://doi.org/10.1109/MCSE.2007.55}
+
+\bibitem[J\"{a}rvelin and Kek\"{a}l\"{a}inen(2002)]{jarvelin2002ndcg}
+Kalervo J\"{a}rvelin and Jaana Kek\"{a}l\"{a}inen. 2002.
+\newblock \showarticletitle{Cumulated Gain-Based Evaluation of IR Techniques}.
+\newblock \emph{ACM Transactions on Information Systems} 20, 4 (2002), 422--446.
+\newblock \url{https://doi.org/10.1145/582415.582418}
+
+\bibitem[Manning et~al.(2008)]{manning2008ir}
+Christopher~D. Manning, Prabhakar Raghavan, and Hinrich Sch\"{u}tze. 2008.
+\newblock \emph{Introduction to Information Retrieval}.
+\newblock Cambridge University Press.
+
+\bibitem[{MediaWiki}(2026)]{mediawikiapi}
+{MediaWiki}. 2026.
+\newblock MediaWiki Action API.
+\newblock \url{https://www.mediawiki.org/wiki/API:Main_page}.
+\newblock Accessed October 2026.
+
+\bibitem[{NIST}(2026)]{treceval}
+{NIST}. 2026.
+\newblock trec\_eval: Evaluation Software for TREC.
+\newblock \url{https://github.com/usnistgov/trec_eval}.
+\newblock Accessed November 2026.
+
+\bibitem[{Python Software Foundation}(2026)]{python}
+{Python Software Foundation}. 2026.
+\newblock Python.
+\newblock \url{https://www.python.org}.
+\newblock Accessed October 2026.
+
+\bibitem[Reitz(2026)]{requests}
+Kenneth Reitz. 2026.
+\newblock Requests: HTTP for Humans.
+\newblock \url{https://requests.readthedocs.io}.
+\newblock Accessed October 2026.
+
+\bibitem[Richardson(2026)]{beautifulsoup}
+Leonard Richardson. 2026.
+\newblock Beautiful Soup.
+\newblock \url{https://www.crummy.com/software/BeautifulSoup/}.
+\newblock Accessed October 2026.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza. 2009.
+\newblock \showarticletitle{The Probabilistic Relevance Framework: BM25 and Beyond}.
+\newblock \emph{Foundations and Trends in Information Retrieval} 3, 4 (2009), 333--389.
+\newblock \url{https://doi.org/10.1561/1500000019}
+
+\bibitem[Savoy(2006)]{savoy2006light}
+Jacques Savoy. 2006.
+\newblock \showarticletitle{Light Stemming Approaches for the French, Portuguese, German and
+  Hungarian Languages}.
+\newblock In \emph{Proceedings of the 2006 ACM Symposium on Applied Computing}. ACM, 1031--1035.
+\newblock \url{https://doi.org/10.1145/1141277.1141523}
+
+\bibitem[Voorhees and Harman(2005)]%
+        {voorhees2005trec}
+\bibfield{editor}{\bibinfo{person}{Ellen~M. Voorhees} {and}
+  \bibinfo{person}{Donna~K. Harman}} (Eds.). \bibinfo{year}{2005}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{TREC: Experiment and Evaluation in
+  Information Retrieval}}.
+\newblock \bibinfo{publisher}{MIT Press}, \bibinfo{address}{Cambridge, MA}.
+\newblock
+
+\bibitem[Vrande\v{c}i\'{c} and Kr\"{o}tzsch(2014)]%
+        {vrandecic2014wikidata}
+\bibfield{author}{\bibinfo{person}{Denny Vrande\v{c}i\'{c}} {and}
+  \bibinfo{person}{Markus Kr\"{o}tzsch}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Wikidata: A Free Collaborative Knowledgebase}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{57},
+  \bibinfo{number}{10} (\bibinfo{year}{2014}), \bibinfo{pages}{78--85}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/2629489}
+\showDOI{\tempurl}
+
+\bibitem[{Wikipedia contributors}(2026)]%
+        {wikipedia}
+\bibfield{author}{\bibinfo{person}{{Wikipedia contributors}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Wikipédia, a enciclopédia livre}.
+\newblock \bibinfo{howpublished}{\url{https://pt.wikipedia.org}}.
+\newblock
+\newblock
+\shownote{Accessed October 2026}.
+
+\bibitem[{Wikipedia contributors}(2026a)]{listabr}
+{Wikipedia contributors}. 2026a.
+\newblock Lista de batalhas do Brasil.
+\newblock \url{https://pt.wikipedia.org/wiki/Lista_de_batalhas_do_Brasil}.
+\newblock Accessed October 2026.
+
+\bibitem[{Wikipedia contributors}(2026b)]{listapt}
+{Wikipedia contributors}. 2026b.
+\newblock Lista de batalhas de Portugal.
+\newblock \url{https://pt.wikipedia.org/wiki/Lista_de_batalhas_de_Portugal}.
+\newblock Accessed October 2026.
+
+\end{thebibliography}
+
+\end{document}
