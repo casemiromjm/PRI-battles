@@ -31,11 +31,27 @@ def _make_prf(name: str, **options: Any) -> Callable[[], Retriever]:
         return PRFRetriever(param_set="setup_b", name=name, **options)
     return factory
 
+def _make_cross_encoder(name: str, model_name: str, **options: Any) -> Callable[[], Retriever]:
+    """setup_b candidates reranked by a pretrained pair-scoring cross-encoder."""
+    def factory() -> Retriever:
+        from pri_battles.retrieval.cross_encoder import CrossEncoderReranker
+        return CrossEncoderReranker(
+            SolrParamSetRetriever("setup_b"), model_name=model_name, name=name, **options
+        )
+    return factory
+
 # Register custom M3 retrievers as lazy factories so heavy ML models only load on demand:
 CUSTOM_RETRIEVERS: dict[str, Callable[[], Retriever]] = {
     "semantic_e5": _make_semantic("semantic_e5", "intfloat/multilingual-e5-base"),
     "semantic_e5_w80": _make_semantic("semantic_e5_w80", "intfloat/multilingual-e5-base"),
     "semantic_minilm": _make_semantic("semantic_minilm", "all-MiniLM-L6-v2"),
+    # Both are pretrained multilingual relevance rerankers; same pipeline for model comparison.
+    "cross_encoder_bge_m3": _make_cross_encoder(
+        "cross_encoder_bge_m3", "BAAI/bge-reranker-v2-m3"
+    ),
+    "cross_encoder_gte_multi": _make_cross_encoder(
+        "cross_encoder_gte_multi", "Alibaba-NLP/gte-multilingual-reranker-base"
+    ),
     "llm_rerank": _make_llm_rerank("llm_rerank"),
     # ablations of llm_rerank, changing one thing at a time
     "llm_rerank_c10": _make_llm_rerank("llm_rerank_c10", candidates=10),
