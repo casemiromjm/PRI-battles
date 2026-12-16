@@ -90,7 +90,7 @@ def list_all_battles() -> dict:
 @app.get("/api/search")
 def search(
     q: str = Query(..., min_length=1, description="User search query"),
-    retriever: str = Query("setup_b", description="Registered retriever name"),
+    retriever: str = Query("prf", description="Registered retriever name"),
     top_k: int = Query(DEFAULT_DEPTH, ge=0, le=500, description="Max results (0 = all)"),
 ) -> dict:
 

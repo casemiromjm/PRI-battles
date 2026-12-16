@@ -28,7 +28,7 @@ async function loadRetrievers() {
             const opt = document.createElement("option");
             opt.value = r.id;
             opt.textContent = r.label;
-            if (r.id === "setup_b") opt.selected = true;
+            if (r.id === "prf") opt.selected = true;
             retrieverEl.appendChild(opt);
         }
         updateDescription();
