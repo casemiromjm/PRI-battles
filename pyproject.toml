@@ -12,10 +12,12 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "bs4>=0.0.2",
+    "fastapi>=0.167.0",
     "matplotlib>=3.11.2",
     "pytrec-eval-terrier>=0.5.11",
     "requests>=2.34.2",
     "sentence-transformers",
+    "uvicorn>=0.56.0",
 ]
 
 [build-system]

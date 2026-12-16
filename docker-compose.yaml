@@ -13,5 +13,24 @@ services:
             - precreate-core battles && precreate-core battles_chunks && exec solr-foreground --user-managed
         restart: unless-stopped
 
+    ollama:
+        image: ollama/ollama:latest
+        container_name: ollama
+        profiles: ["llm"]
+        ports:
+            - "11434:11434"
+        volumes:
+            - ollama_data:/root/.ollama
+        restart: unless-stopped
+        # Uncomment on Linux with an NVIDIA GPU + nvidia-container-toolkit:
+        # deploy:
+        #     resources:
+        #         reservations:
+        #             devices:
+        #                 - driver: nvidia
+        #                   count: all
+        #                   capabilities: [gpu]
+
 volumes:
-  solr_data:
+    solr_data:
+    ollama_data:
