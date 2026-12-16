@@ -4,6 +4,7 @@ from functools import lru_cache
 from fastapi import FastAPI, Query, HTTPException
 
 from pri_battles.retrieval import get_retriever, Retriever, list_retrievers
+from pri_battles.retrieval.prf import PRFRetriever
 from pri_battles.config import DEFAULT_DEPTH, ROOT
 
 app = FastAPI(title="Battle Search API")
@@ -20,7 +21,13 @@ ALLOWED_IDS = {r["id"] for r in UI_RETRIEVERS}
 # TODO: the retriever choice should be temporary for a better UX
 @lru_cache(maxsize=8)
 def _load_retriever(name: str) -> Retriever:
-    return get_retriever(name)
+    ret = get_retriever(name)
+
+    if isinstance(ret, PRFRetriever):
+        # make prf stop writing prf_terms
+        ret.terms_dir = None
+
+    return ret
 
 @app.get("/api/retrievers")
 def list_all_retrievers() -> dict[str, list[dict[str, str]]]:
