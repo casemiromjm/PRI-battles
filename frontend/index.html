@@ -4,36 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Battles of Portugal &amp; Brazil</title>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    />
     <link rel="stylesheet" href="styles.css" />
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+        defer
+    ></script>
+    <script src="map.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 <body>
-    <h1>Battles of Portugal &amp; Brazil</h1>
+    <header class="topbar">
+        <h1>Battles of Portugal &amp; Brazil</h1>
 
-    <form id="search-form">
-        <div class="search-row">
-            <input id="query" type="search" placeholder="Search battles..." required autofocus />
-            <button id="submit-btn" type="submit">Search</button>
-        </div>
-        <div class="filters">
-            <label class="filter">
-                <span>Retriever</span>
-                <select id="retriever" aria-label="Retriever"></select>
-            </label>
-            <label class="filter">
-                <span>Results</span>
-                <select id="top-k" aria-label="Max results">
-                    <option value="10">Top 10</option>
-                    <option value="20" selected>Top 20</option>
-                    <option value="50">Top 50</option>
-                    <option value="0">All</option>
-                </select>
-            </label>
-        </div>
-    </form>
+        <form id="search-form">
+            <div class="search-row">
+                <input id="query" type="search" placeholder="Search battles..." required autofocus />
+                <button id="submit-btn" type="submit">Search</button>
+                <button id="clear-btn" type="button" class="secondary" hidden>Clear</button>
+            </div>
+            <div class="filters">
+                <label class="filter">
+                    <span>Retriever</span>
+                    <select id="retriever" aria-label="Retriever"></select>
+                </label>
+                <label class="filter">
+                    <span>Results</span>
+                    <select id="top-k" aria-label="Max results">
+                        <option value="10">Top 10</option>
+                        <option value="20" selected>Top 20</option>
+                        <option value="50">Top 50</option>
+                        <option value="0">All</option>
+                    </select>
+                </label>
+                <label class="filter checkbox-filter">
+                    <input id="show-others" type="checkbox" checked />
+                    <span>Show other battles on map</span>
+                </label>
+            </div>
+        </form>
 
-    <p id="retriever-desc" class="muted"></p>
-    <div id="status" class="muted"></div>
-    <ol id="results"></ol>
+        <p id="retriever-desc" class="muted"></p>
+    </header>
+
+    <main class="workspace">
+        <section class="results-pane">
+            <div id="status" class="muted">Explore all battles on the map or enter a query above.</div>
+            <ol id="results"></ol>
+        </section>
+
+        <section class="map-pane">
+            <div class="map-toolbar">
+                <span id="map-status" class="muted">Loading map...</span>
+                <div class="map-presets">
+                    <button type="button" class="chip" data-preset="all">All</button>
+                    <button type="button" class="chip" data-preset="pt">Portugal</button>
+                    <button type="button" class="chip" data-preset="br">Brazil</button>
+                    <button type="button" class="chip" data-preset="results" id="fit-results-btn" hidden>Fit results</button>
+                </div>
+            </div>
+            <div id="map"></div>
+            <div class="map-legend">
+                <span><i class="dot dot-all"></i> Battle (explore)</span>
+                <span><i class="dot dot-result"></i> Search result (ranked)</span>
+                <span><i class="dot dot-dim"></i> Non-matching battle</span>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

@@ -3,9 +3,10 @@ from functools import lru_cache
 
 from fastapi import FastAPI, Query, HTTPException
 
+from pri_battles.config import DEFAULT_DEPTH, ROOT, SOLR_BATTLES_CORE
 from pri_battles.retrieval import get_retriever, Retriever, list_retrievers
 from pri_battles.retrieval.prf import PRFRetriever
-from pri_battles.config import DEFAULT_DEPTH, ROOT
+from pri_battles.solr_client import SolrClient
 
 app = FastAPI(title="Battle Search API")
 
@@ -33,6 +34,58 @@ def _load_retriever(name: str) -> Retriever:
 def list_all_retrievers() -> dict[str, list[dict[str, str]]]:
     registered = set(list_retrievers())
     return {"retriever": [r for r in UI_RETRIEVERS if r["id"] in registered]}
+
+
+@app.get("/api/battles")
+def list_all_battles() -> dict:
+    """Return all indexed battles with coordinates and metadata for map exploration."""
+    client = SolrClient(core=SOLR_BATTLES_CORE)
+    try:
+        resp = client.select(
+            {
+                "q": "*:*",
+                "rows": 500,
+                "fl": (
+                    "id,name,wikipedia_url,country,date,date_text,year_start,year_end,"
+                    "location_name,location_region,location_country,location_coords,commanders"
+                ),
+            }
+        )
+    except SystemExit as e:
+        raise HTTPException(status_code=503, detail=str(e)) from e
+
+    battles = []
+    geolocated = 0
+    for doc in resp["docs"]:
+        lat, lon = None, None
+        raw_coords = doc.get("location_coords")
+        if raw_coords and "," in raw_coords:
+            parts = raw_coords.split(",", 1)
+            try:
+                lat, lon = float(parts[0]), float(parts[1])
+                geolocated += 1
+            except ValueError:
+                pass
+        battles.append(
+            {
+                "id": doc["id"],
+                "name": doc["name"],
+                "url": doc.get("wikipedia_url", ""),
+                "country": doc.get("country", []),
+                "date": doc.get("date"),
+                "date_text": doc.get("date_text"),
+                "year_start": doc.get("year_start"),
+                "year_end": doc.get("year_end"),
+                "location_name": doc.get("location_name"),
+                "location_region": doc.get("location_region"),
+                "location_country": doc.get("location_country"),
+                "commanders": doc.get("commanders", []),
+                "lat": lat,
+                "lon": lon,
+            }
+        )
+
+    return {"total": len(battles), "geolocated": geolocated, "battles": battles}
 
 @app.get("/api/search")
 def search(
