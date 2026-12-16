@@ -38,7 +38,7 @@ def list_all_retrievers() -> dict[str, list[dict[str, str]]]:
 def search(
     q: str = Query(..., min_length=1, description="User search query"),
     retriever: str = Query("setup_b", description="Registered retriever name"),
-    top_k: int = Query(DEFAULT_DEPTH, ge=1, le=100),
+    top_k: int = Query(DEFAULT_DEPTH, ge=0, le=500, description="Max results (0 = all)"),
 ) -> dict:
 
     if retriever not in ALLOWED_IDS:
@@ -54,8 +54,10 @@ def search(
     except (SystemExit, RuntimeError, OSError) as err:
         raise HTTPException(status_code=503, detail=str(err)) from err
 
+    effective_top_k = 300 if top_k == 0 else top_k
+
     try:
-        resp = ret.search(q.strip(), top_k=top_k)
+        resp = ret.search(q.strip(), top_k=effective_top_k)
     except SystemExit as e:
         raise HTTPException(status_code=503, detail=str(e)) from e
 

@@ -1,6 +1,7 @@
 const form = document.getElementById("search-form");
 const queryEl = document.getElementById("query");
 const retrieverEl = document.getElementById("retriever");
+const topKEl = document.getElementById("top-k");
 const submitBtn = document.getElementById("submit-btn");
 const descEl = document.getElementById("retriever-desc");
 const statusEl = document.getElementById("status");
@@ -45,7 +46,7 @@ form.addEventListener("submit", async (e) => {
 
     const t0 = performance.now();
     try {
-    const params = new URLSearchParams({ q, retriever: retrieverEl.value, top_k: "20" });
+    const params = new URLSearchParams({ q, retriever: retrieverEl.value, top_k: topKEl.value });
     const res = await fetch(`/api/search?${params}`);
     const data = await res.json();
     const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
@@ -55,7 +56,15 @@ form.addEventListener("submit", async (e) => {
         return;
     }
 
-    statusEl.textContent = `${data.num_found} results (${selectedLabel}, ${elapsed}s)`;
+    const shown = data.results.length;
+    const total = Math.max(data.num_found, shown);
+    if (shown === 0) {
+        statusEl.textContent = `0 results (${selectedLabel}, ${elapsed}s)`;
+    } else if (shown === total) {
+        statusEl.textContent = `Showing all ${shown} results (${selectedLabel}, ${elapsed}s)`;
+    } else {
+        statusEl.textContent = `Showing ${shown} of ${total} results (${selectedLabel}, ${elapsed}s)`;
+    }
     for (const hit of data.results) {
         const li = document.createElement("li");
         if (hit.url) {

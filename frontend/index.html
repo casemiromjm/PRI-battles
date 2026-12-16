@@ -11,9 +11,25 @@
     <h1>Battles of Portugal &amp; Brazil</h1>
 
     <form id="search-form">
-    <input id="query" type="search" placeholder="Search battles..." required autofocus />
-    <select id="retriever"></select>
-    <button id="submit-btn" type="submit">Search</button>
+        <div class="search-row">
+            <input id="query" type="search" placeholder="Search battles..." required autofocus />
+            <button id="submit-btn" type="submit">Search</button>
+        </div>
+        <div class="filters">
+            <label class="filter">
+                <span>Retriever</span>
+                <select id="retriever" aria-label="Retriever"></select>
+            </label>
+            <label class="filter">
+                <span>Results</span>
+                <select id="top-k" aria-label="Max results">
+                    <option value="10">Top 10</option>
+                    <option value="20" selected>Top 20</option>
+                    <option value="50">Top 50</option>
+                    <option value="0">All</option>
+                </select>
+            </label>
+        </div>
     </form>
 
     <p id="retriever-desc" class="muted"></p>

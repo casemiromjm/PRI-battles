@@ -8,8 +8,34 @@ body {
 
 form {
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.75rem;
     margin-bottom: 0.5rem;
+}
+
+.search-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.filter select {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.9rem;
 }
 
 input[type="search"] {
