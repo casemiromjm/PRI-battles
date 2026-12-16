@@ -43,7 +43,7 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 1	Q2887851	Batalha do Ameixial	semantic_minilm:17	0			https://pt.wikipedia.org/wiki/Batalha_do_Ameixial
 1	Q1953346	Batalha do Cabo Rachado	cross_encoder_bge_m3:19,cross_encoder_gte_multi:17,prf:17,prf_d5:17,prf_idf:19,prf_l07:17,prf_t20:19,setup_b:18	0			https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Rachado
 1	Q19019163	Invasões holandesas no Brasil	semantic_e5:18,semantic_e5_w80:17	0			https://pt.wikipedia.org/wiki/Invasões_holandesas_no_Brasil
-1	Q3099190	Batalha Naval de Vila Franca	setup_a:18	0			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
+1	Q3099190	Batalha Naval de Vila Franca	setup_a:18	1			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
 1	Q138199745	Batalha de Itararé	semantic_minilm:18	0			https://pt.wikipedia.org/wiki/Batalha_de_Itararé
 1	Q4871321	Batalha do Jenipapo	semantic_e5_w80:18	0			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
 1	Q4087480	Batalha de Chaul	semantic_e5:19,setup_a:19	0			https://pt.wikipedia.org/wiki/Batalha_de_Chaul
@@ -88,12 +88,12 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 2	Q1752752	Batalha de Ambuíla	prf:19,prf_d5:15,prf_idf:16,prf_l07:20,prf_t20:20,setup_a:15	0			https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
 2	Q2733432	Batalha de São Mamede	semantic_minilm:15	0			https://pt.wikipedia.org/wiki/Batalha_de_São_Mamede
 2	Q9651130	Batalha de Vatalandi	semantic_minilm:16	0			https://pt.wikipedia.org/wiki/Batalha_de_Vatalandi
-2	Q2092338	Batalha de Suvali	prf_d5:17,prf_idf:17				https://pt.wikipedia.org/wiki/Batalha_de_Suvali
+2	Q2092338	Batalha de Suvali	prf_d5:17,prf_idf:17	0			https://pt.wikipedia.org/wiki/Batalha_de_Suvali
 2	Q18485256	Cerco de Piratininga	semantic_e5:19,semantic_e5_w80:17	0			https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
 2	Q2984839	Desastre de Naulila	semantic_e5:17	0			https://pt.wikipedia.org/wiki/Combate_de_Naulila
 2	Q4087480	Batalha de Chaul	semantic_minilm:18	0			https://pt.wikipedia.org/wiki/Batalha_de_Chaul
 2	Q4871321	Batalha do Jenipapo	setup_a:18	0			https://pt.wikipedia.org/wiki/Batalha_do_Jenipapo
-2	Q815177	Cerco de Lisboa (1147)	prf_d5:19,prf_idf:20				https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
+2	Q815177	Cerco de Lisboa (1147)	prf_d5:19,prf_idf:20	0			https://pt.wikipedia.org/wiki/Cerco_de_Lisboa_(1147)
 2	Q2387020	Batalha de Sarandi	semantic_minilm:20	0			https://pt.wikipedia.org/wiki/Batalha_de_Sarandi
 2	Q2888296	Conquista de Ceuta	semantic_e5:20,semantic_e5_w80:20	0			https://pt.wikipedia.org/wiki/Conquista_de_Ceuta
 2	Q2597500	Revolta dos 18 do Forte de Copacabana	setup_a:20	0			https://pt.wikipedia.org/wiki/Revolta_dos_18_do_Forte_de_Copacabana
@@ -135,15 +135,15 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 3	Q2480544	Batalha do Passo do Rosário	cross_encoder_bge_m3:11,cross_encoder_gte_multi:14,prf:14,prf_d5:18,prf_idf:14,prf_l07:13,prf_t20:17,setup_a:19,setup_b:14	0		 rio Santa Maria	https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
 3	Q18485256	Cerco de Piratininga	cross_encoder_bge_m3:20,cross_encoder_gte_multi:20,prf_d5:17,prf_idf:13,prf_l07:11,prf_t20:13,setup_a:11,setup_b:11	0		arrombar as portas da igreja onde as mulheres índias	https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
 3	Q8244028	Batalha de Arroyo Grande (1818)	semantic_e5:12	0			https://pt.wikipedia.org/wiki/Batalha_de_Arroyo_Grande_(1818)
-3	Q135440773	Batalha de Ybytymí	prf:12				https://pt.wikipedia.org/wiki/Batalha_de_Ybytymí
+3	Q135440773	Batalha de Ybytymí	prf:12	1		alistamento voluntário de mulheres, local ocupado pelas forças brasileiras	https://pt.wikipedia.org/wiki/Batalha_de_Ybytymí
 3	Q124485717	Batalha do Cabo Espichel	semantic_minilm:13	0			https://pt.wikipedia.org/wiki/Batalha_do_Cabo_Espichel
 3	Q18500023	Batalha das Toninhas	semantic_e5:14	0			https://pt.wikipedia.org/wiki/Batalha_das_Toninhas
 3	Q4087429	Batalha de Cananor	semantic_minilm:14	0			https://pt.wikipedia.org/wiki/Batalha_de_Cananor
 3	Q135455939	Batalha de Itapytanguá	prf_idf:20,semantic_e5:20,semantic_e5_w80:14	0			https://pt.wikipedia.org/wiki/Batalha_de_Itapytanguá
 3	Q9651083	Batalha de Porongos	cross_encoder_bge_m3:17,cross_encoder_gte_multi:16,prf:18,prf_d5:14,prf_l07:15,prf_t20:18,setup_a:18,setup_b:15	0			https://pt.wikipedia.org/wiki/Massacre_de_Porongos
-3	Q2305019	Batalha de Curupaiti	prf_t20:15				https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti
-3	Q5722546	Batalha de Lomas Valentinas	prf_idf:15				https://pt.wikipedia.org/wiki/Batalha_de_Lomas_Valentinas
-3	Q18417118	Batalha de Tuyú Cué	prf:15,prf_idf:16				https://pt.wikipedia.org/wiki/Batalha_de_Tuyú_Cué
+3	Q2305019	Batalha de Curupaiti	prf_t20:15	1		alistamento e apoio voluntário de mulheres, local ocupado pelas forças brasileiras	https://pt.wikipedia.org/wiki/Batalha_de_Curupaiti
+3	Q5722546	Batalha de Lomas Valentinas	prf_idf:15	0			https://pt.wikipedia.org/wiki/Batalha_de_Lomas_Valentinas
+3	Q18417118	Batalha de Tuyú Cué	prf:15,prf_idf:16	0			https://pt.wikipedia.org/wiki/Batalha_de_Tuyú_Cué
 3	Q2890551	Batalha do Nive	semantic_minilm:15	0			https://pt.wikipedia.org/wiki/Batalha_do_Nive
 3	Q714196	Ofensiva da primavera de 1945 na Itália	setup_a:15	0			https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
 3	Q1088364	Batalha de La Lys	semantic_minilm:16	0			https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
@@ -208,29 +208,29 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 4	Q2745716	Revolta Paulista de 1924	semantic_e5:11	0			https://pt.wikipedia.org/wiki/Revolta_Paulista_de_1924
 4	Q3775020	Batalha de Jataí	semantic_e5:14,semantic_e5_w80:13	0			https://pt.wikipedia.org/wiki/Batalha_de_Jataí
 4	Q1328537	Batalha de Ourique	semantic_minilm:14	0			https://pt.wikipedia.org/wiki/Batalha_de_Ourique
-4	Q708580	Batalha de Salamanca	prf_d5:14				https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
+4	Q708580	Batalha de Salamanca	prf_d5:14	1			https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
 4	Q5723335	Batalha do Passo do Tonelero	semantic_e5_w80:14	0			https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Tonelero
 4	Q135804930	Campanha viquingue no norte de Portugal	cross_encoder_bge_m3:19,cross_encoder_gte_multi:20,setup_a:14,setup_b:15	1			https://pt.wikipedia.org/wiki/Campanha_viquingue_no_norte_de_Portugal
 4	Q2236812	Batalha Naval do Riachuelo	semantic_minilm:15	1			https://pt.wikipedia.org/wiki/Batalha_Naval_do_Riachuelo
-4	Q689471	Batalha de Albuera	prf_d5:15				https://pt.wikipedia.org/wiki/Batalha_de_Albuera
+4	Q689471	Batalha de Albuera	prf_d5:15	1			https://pt.wikipedia.org/wiki/Batalha_de_Albuera
 4	Q2530225	Batalha dos Atoleiros	semantic_e5:20,semantic_e5_w80:15	1			https://pt.wikipedia.org/wiki/Batalha_dos_Atoleiros
 4	Q55627701	Operação Jove	prf_idf:15,setup_a:18	0			https://pt.wikipedia.org/wiki/Operação_Jove
 4	Q4872245	Batalha da Salga	semantic_minilm:16	0			https://pt.wikipedia.org/wiki/Batalha_da_Salga
 4	Q569290	Batalha de Fontes de Onor	semantic_e5_w80:16	1			https://pt.wikipedia.org/wiki/Batalha_de_Fontes_de_Onor
-4	Q3099190	Batalha Naval de Vila Franca	prf_d5:17				https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
+4	Q3099190	Batalha Naval de Vila Franca	prf_d5:17	1			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Vila_Franca
 4	Q2480544	Batalha do Passo do Rosário	semantic_e5:17,semantic_e5_w80:20	1			https://pt.wikipedia.org/wiki/Batalha_do_Passo_do_Rosário
 4	Q16253733	Batalha do Rio de Janeiro	semantic_minilm:17	0			https://pt.wikipedia.org/wiki/Batalha_do_Rio_de_Janeiro_(1567)
 4	Q119933226	Campanha do Paraná	semantic_e5_w80:17	0			https://pt.wikipedia.org/wiki/Campanha_do_Paraná
 4	Q116189458	Tomada de Laguna	setup_a:17	0			https://pt.wikipedia.org/wiki/Tomada_de_Laguna
-4	Q16497166	Batalha Naval de Montevidéu	prf_idf:18				https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu
+4	Q16497166	Batalha Naval de Montevidéu	prf_idf:18	0			https://pt.wikipedia.org/wiki/Batalha_Naval_de_Montevidéu
 4	Q9651083	Batalha de Porongos	semantic_e5_w80:18	0			https://pt.wikipedia.org/wiki/Massacre_de_Porongos
 4	Q108267441	Batalha do Funil	semantic_minilm:18	0			https://pt.wikipedia.org/wiki/Batalha_do_Funil
 4	Q4871476	Batalha de Combi	setup_a:19	0			https://pt.wikipedia.org/wiki/Batalha_de_Combi
 4	Q1088364	Batalha de La Lys	semantic_minilm:19	1			https://pt.wikipedia.org/wiki/Batalha_de_La_Lys_(1918)
 4	Q932519	Batalha de M'Bororé	semantic_e5_w80:19	0			https://pt.wikipedia.org/wiki/Batalha_de_M'Bororé
-4	Q2890534	Combate do Côa	prf_d5:19				https://pt.wikipedia.org/wiki/Combate_do_Côa
+4	Q2890534	Combate do Côa	prf_d5:19	1			https://pt.wikipedia.org/wiki/Combate_do_Côa
 4	Q3647744	Batalha de Avaí	semantic_minilm:20	1			https://pt.wikipedia.org/wiki/Batalha_de_Avaí
-4	Q2890299	Batalha de Valverde	prf_idf:20				https://pt.wikipedia.org/wiki/Batalha_de_Valverde
+4	Q2890299	Batalha de Valverde	prf_idf:20	1			https://pt.wikipedia.org/wiki/Batalha_de_Valverde
 4	Q4871138	Batalha de Grijó		1			https://pt.wikipedia.org/wiki/Batalha_de_Grijó
 4	Q4110453	Conquista de Malaca		0			https://pt.wikipedia.org/wiki/Conquista_de_Malaca_(1511)
 5	Q1628477	Batalha de Diu	cross_encoder_bge_m3:3,cross_encoder_gte_multi:2,prf:6,prf_d5:4,prf_idf:2,prf_l07:4,prf_t20:5,semantic_e5:3,semantic_e5_w80:11,setup_a:1,setup_b:2	1			https://pt.wikipedia.org/wiki/Batalha_de_Diu
@@ -259,7 +259,7 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 5	Q16497147	Batalha do Cricaré	prf:16,prf_d5:13,prf_l07:20,semantic_e5:6	0			https://pt.wikipedia.org/wiki/Batalha_do_Cricaré
 5	Q3704801	Captura da Bahia	cross_encoder_bge_m3:9,cross_encoder_gte_multi:6,prf:14,prf_d5:9,prf_idf:9,prf_l07:12,prf_t20:8,setup_b:11	1			https://pt.wikipedia.org/wiki/Captura_da_Bahia
 5	Q4872245	Batalha da Salga	semantic_e5:7,semantic_e5_w80:7	0			https://pt.wikipedia.org/wiki/Batalha_da_Salga
-5	Q714196	Ofensiva da primavera de 1945 na Itália	semantic_minilm:7				https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
+5	Q714196	Ofensiva da primavera de 1945 na Itália	semantic_minilm:7	1			https://pt.wikipedia.org/wiki/Ofensiva_da_primavera_de_1945_na_Itália
 5	Q1752752	Batalha de Ambuíla	cross_encoder_bge_m3:8,cross_encoder_gte_multi:8,prf:15,prf_d5:14,prf_idf:11,prf_l07:13,prf_t20:10,setup_a:11,setup_b:12	0		escravos apenas do ponto de vista económico	https://pt.wikipedia.org/wiki/Batalha_de_Ambuíla
 5	Q1792643	Batalha do Salado	semantic_e5:8,semantic_e5_w80:15	0			https://pt.wikipedia.org/wiki/Batalha_do_Salado
 5	Q245874	Combate de Évora	semantic_e5:14,semantic_e5_w80:9,semantic_minilm:8,setup_a:20	0			https://pt.wikipedia.org/wiki/Combate_de_Évora
@@ -271,7 +271,7 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 5	Q324344	Combate da Roliça	semantic_minilm:11	0			https://pt.wikipedia.org/wiki/Batalha_da_Roliça
 5	Q708580	Batalha de Salamanca	semantic_minilm:12	0			https://pt.wikipedia.org/wiki/Batalha_de_Salamanca
 5	Q2889594	Combate de Pernes	semantic_e5_w80:12	0			https://pt.wikipedia.org/wiki/Combate_de_Pernes
-5	Q2357384	Conquista portuguesa de Goa	prf:12,prf_d5:12,prf_idf:15,prf_l07:19,prf_t20:17				https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
+5	Q2357384	Conquista portuguesa de Goa	prf:12,prf_d5:12,prf_idf:15,prf_l07:19,prf_t20:17	1			https://pt.wikipedia.org/wiki/Conquista_portuguesa_de_Goa
 5	Q3772937	Batalha Naval da Guiné	cross_encoder_bge_m3:20,cross_encoder_gte_multi:20,prf:20,prf_d5:18,prf_idf:16,prf_l07:17,prf_t20:20,setup_a:13,setup_b:14	0		cita escravos apenas do ponto de vista económico	https://pt.wikipedia.org/wiki/Batalha_Naval_da_Guiné
 5	Q219697	Batalha de Navas de Tolosa	semantic_e5:13	0			https://pt.wikipedia.org/wiki/Batalha_das_Navas_de_Tolosa
 5	Q9651111	Batalha de Tejucupapo	semantic_e5:16,semantic_e5_w80:13	0			https://pt.wikipedia.org/wiki/Batalha_de_Tejucupapo
@@ -285,10 +285,10 @@ need	doc_id	name	pooled_by	relevance	judge	notes	url
 5	Q4871774	Batalha de Monte Santiago	setup_a:17	0		não cita, mas segundo a história teve	https://pt.wikipedia.org/wiki/Batalha_de_Monte_Santiago
 5	Q18485256	Cerco de Piratininga	semantic_e5:17	0			https://pt.wikipedia.org/wiki/Cerco_de_Piratininga
 5	Q2889383	Batalha de Montes Claros	semantic_minilm:18	0			https://pt.wikipedia.org/wiki/Batalha_de_Montes_Claros
-5	Q2005365	Campanha do Mato Grosso	prf:18,prf_idf:18,prf_t20:18				https://pt.wikipedia.org/wiki/Campanha_de_Mato_Grosso
+5	Q2005365	Campanha do Mato Grosso	prf:18,prf_idf:18,prf_t20:18	1			https://pt.wikipedia.org/wiki/Campanha_de_Mato_Grosso
 5	Q106543384	Combate do Arroio Telho	semantic_e5:19,semantic_e5_w80:18	0			https://pt.wikipedia.org/wiki/Combate_do_Arroio_Telho
 5	Q3505334	Batalha de Itororó	semantic_minilm:19	0			https://pt.wikipedia.org/wiki/Batalha_de_Itororó
 5	Q616931	Batalha de Monte Caseros	setup_a:19	0		seguindo o TREC não é relevante. há citações sobre, mas não neste documento	https://pt.wikipedia.org/wiki/Batalha_de_Monte_Caseros
-5	Q3651704	Invasão de Corrientes	prf_d5:20,prf_idf:19,prf_t20:19				https://pt.wikipedia.org/wiki/Campanha_de_Corrientes
+5	Q3651704	Invasão de Corrientes	prf_d5:20,prf_idf:19,prf_t20:19	1			https://pt.wikipedia.org/wiki/Campanha_de_Corrientes
 5	Q815121	Batalha de Badajoz	semantic_minilm:20	0			https://pt.wikipedia.org/wiki/Batalha_de_Badajoz
 5	Q18485245	Cerco da Lapa	semantic_e5_w80:20	0			https://pt.wikipedia.org/wiki/Cerco_da_Lapa
