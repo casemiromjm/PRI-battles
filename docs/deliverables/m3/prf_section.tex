@@ -1,0 +1,184 @@
+%% M3 - Individual exploration: pseudo-relevance feedback (RM3).
+%% Standalone draft: compiles on its own with the same class and settings as the M1/M2 report.
+%% To use it in the M3 report, copy everything between the "BEGIN SECTION" and "END SECTION"
+%% markers, and the two \bibitem entries at the end (robertson2009bm25 is already in the report).
+%% Numbers: evaluation/results_prf.md (scripts/evaluate.py metrics --runs setup_b prf prf_d5
+%% prf_t20 prf_l07 prf_idf). Expansion terms: evaluation/analysis/prf_terms/.
+%% Figure: figures/pr_mean_prf.pdf (setup_b and prf only).
+
+\documentclass[sigconf]{acmart}
+\setcopyright{none}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+\acmConference[PRI 2026/27]{Information Processing and Retrieval}{2026/27}{Porto, Portugal}
+\graphicspath{{figures/}}
+
+\begin{document}
+\title{Pseudo-Relevance Feedback (preview)}
+\maketitle
+
+%% ======================= BEGIN SECTION =======================
+\subsection{Pseudo-Relevance Feedback}
+\label{sec:prf}
+
+\paragraph{Motivation and hypothesis.}
+The M2 evaluation showed that the main limitation of lexical retrieval in our collection is
+vocabulary mismatch: relevant battles describe the same idea with other words
+(\emph{escravos} vs.\ \emph{libertos} or \emph{alforriados}, \emph{tempestade} vs.\
+\emph{temporal}). In M2 we addressed it by hand, with query-time synonyms in setup~B. Need~4
+(natural conditions) remained the weakest need, with 27 relevant battles and an AP of only 0.37.
+Pseudo-relevance feedback (PRF) addresses the same problem automatically: the top results of a
+first search are assumed to be relevant, and the words they use are added to the query. Our
+hypothesis is that \emph{expanding the query with terms from the top-ranked battles improves the
+ranking of the open needs (3, 4 and 5), where relevant documents use varied vocabulary}, with
+query drift as the expected risk when the top results are not relevant.
+
+\paragraph{Method.}
+We follow the PRF pipeline with RM3~\cite{lavrenko2001relevance,abduljaleel2004umass}:
+(1)~a first BM25~\cite{robertson2009bm25} pass with setup~B, the best M2 configuration;
+(2)~the top $k$ battles are assumed relevant; (3)~a relevance model is estimated from their text,
+\[
+P(w\mid R) = \sum_{d=1}^{k} P(Q\mid d)\,\frac{\mathrm{tf}(w,d)}{|d|},
+\qquad P(Q\mid d) = \frac{s(d)}{\sum_{d'} s(d')},
+\]
+where $s(d)$ is the first-pass score, the $n$ terms with the highest $P(w\mid R)$ are kept and
+renormalised, and the query model is interpolated with the original query,
+$P'(w\mid q) = \lambda\,P(w\mid q) + (1-\lambda)\,P(w\mid R)$; (4)~a second BM25 pass with the
+expanded query. Terms are extracted with Solr's own analysis of the \texttt{text\_pt\_folded}
+field type (stopwords, light stemming, accent folding), so they are counted in the same form as
+in the index; years, numbers and words shorter than three letters are discarded.
+
+The second pass is a single Solr query that combines, as optional clauses, the original query,
+scored exactly as in setup~B, and the expansion terms, searched in the same fields with the same
+field boosts but without phrase boosts. Each expansion term receives the boost
+$\frac{1-\lambda}{\lambda}\,|q|\,P(w\mid R)$, which reproduces the interpolation above relative to
+the $|q|$ terms of the original query. With $\lambda=1$, the system returns exactly setup~B's
+ranking for all five needs. Unlike re-ranking, the second pass can retrieve battles that the first
+pass did not find. The main run uses $k=10$, $n=10$ and $\lambda=0.5$.
+
+\paragraph{Evaluation.}
+The five M2 queries and judgments were used. The pool was extended with the top~10 of each PRF
+run, which added four new battles (two relevant). Battles that the PRF runs place at ranks 11 to
+20 were not judged and count as not relevant, so MAP and R-Precision of the PRF runs are lower
+bounds, while P@5, P@10 and nDCG@10 are exact and bpref is not affected.
+
+\begin{table}[t]
+  \caption{Setup B and setup B with pseudo-relevance feedback (PRF, $k=10$, $n=10$,
+  $\lambda=0.5$), per information need.}
+  \label{tab:prf}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{P@10} & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{nDCG@10} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Need & B & PRF & B & PRF & B & PRF \\
+    \midrule
+    1 & 0.80 & 0.80 & 1.00 & 0.97 & 1.00 & 0.99 \\
+    2 & 0.90 & 0.90 & 0.94 & 0.98 & 0.93 & 0.94 \\
+    3 & 0.70 & 0.70 & 0.60 & 0.75 & 0.72 & 0.83 \\
+    4 & 0.60 & 0.90 & 0.37 & 0.47 & 0.65 & 0.93 \\
+    5 & 0.60 & 0.60 & 0.69 & 0.68 & 0.69 & 0.73 \\
+    \midrule
+    Mean & 0.72 & \textbf{0.78} & 0.72 & \textbf{0.77} & 0.80 & \textbf{0.88} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Ablation of the PRF parameters (mean over the five needs). Each run changes one
+  parameter of the main run: $k$ feedback documents, $n$ expansion terms, original query weight
+  $\lambda$, or term selection weighted by idf.}
+  \label{tab:prf-ablation}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Run & P@5 & P@10 & MAP & nDCG@10 & bpref \\
+    \midrule
+    Setup B & 0.80 & 0.72 & 0.72 & 0.80 & 0.74 \\
+    PRF ($k=10$, $n=10$, $\lambda=0.5$) & \textbf{0.96} & 0.78 & \textbf{0.77} & \textbf{0.88} & \textbf{0.76} \\
+    $k=5$ & 0.88 & \textbf{0.80} & 0.73 & \textbf{0.88} & 0.74 \\
+    $n=20$ & 0.92 & 0.74 & 0.76 & 0.85 & \textbf{0.76} \\
+    $\lambda=0.7$ & 0.88 & 0.72 & 0.76 & 0.83 & 0.75 \\
+    idf term selection & 0.80 & 0.78 & 0.70 & 0.82 & 0.75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{pr_mean_prf.pdf}
+  \caption{Interpolated precision-recall curves of setup B and PRF, mean over the five
+  information needs.}
+  \label{fig:prf-pr}
+\end{figure}
+
+\paragraph{Results.}
+PRF improves setup~B on average (Table~\ref{tab:prf}, Figure~\ref{fig:prf-pr}): MAP rises from
+0.72 to 0.77, nDCG@10 from 0.80 to 0.88 and P@5 from 0.80 to 0.96, while R-Precision decreases
+slightly (0.75 to 0.73), which may be partly due to the unjudged battles at ranks 11 to 20. The precision-recall
+curve shows the same trade-off: PRF is clearly better up to a recall of 0.5, but below setup~B
+at recall 0.8 to 0.9, where the last relevant battles are found later. The
+gain comes mostly from need~4, where P@10 rises from 0.60 to 0.90: the Battle of Aljubarrota moves
+from rank 18 to 6 and the Battle of Vitória from 16 to 9, and the Battles of Monte das Tabocas and
+Guararapes, which setup~B did not rank in its top~20, enter at ranks 7 and 10. On need~3 the same
+relevant battles stay in the top~10, but higher, so AP rises from 0.60 to 0.75. Needs 1 and 2
+were already almost perfect in setup~B and change very little. Need~5 does not improve (AP 0.69
+vs.\ 0.68), and a non-relevant battle (Ourique) enters its top~10.
+
+\paragraph{Discussion.}
+The expansion terms (stored for each query) explain these results. Since every document of the
+collection is a battle article, the terms that are most frequent in the feedback battles are
+general war vocabulary: for need~4, \emph{batalha}, \emph{portugueses}, \emph{exército},
+\emph{divisão}, \emph{tropas}, \emph{forças} and \emph{frota}. They do not refer to weather or
+terrain, but they favour long, detailed accounts of the fighting, which are the articles that
+describe how the conditions affected it. PRF therefore did not discover the vocabulary that the
+manual synonyms add (\emph{libertos}, \emph{alforriados}); it complements setup~B, which keeps its
+synonyms, but does not replace them. On need~3 the feedback battles introduce terms of the
+Paraguayan War (\emph{paraguai}, \emph{lópez}), and Paraguayan War battles in which no women fight
+appear below rank~10, a mild form of query drift.
+
+The ablation (Table~\ref{tab:prf-ablation}) shows that the main configuration is the most
+balanced. With five feedback documents P@10 is higher (0.80) but MAP drops to 0.73, as the model
+depends on fewer documents (need~4: AP 0.35). Twenty terms dilute the model and bring no gain, and
+a higher weight of the original query ($\lambda=0.7$) moves the results back towards setup~B.
+Since general terms dominate plain RM3, we also tested weighting $P(w\mid R)$ by the BM25 idf of
+each term (a variant added after inspecting the expansion terms of the main run). It selects rare,
+specific terms, which helps need~3 (\emph{tejucupapo}, \emph{itaparica}, \emph{mulheres},
+\emph{dona}; P@10 0.80) but causes strong query drift on need~4, where the names of the feedback
+battles themselves (\emph{canária}, \emph{miguelistas}, \emph{camacuã}) pull the ranking towards
+those battles (AP 0.24), and gives the lowest MAP (0.70). In a collection about a single topic,
+the most frequent feedback terms are too general and the rarest ones are too specific to the
+feedback documents.
+
+PRF costs one extra Solr query and the analysis of ten documents per query, and needs no model.
+It is complementary to re-ranking: PRF changes the set of retrieved battles (for need~5, the
+expanded query matches 236 battles instead of 37), while a re-ranker only reorders the first-stage
+candidates, so a combined system could use PRF as the first stage of the re-ranker. The main
+limitations are the small number of needs, the judging depth of ten for the new battles, and that
+PRF was not tested without the manual synonyms, which would show whether it can replace them.
+%% ======================== END SECTION ========================
+
+\begin{thebibliography}{3}
+\bibitem[Abdul-Jaleel et~al.(2004)]{abduljaleel2004umass}
+Nasreen Abdul-Jaleel, James Allan, W.~Bruce Croft, Fernando Diaz, Leah Larkey, Xiaoyan Li, Mark~D.
+Smucker, and Courtney Wade. 2004.
+\newblock UMass at TREC 2004: Novelty and HARD.
+\newblock In \emph{Proceedings of the Thirteenth Text REtrieval Conference (TREC 2004)}. NIST.
+
+\bibitem[Lavrenko and Croft(2001)]{lavrenko2001relevance}
+Victor Lavrenko and W.~Bruce Croft. 2001.
+\newblock Relevance-Based Language Models.
+\newblock In \emph{Proceedings of the 24th Annual International ACM SIGIR Conference on Research
+  and Development in Information Retrieval}. ACM, 120--127.
+\newblock \url{https://doi.org/10.1145/383952.383972}
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza. 2009.
+\newblock The Probabilistic Relevance Framework: BM25 and Beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval} 3, 4 (2009), 333--389.
+\newblock \url{https://doi.org/10.1561/1500000019}
+\end{thebibliography}
+
+\end{document}

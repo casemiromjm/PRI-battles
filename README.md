@@ -9,7 +9,7 @@ src/pri_battles/
 ├── config.py          # Central paths & Solr settings (env-overridable)
 ├── solr_client.py     # Shared Solr HTTP client (GET/POST /select, schema, update)
 ├── indexing/          # Solr doc preparation, indexing, and M3 embedding cache helpers
-├── retrieval/         # Retriever ABC, Solr ParamSet retrievers, and M3 plugin registry
+├── retrieval/         # Lexical, semantic, LLM and cross-encoder retrievers + registry
 └── evaluation/        # pytrec_eval metrics, run-agnostic pooling, N-run runner & PR plots
 
 scripts/               # Thin CLI entrypoints (prepare_solr, index_solr, build_embeddings, evaluate, mm_check) + M1 scrapers
@@ -115,6 +115,18 @@ curl "http://localhost:8983/solr/battles/select?q=Wellington&useParams=setup_b"
 ```
 
 In the admin UI, put `useParams=setup_b` in *Raw Query Parameters*. After editing `solr/setups.json` or `solr/synonyms_pt.txt`, re-run `uv run --no-sync scripts/index_solr.py`.
+
+#### Cross-encoder reranking
+
+Two pretrained multilingual rerankers score query–passage pairs for the top 20 `setup_b` candidates: `cross_encoder_bge_m3` and `cross_encoder_gte_multi`. They reuse the indexed chunks and `PassageSelector` from semantic retrieval.
+
+```sh
+uv run --no-sync scripts/evaluate.py run --runs cross_encoder_bge_m3 cross_encoder_gte_multi
+uv run --no-sync scripts/evaluate.py metrics --runs setup_b cross_encoder_bge_m3 cross_encoder_gte_multi \
+  --out evaluation/results_cross_encoder.md --figures evaluation/figures_cross_encoder
+```
+
+Implemented in [cross_encoder.py](src/pri_battles/retrieval/cross_encoder.py) and registered in [registry.py](src/pri_battles/retrieval/registry.py).
 
 #### Adding a new M3 retriever
 

@@ -1,0 +1,370 @@
+{
+ "run": "prf_d5",
+ "param_set": "setup_b",
+ "fb_docs": 5,
+ "fb_terms": 10,
+ "orig_weight": 0.5,
+ "idf": false,
+ "queries": {
+  "batalhas e cercos de D. Afonso Henriques": [
+   {
+    "term": "afons",
+    "word": "afonso",
+    "p_rel": 0.2156919880317875,
+    "boost": 0.86276795212715,
+    "in_query": true
+   },
+   {
+    "term": "santarem",
+    "word": "santarém",
+    "p_rel": 0.13226543930737333,
+    "boost": 0.5290617572294933,
+    "in_query": false
+   },
+   {
+    "term": "henriques",
+    "word": "henriques",
+    "p_rel": 0.10571641904475429,
+    "boost": 0.42286567617901716,
+    "in_query": true
+   },
+   {
+    "term": "cerc",
+    "word": "cerco",
+    "p_rel": 0.10406099305504872,
+    "boost": 0.4162439722201949,
+    "in_query": true
+   },
+   {
+    "term": "portugal",
+    "word": "portugal",
+    "p_rel": 0.10049217354423577,
+    "boost": 0.4019686941769431,
+    "in_query": false
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.0764515682681156,
+    "boost": 0.3058062730724624,
+    "in_query": false
+   },
+   {
+    "term": "teres",
+    "word": "teresa",
+    "p_rel": 0.07030748419280773,
+    "boost": 0.2812299367712309,
+    "in_query": false
+   },
+   {
+    "term": "rei",
+    "word": "rei",
+    "p_rel": 0.0693931756192275,
+    "boost": 0.27757270247691,
+    "in_query": false
+   },
+   {
+    "term": "batalh",
+    "word": "batalha",
+    "p_rel": 0.06562826951957962,
+    "boost": 0.2625130780783185,
+    "in_query": true
+   },
+   {
+    "term": "leao",
+    "word": "leão",
+    "p_rel": 0.059992489417069916,
+    "boost": 0.23996995766827967,
+    "in_query": false
+   }
+  ],
+  "batalhas contra os holandeses na Bahia e em Pernambuco": [
+   {
+    "term": "holandes",
+    "word": "holandeses",
+    "p_rel": 0.18102836961441804,
+    "boost": 0.9051418480720902,
+    "in_query": true
+   },
+   {
+    "term": "brasil",
+    "word": "brasil",
+    "p_rel": 0.13852189693327088,
+    "boost": 0.6926094846663544,
+    "in_query": false
+   },
+   {
+    "term": "pernambuc",
+    "word": "pernambuco",
+    "p_rel": 0.1114846177149717,
+    "boost": 0.5574230885748586,
+    "in_query": true
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.10987833544778008,
+    "boost": 0.5493916772389005,
+    "in_query": false
+   },
+   {
+    "term": "espanhol",
+    "word": "espanhola",
+    "p_rel": 0.08693564995163272,
+    "boost": 0.4346782497581636,
+    "in_query": false
+   },
+   {
+    "term": "recif",
+    "word": "recife",
+    "p_rel": 0.08524123730254037,
+    "boost": 0.4262061865127018,
+    "in_query": false
+   },
+   {
+    "term": "capitani",
+    "word": "capitania",
+    "p_rel": 0.07384681374250585,
+    "boost": 0.36923406871252923,
+    "in_query": false
+   },
+   {
+    "term": "navi",
+    "word": "navios",
+    "p_rel": 0.07294659642103923,
+    "boost": 0.36473298210519617,
+    "in_query": false
+   },
+   {
+    "term": "expedica",
+    "word": "expedição",
+    "p_rel": 0.07032752666352758,
+    "boost": 0.3516376333176379,
+    "in_query": false
+   },
+   {
+    "term": "guerr",
+    "word": "guerra",
+    "p_rel": 0.06978895620831352,
+    "boost": 0.34894478104156756,
+    "in_query": false
+   }
+  ],
+  "mulheres combateram na batalha": [
+   {
+    "term": "batalh",
+    "word": "batalha",
+    "p_rel": 0.19864137826058567,
+    "boost": 0.595924134781757,
+    "in_query": true
+   },
+   {
+    "term": "brasileir",
+    "word": "brasileira",
+    "p_rel": 0.18699877445030966,
+    "boost": 0.560996323350929,
+    "in_query": false
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.11688545709149618,
+    "boost": 0.35065637127448857,
+    "in_query": false
+   },
+   {
+    "term": "forc",
+    "word": "forças",
+    "p_rel": 0.08228123004369786,
+    "boost": 0.24684369013109358,
+    "in_query": false
+   },
+   {
+    "term": "mulheres",
+    "word": "mulheres",
+    "p_rel": 0.07672069569981216,
+    "boost": 0.23016208709943647,
+    "in_query": true
+   },
+   {
+    "term": "holandes",
+    "word": "holandeses",
+    "p_rel": 0.07078030389307136,
+    "boost": 0.21234091167921407,
+    "in_query": false
+   },
+   {
+    "term": "canha",
+    "word": "canhões",
+    "p_rel": 0.06936876900088677,
+    "boost": 0.2081063070026603,
+    "in_query": false
+   },
+   {
+    "term": "itaparic",
+    "word": "itaparica",
+    "p_rel": 0.06811542320475049,
+    "boost": 0.20434626961425145,
+    "in_query": false
+   },
+   {
+    "term": "ilha",
+    "word": "ilha",
+    "p_rel": 0.06622480128679958,
+    "boost": 0.19867440386039875,
+    "in_query": false
+   },
+   {
+    "term": "trop",
+    "word": "tropas",
+    "p_rel": 0.06398316706859028,
+    "boost": 0.19194950120577084,
+    "in_query": false
+   }
+  ],
+  "tempestade chuva nevoeiro terreno decidiram a batalha": [
+   {
+    "term": "divisa",
+    "word": "divisão",
+    "p_rel": 0.14314800298915326,
+    "boost": 0.8588880179349195,
+    "in_query": false
+   },
+   {
+    "term": "frot",
+    "word": "frota",
+    "p_rel": 0.12261655122085674,
+    "boost": 0.7356993073251404,
+    "in_query": false
+   },
+   {
+    "term": "castelhan",
+    "word": "castelhana",
+    "p_rel": 0.103752466417648,
+    "boost": 0.622514798505888,
+    "in_query": false
+   },
+   {
+    "term": "batalh",
+    "word": "batalha",
+    "p_rel": 0.10326555523448352,
+    "boost": 0.6195933314069011,
+    "in_query": true
+   },
+   {
+    "term": "forc",
+    "word": "forças",
+    "p_rel": 0.10289532985172689,
+    "boost": 0.6173719791103613,
+    "in_query": false
+   },
+   {
+    "term": "exercit",
+    "word": "exército",
+    "p_rel": 0.09486597040705089,
+    "boost": 0.5691958224423053,
+    "in_query": false
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.09405035354241019,
+    "boost": 0.5643021212544611,
+    "in_query": false
+   },
+   {
+    "term": "fort",
+    "word": "forte",
+    "p_rel": 0.08433439939397214,
+    "boost": 0.5060063963638328,
+    "in_query": false
+   },
+   {
+    "term": "sob",
+    "word": "sob",
+    "p_rel": 0.07791255024673083,
+    "boost": 0.46747530148038496,
+    "in_query": false
+   },
+   {
+    "term": "frances",
+    "word": "franceses",
+    "p_rel": 0.07315882069596755,
+    "boost": 0.4389529241758053,
+    "in_query": false
+   }
+  ],
+  "escravos e libertos a combater": [
+   {
+    "term": "batalh",
+    "word": "batalha",
+    "p_rel": 0.15023486865652758,
+    "boost": 0.45070460596958273,
+    "in_query": false
+   },
+   {
+    "term": "portugues",
+    "word": "portugueses",
+    "p_rel": 0.1331741359272803,
+    "boost": 0.3995224077818409,
+    "in_query": false
+   },
+   {
+    "term": "brasileir",
+    "word": "brasileiro",
+    "p_rel": 0.11692088865670996,
+    "boost": 0.3507626659701299,
+    "in_query": false
+   },
+   {
+    "term": "brasil",
+    "word": "brasil",
+    "p_rel": 0.10518232403895197,
+    "boost": 0.3155469721168559,
+    "in_query": false
+   },
+   {
+    "term": "guerr",
+    "word": "guerra",
+    "p_rel": 0.08980046472784779,
+    "boost": 0.26940139418354336,
+    "in_query": false
+   },
+   {
+    "term": "principal",
+    "word": "principal",
+    "p_rel": 0.08553889395734413,
+    "boost": 0.25661668187203235,
+    "in_query": false
+   },
+   {
+    "term": "aliad",
+    "word": "aliados",
+    "p_rel": 0.08295228611298816,
+    "boost": 0.24885685833896448,
+    "in_query": false
+   },
+   {
+    "term": "forc",
+    "word": "forças",
+    "p_rel": 0.08217956202826866,
+    "boost": 0.246538686084806,
+    "in_query": false
+   },
+   {
+    "term": "ano",
+    "word": "anos",
+    "p_rel": 0.07828619048859062,
+    "boost": 0.23485857146577185,
+    "in_query": false
+   },
+   {
+    "term": "ataqu",
+    "word": "ataque",
+    "p_rel": 0.07573038540549078,
+    "boost": 0.22719115621647235,
+    "in_query": false
+   }
+  ]
+ }
+}
