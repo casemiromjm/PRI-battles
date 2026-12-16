@@ -8,14 +8,24 @@ from pri_battles.config import DEFAULT_DEPTH, ROOT
 
 app = FastAPI(title="Battle Search API")
 
+UI_RETRIEVERS = [
+    {"id": "setup_b", "label": "Lexical - Setup B (M2)", "description": "Portuguese BM25 + field & bigram boost"},
+    {"id": "semantic_e5", "label": "Semantic - Multilingual E5", "description": "Chunked dense vectors (MaxP)"},
+    {"id": "prf", "label": "Pseudo-Relevance Feedback (RM3)", "description": "Setup B + automatic query expansion"},
+    {"id": "cross_encoder_bge_m3", "label": "Cross-Encoder Rerank (BGE-M3)", "description": "Setup B reranked by BGE-M3"},
+    {"id": "llm_rerank", "label": "LLM Reranking (Ollama)", "description": "Setup B listwise reranked by local LLM"},
+]
+ALLOWED_IDS = {r["id"] for r in UI_RETRIEVERS}
+
 # TODO: the retriever choice should be temporary for a better UX
 @lru_cache(maxsize=8)
 def _load_retriever(name: str) -> Retriever:
     return get_retriever(name)
 
 @app.get("/api/retrievers")
-def list_all_retrievers() -> dict[str, list[str]]:
-    return {"retriever": list_retrievers()}
+def list_all_retrievers() -> dict[str, list[dict[str, str]]]:
+    registered = set(list_retrievers())
+    return {"retriever": [r for r in UI_RETRIEVERS if r["id"] in registered]}
 
 @app.get("/api/search")
 def search(
@@ -23,10 +33,19 @@ def search(
     retriever: str = Query("setup_b", description="Registered retriever name"),
     top_k: int = Query(DEFAULT_DEPTH, ge=1, le=100),
 ) -> dict:
+
+    if retriever not in ALLOWED_IDS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported retriever {retriever!r}. Allowed: {', '.join(sorted(ALLOWED_IDS))}"
+        )
+
     try:
         ret = _load_retriever(retriever)
     except KeyError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
+    except (SystemExit, RuntimeError, OSError) as err:
+        raise HTTPException(status_code=503, detail=str(err)) from err
 
     try:
         resp = ret.search(q.strip(), top_k=top_k)
